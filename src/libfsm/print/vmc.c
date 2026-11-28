@@ -471,7 +471,12 @@ fsm_print_cfrag(FILE *f,
 
 			char buf[8192];
 
-			n = walk_sequence(op, &end_bits, buf, sizeof buf, &tail);
+			/* the advance hook is per character, so sequences can't be consolidated */
+			if (hooks->advance != NULL) {
+				n = 0;
+			} else {
+				n = walk_sequence(op, &end_bits, buf, sizeof buf, &tail);
+			}
 
 			if (n > 1 && opt->io == FSM_IO_PAIR) {
 				fprintf(f, "if (e - p < %zu || 0 != memcmp(p, \"", n);
@@ -508,6 +513,12 @@ fsm_print_cfrag(FILE *f,
 					/* second part of FSM_IO_PAIR fetch */
 					fprintf(f, "\n\n\t");
 					fprintf(f, "c = (unsigned char) *p++;");
+				}
+				if (hooks->advance != NULL) {
+					fprintf(f, "\n");
+					if (-1 == hooks->advance(f, opt, cp, hooks->hook_opaque)) {
+						return -1;
+					}
 				}
 			}
 
@@ -550,8 +561,7 @@ fsm_print_vmc(FILE *f,
 {
 	const char *prefix;
 
-	/* TODO: currently unused, but must be non-NULL */
-	const char *cp = "";
+	const char *cp = "c";
 
 	assert(f != NULL);
 	assert(opt != NULL);
