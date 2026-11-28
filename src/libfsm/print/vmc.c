@@ -398,9 +398,6 @@ fsm_print_cfrag(FILE *f,
 	assert(retlist != NULL);
 	assert(cp != NULL);
 
-	/* TODO: we'll need to heed cp for e.g. lx's codegen */
-	(void) cp;
-
 	/*
 	 * We only output labels for ops which are branched to. This gives
 	 * gaps in the sequence for ops which don't need a label.
