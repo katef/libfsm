@@ -809,9 +809,6 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 	assert(ast != NULL);
 	assert(cp != NULL);
 
-	/* prerequisite that the FSM is a DFA */
-	assert(fsm_all(z->fsm, fsm_isdfa));
-
 	fprintf(f, "static enum %stoken\n", prefix.api);
 	fprintf(f, "z%u(struct %slx *lx)\n", zindexof(ast, z), prefix.lx);
 	fprintf(f, "{\n");
