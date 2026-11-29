@@ -24,7 +24,6 @@
 
 struct lx_hook_env {
 	const struct ast *ast;
-	const char *cp;
 };
 
 static unsigned int
@@ -121,9 +120,9 @@ buf_op_prefix(void)
 }
 
 static void
-unget_character(FILE *f, bool pop, const char *cp)
+unget_character(FILE *f, bool pop)
 {
-	fprintf(f, "%sungetc(lx, %s); ", prefix.api, cp);
+	fprintf(f, "%sungetc(lx, c); ", prefix.api);
 	if (pop && (~api_exclude & API_BUF)) {
 		fprintf(f, "%s%spop(lx->buf_opaque); ",
 		    prefix.api, buf_op_prefix());
@@ -268,7 +267,7 @@ reject_c(FILE *f, const struct fsm_options *opt,
 	if (m != NULL) {
 		fprintf(f, "{ ");
 
-		unget_character(f, true, env->cp);
+		unget_character(f, true);
 
 		/* re-sync before new call into zone.
 		 * p has been fetched past c */
@@ -299,7 +298,7 @@ reject_c(FILE *f, const struct fsm_options *opt,
 
 		/* NULL state_metadata is for EOT, where no character was fetched */
 		if (state_metadata != NULL) {
-			unget_character(f, false, env->cp);
+			unget_character(f, false);
 		}
 	}
 
@@ -800,14 +799,13 @@ print_buf(FILE *f, const struct fsm_options *opt)
 
 static int
 print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
-	const struct fsm_options *opt, const char *cp)
+	const struct fsm_options *opt)
 {
 	assert(f != NULL);
 	assert(z != NULL);
 	assert(z->fsm != NULL);
 	assert(fsm_all(z->fsm, fsm_isdfa));
 	assert(ast != NULL);
-	assert(cp != NULL);
 
 	fprintf(f, "static enum %stoken\n", prefix.api);
 	fprintf(f, "z%u(struct %slx *lx)\n", zindexof(ast, z), prefix.lx);
@@ -851,8 +849,7 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 		struct fsm_hooks hooks = defaults;
 
 		struct lx_hook_env hook_env = {
-			.ast = ast,
-			.cp = cp,
+			.ast = ast
 		};
 
 		hooks.accept      = accept_c;
@@ -980,19 +977,12 @@ print_example(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 void
 lx_print_c(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 {
-	const char *cp;
 	const struct ast_zone *z;
 	unsigned int zn;
 
 	assert(f != NULL);
 	assert(ast != NULL);
 	assert(opt != NULL);
-
-	switch (opt->io) {
-	case FSM_IO_GETC: cp = "c"; break;
-	case FSM_IO_STR:  cp = "c"; break;
-	case FSM_IO_PAIR: cp = "c"; break;
-	}
 
 	for (z = ast->zl; z != NULL; z = z->next) {
 		if (!fsm_all(z->fsm, fsm_isdfa)) {
@@ -1045,7 +1035,7 @@ lx_print_c(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 			zn++;
 		}
 
-		if (-1 == print_zone(f, ast, z, opt, cp)) {
+		if (-1 == print_zone(f, ast, z, opt)) {
 			return; /* XXX: handle error */
 		}
 	}
