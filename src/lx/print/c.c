@@ -347,7 +347,7 @@ advance_c(FILE *f, const struct fsm_options *opt, const char *cp, void *hook_opa
 		/* When libfsm's generated code advances a character, update
 		 * lx's token name buffer and position bookkeeping. */
 		if (~api_exclude & API_POS) {
-			fprintf(f, "\t\tif (!%sadvance_end(lx, %s)) { return %sERROR; }\n",
+			fprintf(f, "\tif (!%sadvance_end(lx, %s)) { return %sERROR; }\n",
 			    prefix.api, cp, prefix.tok);
 		}
 		break;
@@ -829,7 +829,6 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 	fprintf(f, "static enum %stoken\n", prefix.api);
 	fprintf(f, "z%u(struct %slx *lx)\n", zindexof(ast, z), prefix.lx);
 	fprintf(f, "{\n");
-	fprintf(f, "\n");
 
 	fprintf(f, "\tassert(lx != NULL);\n");
 	fprintf(f, "\n");
