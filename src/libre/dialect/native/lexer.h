@@ -29,9 +29,9 @@ enum lx_native_token {
 	TOK_START,
 	TOK_CLOSESUB,
 	TOK_OPENSUB,
-	TOK_EOF,
 	TOK_ERROR,
-	TOK_UNKNOWN
+	TOK_UNKNOWN,
+	TOK_EOF
 };
 
 /*
