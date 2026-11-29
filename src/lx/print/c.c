@@ -869,30 +869,6 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 		fprintf(f, "\t}\n");
 	}
 
-	fprintf(f, "\n");
-
-	{
-		switch (opt->io) {
-		case FSM_IO_GETC:
-			fprintf(f, "\tlx->lgetc = NULL;\n");
-			fprintf(f, "\n");
-			break;
-
-		case FSM_IO_STR:
-			fprintf(f, "\tlx->p = NULL;\n");
-			fprintf(f, "\n");
-			break;
-
-		case FSM_IO_PAIR:
-			fprintf(f, "\tlx->p = NULL;\n");
-			fprintf(f, "\n");
-			break;
-		}
-
-		fprintf(f, "\treturn %sERROR;", prefix.tok);
-		fprintf(f, "\n");
-	}
-
 	fprintf(f, "}\n\n");
 
 	return 0;
