@@ -177,7 +177,7 @@ print_cond(FILE *f, const struct dfavm_op_ir *op, const struct fsm_options *opt)
 }
 
 static int
-print_end(FILE *f, const struct dfavm_op_ir *op,
+print_always_end(FILE *f, const struct dfavm_op_ir *op,
 	const struct fsm_options *opt,
 	const struct fsm_hooks *hooks,
 	enum dfavm_op_end end_bits)
@@ -226,6 +226,40 @@ print_end(FILE *f, const struct dfavm_op_ir *op,
 		assert(!"unreached");
 		abort();
 	}
+}
+
+static int
+print_cond_end(FILE *f, const struct dfavm_op_ir *op,
+	const struct fsm_options *opt,
+	const struct fsm_hooks *hooks,
+	enum dfavm_op_end end_bits)
+{
+	bool brace;
+
+	switch (end_bits) {
+	case VM_END_FAIL: brace = hooks->reject != NULL; break;
+	case VM_END_SUCC: brace = hooks->accept != NULL; break;
+
+	default:
+		assert(!"unreached");
+		abort();
+	}
+
+	/* the braces are for following a non-VM_CMP_ALWAYS if,
+	 * the logic here is kind of in the wrong place */
+	if (brace) {
+		fprintf(f, "{ ");
+	}
+
+	if (-1 == print_always_end(f, op, opt, hooks, end_bits)) {
+		return -1;
+	}
+
+	if (brace) {
+		fprintf(f, " }");
+	}
+
+	return 0;
 }
 
 static void
@@ -470,9 +504,15 @@ fsm_print_cfrag(FILE *f,
 
 		switch (op->instr) {
 		case VM_OP_STOP:
-			print_cond(f, op, opt);
-			if (-1 == print_end(f, op, opt, hooks, op->u.stop.end_bits)) {
-				return -1;
+			if (op->cmp == VM_CMP_ALWAYS) {
+				if (-1 == print_always_end(f, op, opt, hooks, op->u.stop.end_bits)) {
+					return -1;
+				}
+			} else {
+				print_cond(f, op, opt);
+				if (-1 == print_cond_end(f, op, opt, hooks, op->u.stop.end_bits)) {
+					return -1;
+				}
 			}
 			break;
 
@@ -494,7 +534,7 @@ fsm_print_cfrag(FILE *f,
 				fprintf(f, "if (e - p < %zu || 0 != memcmp(p, \"", n);
 				escputbuf(f, opt, c_escputc_str, buf, n);
 				fprintf(f, "\", %zu)) ", n);
-				if (-1 == print_end(f, NULL, opt, hooks, end_bits)) {
+				if (-1 == print_cond_end(f, NULL, opt, hooks, end_bits)) {
 					return -1;
 				}
 				fprintf(f, "\n");
@@ -507,7 +547,7 @@ fsm_print_cfrag(FILE *f,
 				fprintf(f, "if (0 != strncmp(p, \"");
 				escputbuf(f, opt, c_escputc_str, buf, n);
 				fprintf(f, "\", %zu)) ", n);
-				if (-1 == print_end(f, NULL, opt, hooks, end_bits)) {
+				if (-1 == print_cond_end(f, NULL, opt, hooks, end_bits)) {
 					return -1;
 				}
 				fprintf(f, "\n");
@@ -518,7 +558,7 @@ fsm_print_cfrag(FILE *f,
 				op = tail;
 			} else {
 				print_fetch(f, opt);
-				if (-1 == print_end(f, op, opt, hooks, op->u.fetch.end_bits)) {
+				if (-1 == print_cond_end(f, op, opt, hooks, op->u.fetch.end_bits)) {
 					return -1;
 				}
 				if (opt->io == FSM_IO_PAIR) {

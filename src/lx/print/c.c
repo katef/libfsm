@@ -182,11 +182,11 @@ accept_c(FILE *f, const struct fsm_options *opt,
 		break;
 
 	case FSM_IO_STR:
-		fprintf(f, "{ lx->p = p - 1; ");
+		fprintf(f, "lx->p = p - 1; ");
 		break;
 
 	case FSM_IO_PAIR:
-		fprintf(f, "{ lx->p = p; ");
+		fprintf(f, "lx->p = p; ");
 		break;
 	}
 
@@ -228,10 +228,6 @@ accept_c(FILE *f, const struct fsm_options *opt,
 
 	fprintf(f, ";");
 
-	if (opt->io == FSM_IO_STR || opt->io == FSM_IO_PAIR) {
-		fprintf(f, " }");
-	}
-
 	return 0;
 }
 
@@ -266,8 +262,6 @@ reject_c(FILE *f, const struct fsm_options *opt,
 	 * then unget the previous character, and possibly emit its
 	 * token type and/or new z state. */
 	if (m != NULL) {
-		fprintf(f, "{ ");
-
 		unget_character(f, true);
 
 		/* re-sync before new call into zone.
@@ -292,11 +286,9 @@ reject_c(FILE *f, const struct fsm_options *opt,
 		} else {
 			fprintf(f, "lx->z(lx)");
 		}
-		fprintf(f, "; }");
+		fprintf(f, ";");
 		return 0;
 	} else {
-		fprintf(f, "{ ");
-
 		/* NULL state_metadata is for EOT, where no character was fetched */
 		if (state_metadata != NULL) {
 			unget_character(f, false);
@@ -315,7 +307,7 @@ reject_c(FILE *f, const struct fsm_options *opt,
 		break;
 	}
 
-	fprintf(f, "return %sUNKNOWN; }", prefix.tok);
+	fprintf(f, "return %sUNKNOWN;", prefix.tok);
 	return 0;
 }
 
