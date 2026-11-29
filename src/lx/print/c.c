@@ -263,26 +263,12 @@ reject_c(FILE *f, const struct fsm_options *opt,
 	}
 
 	/* If there is an AST mapping associated with this end state,
-	 * then unget the previous character (in most cases), and
-	 * possibly emit its token type and/or new z state. */
+	 * then unget the previous character, and possibly emit its
+	 * token type and/or new z state. */
 	if (m != NULL) {
-		bool has_endids;
-
 		fprintf(f, "{ ");
 
-		has_endids = state_metadata && state_metadata->end_id_count > 0;
-		if (m->token == NULL && m->to == NULL && !has_endids) {
-			unget_character(f, true, env->cp);
-		} else if (m->token == NULL && m->to == NULL && has_endids) {
-			unget_character(f, true, env->cp);
-		} else if (m->token == NULL && m->to != NULL) {
-		  	unget_character(f, true, env->cp);
-		} else if (m->token != NULL && m->to == NULL) {
-			assert(has_endids);
-		  	unget_character(f, true, env->cp);
-		} else if (m->token != NULL && m->to != NULL) {
-		  	unget_character(f, true, env->cp);
-		}
+		unget_character(f, true, env->cp);
 
 		/* re-sync before new call into zone.
 		 * p has been fetched past c */
