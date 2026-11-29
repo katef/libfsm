@@ -184,13 +184,27 @@ print_end(FILE *f, const struct dfavm_op_ir *op,
 {
 	switch (end_bits) {
 	case VM_END_FAIL:
+		/*
+		 * STOP rejects the current character, FETCH rejects at EOT.
+		 * state_metadata is NULL for EOT.
+		 */
+		if (op != NULL && op->instr == VM_OP_STOP) {
+			const struct fsm_state_metadata state_metadata = {
+				.end_ids      = op->ret != NULL ? op->ret->ids : NULL,
+				.end_id_count = op->ret != NULL ? op->ret->count : 0,
+			};
+
+			return print_hook_reject(f, opt, hooks, &state_metadata, default_reject, NULL);
+		}
+
 		return print_hook_reject(f, opt, hooks, NULL, default_reject, NULL);
 
-	case VM_END_SUCC:;
-		struct fsm_state_metadata state_metadata = {
-			.end_ids = op->ret->ids,
+	case VM_END_SUCC: {
+		const struct fsm_state_metadata state_metadata = {
+			.end_ids      = op->ret->ids,
 			.end_id_count = op->ret->count,
 		};
+
 		if (-1 == print_hook_accept(f, opt, hooks,
 			&state_metadata,
 			default_accept,
@@ -206,6 +220,7 @@ print_end(FILE *f, const struct dfavm_op_ir *op,
 		}
 
 		return 0;
+	}
 
 	default:
 		assert(!"unreached");
