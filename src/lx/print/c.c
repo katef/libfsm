@@ -123,7 +123,8 @@ static void
 unget_character(FILE *f, bool pop)
 {
 	fprintf(f, "%sungetc(lx, c); ", prefix.api);
-	if (pop && (~api_exclude & API_BUF)) {
+
+	if (pop && (~api_exclude & API_BUF) && api_tokbuf != 0) {
 		fprintf(f, "%s%spop(lx->buf_opaque); ",
 		    prefix.api, buf_op_prefix());
 	}
