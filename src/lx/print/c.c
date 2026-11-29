@@ -366,11 +366,13 @@ print_lgetc(FILE *f, const struct fsm_options *opt)
 		fprintf(f, "int\n");
 		fprintf(f, "%sfgetc(struct %slx *lx)\n", prefix.api, prefix.lx);
 		fprintf(f, "{\n");
+		fprintf(f, "\tint c;\n");
+		fprintf(f, "\n");
 		fprintf(f, "\tassert(lx != NULL);\n");
 		fprintf(f, "\tassert(lx->getc_opaque != NULL);\n");
 		fprintf(f, "\n");
 
-		fprintf(f, "\tconst int c = fgetc(lx->getc_opaque);\n");
+		fprintf(f, "\tc = fgetc(lx->getc_opaque);\n");
 		fprintf(f, "\tif (c == EOF) {\n");
 		fprintf(f, "\t\tlx->c = EOF;\n");
 		fprintf(f, "\t\treturn EOF;\n");
@@ -827,6 +829,8 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 		fprintf(f, "\n");
 	}
 
+	fprintf(f, "\t{\n");
+
 	switch (opt->io) {
 	case FSM_IO_GETC:
 		fprintf(f, "\tvoid *getc_opaque = (void *)lx;\n");
@@ -859,7 +863,6 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 		hooks.hook_opaque = &hook_env;
 
 		fprintf(f, "\n");
-		fprintf(f, "\t{\n");
 		fsm_print(f, z->fsm, opt, &hooks, FSM_PRINT_VMC);
 		fprintf(f, "\t}\n");
 	}
