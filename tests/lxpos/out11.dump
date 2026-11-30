@@ -1,0 +1,4 @@
+0-1:1,1-2: <IDENT 'x'>
+1-4:1,2-5: <ELLIPSIS '...'>
+4-5:1,5-6: <IDENT 'y'>
+6-8:1,7-9: lexically uncategorised: '..z'
