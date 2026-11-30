@@ -150,7 +150,7 @@ codegen(const struct fsm *fsm, enum fsm_io io_mode)
 
 	FILE *dev_null = fopen("/dev/null", "w");
 	assert(dev_null != NULL);
-	fsm_print(dev_null, fsm, &opt, NULL, FSM_PRINT_C);
+	fsm_print(dev_null, fsm, &opt, NULL, FSM_PRINT_VMC);
 	fclose(dev_null);
 	return 1;
 }
@@ -332,7 +332,6 @@ fuzz_all_print_functions(FILE *f, const char *pattern, bool det, bool min, const
 
 	r |= fsm_print(f, fsm, &opt, NULL, FSM_PRINT_API);
 	r |= fsm_print(f, fsm, &opt, NULL, FSM_PRINT_AWK);
-	r |= fsm_print(f, fsm, &opt, NULL, FSM_PRINT_C);
 	r |= fsm_print(f, fsm, &opt, NULL, FSM_PRINT_DOT);
 	r |= fsm_print(f, fsm, &opt, NULL, FSM_PRINT_FSM);
 	r |= fsm_print(f, fsm, &opt, NULL, FSM_PRINT_GO);

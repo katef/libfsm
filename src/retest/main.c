@@ -174,11 +174,10 @@ usage(void)
 	fprintf(stderr, "             sets implementation type:\n");
 	fprintf(stderr, "                 vm        interpret vm instructions (default)\n");
 	fprintf(stderr, "                 asm/goasm generate assembly and assemble\n");
-	fprintf(stderr, "                 c         compile as per FSM_PRINT_C()\n");
-	fprintf(stderr, "                 vmc       compile as per FSM_PRINT_VMC()\n");
-	fprintf(stderr, "                 vmops     compile as per FSM_PRINT_VMOPS_{C,H,MAIN}()\n");
-	fprintf(stderr, "                 rust      compile as per FSM_PRINT_RUST()\n");
-	fprintf(stderr, "                 llvm      compile as per FSM_PRINT_LLVM()\n");
+	fprintf(stderr, "                 vmc       compile as per FSM_PRINT_VMC\n");
+	fprintf(stderr, "                 vmops     compile as per FSM_PRINT_VMOPS_{C,H,MAIN}\n");
+	fprintf(stderr, "                 rust      compile as per FSM_PRINT_RUST\n");
+	fprintf(stderr, "                 llvm      compile as per FSM_PRINT_LLVM\n");
 
 	fprintf(stderr, "\n");
 	fprintf(stderr, "        -x <encoding>\n");
@@ -1271,8 +1270,6 @@ main(int argc, char *argv[])
 			case 'l':
 				if (strcmp(optarg, "asm") == 0) {
 					impl = IMPL_VMASM;
-				} else if (strcmp(optarg, "c") == 0) {
-					impl = IMPL_C;
 				} else if (strcmp(optarg, "go") == 0) {
 					impl = IMPL_GO;
 				} else if (strcmp(optarg, "goasm") == 0) {
