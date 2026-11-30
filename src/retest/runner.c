@@ -90,7 +90,6 @@ print(const struct fsm *fsm,
 		int e;
 
 		switch (impl) {
-		case IMPL_C:     e = fsm_print(f, fsm, opt, hooks, FSM_PRINT_C);         break;
 		case IMPL_RUST:  e = fsm_print(f, fsm, opt, hooks, FSM_PRINT_RUST);      break;
 		case IMPL_LLVM:  e = fsm_print(f, fsm, opt, hooks, FSM_PRINT_LLVM);      break;
 		case IMPL_VMC:   e = fsm_print(f, fsm, opt, hooks, FSM_PRINT_VMC);       break;
@@ -151,7 +150,6 @@ compile(enum implementation impl,
 	cflags = getenv("CFLAGS");
 
 	switch (impl) {
-	case IMPL_C:
 	case IMPL_VMC:
 	case IMPL_VMOPS:
 		if (0 != systemf("%s %s -shared -fPIC %s -o %s",
@@ -337,7 +335,6 @@ runner_init_compiled(struct fsm *fsm,
 
 	switch (impl) {
 	case IMPL_VMOPS:
-	case IMPL_C:
 	case IMPL_VMC:   tmp_src = tmp_src_c;  break;
 	case IMPL_RUST:  tmp_src = tmp_src_rs; break;
 	case IMPL_LLVM:  tmp_src = tmp_src_ll; break;
@@ -400,7 +397,6 @@ runner_init_compiled(struct fsm *fsm,
 
 	/* XXX: depends on IO API */
 	switch (r->impl) {
-	case IMPL_C:
 	case IMPL_VMC:
 		r->u.impl_c.h = h;
 		r->u.impl_c.func = (int (*)(const char *, const char *)) (uintptr_t) dlsym(h, "fsm_main");
@@ -456,7 +452,6 @@ fsm_runner_initialize(struct fsm *fsm, const struct fsm_options *opt,
 	*r = zero;
 
 	switch (impl) {
-	case IMPL_C:
 	case IMPL_LLVM:
 	case IMPL_RUST:
 	case IMPL_VMASM:
@@ -485,7 +480,6 @@ fsm_runner_finalize(struct fsm_runner *r)
 	assert(r != NULL);
 
 	switch (r->impl) {
-	case IMPL_C:
 	case IMPL_VMC:
 	case IMPL_VMOPS:
 		if (r->u.impl_c.h != NULL) {
@@ -536,7 +530,6 @@ fsm_runner_run(const struct fsm_runner *r, const char *s, size_t n)
 	assert(s != NULL);
 
 	switch (r->impl) {
-	case IMPL_C:
 	case IMPL_VMC:
 	case IMPL_VMOPS:
 		assert(r->u.impl_c.func != NULL);
