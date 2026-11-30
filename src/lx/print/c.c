@@ -1066,7 +1066,7 @@ print_example(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 		fprintf(f, "\t\tswitch (t) {\n");
 
 		for (t = ast->tl; t != NULL; t = t->next) {
-			fsm_state_t s;
+			fsm_state_t s, start;
 			char buf[50]; /* 50 looks reasonable for an on-screen limit */
 			int n;
 
@@ -1074,7 +1074,7 @@ print_example(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 				return -1;
 			}
 
-			if (!fsm_getstart(z->fsm, &s)) {
+			if (!fsm_getstart(z->fsm, &start) || s == start) {
 				continue;
 			}
 

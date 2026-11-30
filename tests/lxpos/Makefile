@@ -77,3 +77,11 @@ test:: ${TEST_OUTDIR.tests/lxpos}/${buf}-${getc}-${io}-res${n}
 .endfor
 .endfor
 
+# this is fragile, but it'll do as a smoke test
+# really we should add a call to lx_example() to the dump harness
+${BUILD}/tests/lxpos/example-res: ${BUILD}/tests/lxpos/dyn-none-str-lexer.c
+	grep -q 'case TOK_BRACE_L: return "{";' ${.ALLSRC}; \
+	if [ $$? -eq 0 ]; then echo PASS; else echo FAIL; fi \
+	> $@
+
+test:: ${BUILD}/tests/lxpos/example-res
