@@ -6,8 +6,9 @@ TEST_OUTDIR.tests/lxpos = ${BUILD}/tests/lxpos
 
 LX_BIN?=${BUILD}/bin/lx
 
-# for lx -l test
-LEXER += tests/lxpos/lexer.lx
+# I'm not using LEXER += ... here, because I don't want to generate lexer.[ch]
+test::
+	${LX_BIN} -l test < tests/lxpos/lexer.lx
 
 # TODO: avoid iterating over getc for -k of non-getc
 .for buf in dyn fixed
