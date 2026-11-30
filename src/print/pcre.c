@@ -26,29 +26,29 @@ pcre_escputc(FILE *f, const struct fsm_options *opt, char c)
 	}
 
 	switch (c) {
-	case '^': return fputs("\\^", f);
-	case '$': return fputs("\\$", f);
-	case '(': return fputs("\\(", f);
-	case ')': return fputs("\\)", f);
+	case '^': return fprintf(f, "\\^");
+	case '$': return fprintf(f, "\\$");
+	case '(': return fprintf(f, "\\(");
+	case ')': return fprintf(f, "\\)");
 
-	case '|': return fputs("\\|", f);
-	case '[': return fputs("\\[", f);
-	case ']': return fputs("\\]", f);
-	case '+': return fputs("\\+", f);
-	case '*': return fputs("\\*", f);
-	case '?': return fputs("\\?", f);
-	case '.': return fputs("\\.", f);
-	case '{': return fputs("\\{", f);
-	case '}': return fputs("\\}", f);
+	case '|': return fprintf(f, "\\|");
+	case '[': return fprintf(f, "\\[");
+	case ']': return fprintf(f, "\\]");
+	case '+': return fprintf(f, "\\+");
+	case '*': return fprintf(f, "\\*");
+	case '?': return fprintf(f, "\\?");
+	case '.': return fprintf(f, "\\.");
+	case '{': return fprintf(f, "\\{");
+	case '}': return fprintf(f, "\\}");
 
-	case '\f': return fputs("\\f", f);
-	case '\n': return fputs("\\n", f);
-	case '\r': return fputs("\\r", f);
-	case '\t': return fputs("\\t", f);
+	case '\f': return fprintf(f, "\\f");
+	case '\n': return fprintf(f, "\\n");
+	case '\r': return fprintf(f, "\\r");
+	case '\t': return fprintf(f, "\\t");
 
 	/* TODO: probably others; this is a cursory attempt */
 
-	case '\\': return fputs("\\\\", f);
+	case '\\': return fprintf(f, "\\\\");
 
 	default:
 		break;
