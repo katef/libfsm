@@ -90,10 +90,12 @@ lx_ungetc(struct lx *lx, int c)
 int
 lx_fgetc(struct lx *lx)
 {
+	int c;
+
 	assert(lx != NULL);
 	assert(lx->getc_opaque != NULL);
 
-	const int c = fgetc(lx->getc_opaque);
+	c = fgetc(lx->getc_opaque);
 	if (c == EOF) {
 		lx->c = EOF;
 		return EOF;
@@ -194,9 +196,6 @@ lx_dynfree(void *buf_opaque)
 static enum lx_token
 z0(struct lx *lx)
 {
-	int has_consumed_input = 0;
-	int c;
-
 	assert(lx != NULL);
 
 	if (lx->clear != NULL) {
@@ -205,73 +204,31 @@ z0(struct lx *lx)
 
 	lx->start = lx->end;
 
+	{
 	void *getc_opaque = (void *)lx;
-	enum {
-		S0, S1, S2
-	} state;
 
-	state = S0;
+	int c;
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	while (c = fsm_getc(getc_opaque), c != EOF) {
-		has_consumed_input = 1;
-		switch (state) {
-		case S0: /* e.g. "" */
-			switch ((unsigned char) c) {
-			case '\n': state = S2; break;
-			default: state = S1; break;
-			}
-			break;
+	if (c == '\n') goto l0;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_UNKNOWN; }
 
-		case S1: /* e.g. "" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z(lx);
+	(void) c;
 
-		case S2: /* e.g. "" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z1, lx->z(lx);
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z(lx);
 
-		default:
-			; /* unreached */
-		}
+l0: /* e.g. "" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z1, lx->z(lx); }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z1, lx->z(lx);
 	}
-
-	/* end states */
-	switch (state) {
-	case S1: return TOK_UNKNOWN;
-	case S2: return lx->z = z1, lx->z(lx);
-	default: 
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-	}
-
-		switch (state) {
-		case S0:
-		case S1:
-		case S2:
-			break;
-
-		default:
-			if (lx->push != NULL) {
-				if (-1 == lx->push(lx->buf_opaque, (char)c)) {
-					return TOK_ERROR;
-				}
-			}
-			break;
-
-		}
-
-	lx->lgetc = NULL;
-
-	if (!has_consumed_input) {
-		return TOK_EOF;
-	} 
-	return TOK_ERROR;
 }
 
 static enum lx_token
 z1(struct lx *lx)
 {
-	int has_consumed_input = 0;
-	int c;
-
 	assert(lx != NULL);
 
 	if (lx->clear != NULL) {
@@ -280,122 +237,67 @@ z1(struct lx *lx)
 
 	lx->start = lx->end;
 
+	{
 	void *getc_opaque = (void *)lx;
-	enum {
-		S0, S1, S2, S3, S4, S5
-	} state;
 
-	state = S0;
+	int c;
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	while (c = fsm_getc(getc_opaque), c != EOF) {
-		has_consumed_input = 1;
-		switch (state) {
-		case S0: /* e.g. "" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9': state = S1; break;
-			case ',': state = S2; break;
-			case '#': state = S3; break;
-			case '\t':
-			case '\n':
-			case '\r':
-			case ' ': state = S4; break;
-			case ']': state = S5; break;
-			default:  
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-			}
-			break;
+	if (c <= '\b') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '\n') goto l3;
+	if (c <= '\f') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '\r') goto l3;
+	if (c <= '\x1f') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == ' ') goto l3;
+	if (c <= '"') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '#') goto l2;
+	if (c <= '+') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == ',') goto l1;
+	if (c <= '/') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '9') goto l0;
+	if (c <= '\\') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c != ']') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z5, TOK_CLOSEENDIDS; }
 
-		case S1: /* e.g. "0" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9': break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_ENDID;
-			}
-			break;
+	(void) c;
 
-		case S2: /* e.g. "," */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_COMMA;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z5, TOK_CLOSEENDIDS;
 
-		case S3: /* e.g. "#" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z0, lx->z(lx);
+l0: /* e.g. "0" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_ENDID; }
 
-		case S4: /* e.g. "\\x09" */
-			switch ((unsigned char) c) {
-			case '\t':
-			case '\n':
-			case '\r':
-			case ' ': break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z(lx);
-			}
-			break;
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_ENDID; }
+	if (c <= '9') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_ENDID;
 
-		case S5: /* e.g. "]" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z5, TOK_CLOSEENDIDS;
+l1: /* e.g. "," */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_COMMA; }
 
-		default:
-			; /* unreached */
-		}
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_COMMA;
+
+l2: /* e.g. "#" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z0, lx->z(lx); }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z0, lx->z(lx);
+
+l3: /* e.g. "\\x09" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
+
+	if (c == '\t') goto l3;
+	if (c == '\n') goto l3;
+	if (c == '\r') goto l3;
+	if (c == ' ') goto l3;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z(lx);
 	}
-
-	/* end states */
-	switch (state) {
-	case S1: return TOK_ENDID;
-	case S2: return TOK_COMMA;
-	case S3: return lx->z = z0, lx->z(lx);
-	case S4: return TOK_EOF;
-	case S5: return lx->z = z5, TOK_CLOSEENDIDS;
-	default: 
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-	}
-
-		switch (state) {
-		case S3:
-		case S4:
-			break;
-
-		default:
-			if (lx->push != NULL) {
-				if (-1 == lx->push(lx->buf_opaque, (char)c)) {
-					return TOK_ERROR;
-				}
-			}
-			break;
-
-		}
-
-	lx->lgetc = NULL;
-
-	if (!has_consumed_input) {
-		return TOK_EOF;
-	} 
-	return TOK_ERROR;
 }
 
 static enum lx_token
 z2(struct lx *lx)
 {
-	int has_consumed_input = 0;
-	int c;
-
 	assert(lx != NULL);
 
 	if (lx->clear != NULL) {
@@ -404,63 +306,31 @@ z2(struct lx *lx)
 
 	lx->start = lx->end;
 
+	{
 	void *getc_opaque = (void *)lx;
-	enum {
-		S0, S1, S2
-	} state;
 
-	state = S0;
+	int c;
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	while (c = fsm_getc(getc_opaque), c != EOF) {
-		has_consumed_input = 1;
-		switch (state) {
-		case S0: /* e.g. "" */
-			switch ((unsigned char) c) {
-			case '\'': state = S2; break;
-			default: state = S1; break;
-			}
-			break;
+	if (c == '\'') goto l0;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CHAR; }
 
-		case S1: /* e.g. "" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_CHAR;
+	(void) c;
 
-		case S2: /* e.g. "'" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z5, TOK_LABEL;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_CHAR;
 
-		default:
-			; /* unreached */
-		}
+l0: /* e.g. "'" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z5, TOK_LABEL; }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z5, TOK_LABEL;
 	}
-
-	/* end states */
-	switch (state) {
-	case S1: return TOK_CHAR;
-	case S2: return lx->z = z5, TOK_LABEL;
-	default: 
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-	}
-
-		if (lx->push != NULL) {
-			if (-1 == lx->push(lx->buf_opaque, (char)c)) {
-				return TOK_ERROR;
-			}
-		}
-
-	lx->lgetc = NULL;
-
-	if (!has_consumed_input) {
-		return TOK_EOF;
-	} 
-	return TOK_ERROR;
 }
 
 static enum lx_token
 z3(struct lx *lx)
 {
-	int has_consumed_input = 0;
-	int c;
-
 	assert(lx != NULL);
 
 	if (lx->clear != NULL) {
@@ -469,165 +339,85 @@ z3(struct lx *lx)
 
 	lx->start = lx->end;
 
+	{
 	void *getc_opaque = (void *)lx;
-	enum {
-		S0, S1, S2, S3, S4, S5, S6, S7
-	} state;
 
-	state = S0;
+	int c;
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	while (c = fsm_getc(getc_opaque), c != EOF) {
-		has_consumed_input = 1;
-		switch (state) {
-		case S0: /* e.g. "" */
-			switch ((unsigned char) c) {
-			case '\\': state = S1; break;
-			case '"': state = S3; break;
-			default: state = S2; break;
-			}
-			break;
+	if (c == '"') goto l2;
+	if (c == '\\') goto l0;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CHAR; }
 
-		case S1: /* e.g. "\\" */
-			switch ((unsigned char) c) {
-			case 'x': state = S4; break;
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7': state = S5; break;
-			case '"':
-			case '\\':
-			case 'f':
-			case 'n':
-			case 'r':
-			case 't':
-			case 'v': state = S6; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_CHAR;
-			}
-			break;
+	(void) c;
 
-		case S2: /* e.g. "\\x00" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_CHAR;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_CHAR;
 
-		case S3: /* e.g. "\"" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z5, TOK_LABEL;
+l0: /* e.g. "\\" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CHAR; }
 
-		case S4: /* e.g. "\\x" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f': state = S7; break;
-			default:  
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-			}
-			break;
+	if (c == '"') goto l4;
+	if (c == '0') goto l3;
+	if (c == '1') goto l3;
+	if (c == '2') goto l3;
+	if (c == '3') goto l3;
+	if (c == '4') goto l3;
+	if (c == '5') goto l3;
+	if (c == '6') goto l3;
+	if (c == '7') goto l3;
+	if (c == '\\') goto l4;
+	if (c == 'f') goto l4;
+	if (c == 'n') goto l4;
+	if (c == 'r') goto l4;
+	if (c == 't') goto l4;
+	if (c == 'v') goto l4;
+	if (c != 'x') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_CHAR; }
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-		case S5: /* e.g. "\\0" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7': break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_OCT;
-			}
-			break;
+	if (c <= '/') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '9') goto l1;
+	if (c <= '@') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= 'F') goto l1;
+	if (c <= '`') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c > 'f') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-		case S6: /* e.g. "\\\"" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_ESC;
+l1: /* e.g. "\\x0" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
 
-		case S7: /* e.g. "\\x0" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f': break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_HEX;
-			}
-			break;
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_HEX; }
+	if (c <= '9') goto l1;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_HEX; }
+	if (c <= 'F') goto l1;
+	if (c <= '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_HEX; }
+	if (c <= 'f') goto l1;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_HEX;
 
-		default:
-			; /* unreached */
-		}
+l2: /* e.g. "\"" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z5, TOK_LABEL; }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z5, TOK_LABEL;
+
+l3: /* e.g. "\\0" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_OCT; }
+	if (c <= '7') goto l3;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_OCT;
+
+l4: /* e.g. "\\\"" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_ESC; }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_ESC;
 	}
-
-	/* end states */
-	switch (state) {
-	case S1: return TOK_CHAR;
-	case S2: return TOK_CHAR;
-	case S3: return lx->z = z5, TOK_LABEL;
-	case S5: return TOK_OCT;
-	case S6: return TOK_ESC;
-	case S7: return TOK_HEX;
-	default: 
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-	}
-
-		if (lx->push != NULL) {
-			if (-1 == lx->push(lx->buf_opaque, (char)c)) {
-				return TOK_ERROR;
-			}
-		}
-
-	lx->lgetc = NULL;
-
-	if (!has_consumed_input) {
-		return TOK_EOF;
-	} 
-	return TOK_ERROR;
 }
 
 static enum lx_token
 z4(struct lx *lx)
 {
-	int has_consumed_input = 0;
-	int c;
-
 	assert(lx != NULL);
 
 	if (lx->clear != NULL) {
@@ -636,73 +426,31 @@ z4(struct lx *lx)
 
 	lx->start = lx->end;
 
+	{
 	void *getc_opaque = (void *)lx;
-	enum {
-		S0, S1, S2
-	} state;
 
-	state = S0;
+	int c;
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	while (c = fsm_getc(getc_opaque), c != EOF) {
-		has_consumed_input = 1;
-		switch (state) {
-		case S0: /* e.g. "" */
-			switch ((unsigned char) c) {
-			case '\n': state = S2; break;
-			default: state = S1; break;
-			}
-			break;
+	if (c == '\n') goto l0;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_UNKNOWN; }
 
-		case S1: /* e.g. "" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z(lx);
+	(void) c;
 
-		case S2: /* e.g. "" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z5, lx->z(lx);
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z(lx);
 
-		default:
-			; /* unreached */
-		}
+l0: /* e.g. "" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z5, lx->z(lx); }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z5, lx->z(lx);
 	}
-
-	/* end states */
-	switch (state) {
-	case S1: return TOK_UNKNOWN;
-	case S2: return lx->z = z5, lx->z(lx);
-	default: 
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-	}
-
-		switch (state) {
-		case S0:
-		case S1:
-		case S2:
-			break;
-
-		default:
-			if (lx->push != NULL) {
-				if (-1 == lx->push(lx->buf_opaque, (char)c)) {
-					return TOK_ERROR;
-				}
-			}
-			break;
-
-		}
-
-	lx->lgetc = NULL;
-
-	if (!has_consumed_input) {
-		return TOK_EOF;
-	} 
-	return TOK_ERROR;
 }
 
 static enum lx_token
 z5(struct lx *lx)
 {
-	int has_consumed_input = 0;
-	int c;
-
 	assert(lx != NULL);
 
 	if (lx->clear != NULL) {
@@ -711,847 +459,276 @@ z5(struct lx *lx)
 
 	lx->start = lx->end;
 
+	{
 	void *getc_opaque = (void *)lx;
-	enum {
-		S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, 
-		S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, 
-		S20, S21, S22, S23, S24
-	} state;
 
-	state = S0;
+	int c;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
 
-	while (c = fsm_getc(getc_opaque), c != EOF) {
-		has_consumed_input = 1;
-		switch (state) {
-		case S0: /* e.g. "" */
-			switch ((unsigned char) c) {
-			case '.': state = S1; break;
-			case ',': state = S2; break;
-			case ';': state = S3; break;
-			case '?': state = S4; break;
-			case '-': state = S5; break;
-			case '[': state = S6; break;
-			case '=': state = S7; break;
-			case 'e': state = S8; break;
-			case 's': state = S9; break;
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 't':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case '\'': state = S11; break;
-			case '"': state = S12; break;
-			case '#': state = S13; break;
-			case '\t':
-			case '\n':
-			case '\r':
-			case ' ': state = S14; break;
-			default:  
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-			}
-			break;
+	if (c <= '\b') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '\n') goto l21;
+	if (c <= '\f') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '\r') goto l21;
+	if (c <= '\x1f') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == ' ') goto l21;
+	if (c == '!') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '"') goto l19;
+	if (c == '#') goto l20;
+	if (c <= '&') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '\'') goto l18;
+	if (c <= '+') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == ',') goto l2;
+	if (c == '-') goto l5;
+	if (c == '.') goto l1;
+	if (c == '/') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '9') goto l0;
+	if (c == ':') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == ';') goto l3;
+	if (c == '<') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '=') goto l7;
+	if (c == '>') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '?') goto l4;
+	if (c == '@') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= 'Z') goto l0;
+	if (c == '[') goto l6;
+	if (c <= '^') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= 'd') goto l0;
+	if (c == 'e') goto l8;
+	if (c <= 'r') goto l0;
+	if (c == 's') goto l12;
+	if (c > 'z') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-		case S1: /* e.g. "." */
-			switch ((unsigned char) c) {
-			case '.': state = S24; break;
-			default:  
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-			}
-			break;
+l0: /* e.g. "0" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
 
-		case S2: /* e.g. "," */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_COMMA;
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
 
-		case S3: /* e.g. ";" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_SEP;
+l1: /* e.g. "." */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-		case S4: /* e.g. "\077" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_ANY;
+	if (c != '.') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_RANGE; }
 
-		case S5: /* e.g. "-" */
-			switch ((unsigned char) c) {
-			case '>': state = S23; break;
-			default:  
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-			}
-			break;
+	(void) c;
 
-		case S6: /* e.g. "[" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z1, TOK_OPENENDIDS;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_RANGE;
 
-		case S7: /* e.g. "=" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_EQUALS;
+l2: /* e.g. "," */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_COMMA; }
 
-		case S8: /* e.g. "e" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 's':
-			case 't':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case 'n': state = S20; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+	(void) c;
 
-		case S9: /* e.g. "s" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 's':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case 't': state = S15; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_COMMA;
 
-		case S10: /* e.g. "0" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 's':
-			case 't':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+l3: /* e.g. ";" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_SEP; }
 
-		case S11: /* e.g. "'" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z2, lx->z(lx);
+	(void) c;
 
-		case S12: /* e.g. "\"" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z3, lx->z(lx);
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_SEP;
 
-		case S13: /* e.g. "#" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z4, lx->z(lx);
+l4: /* e.g. "\077" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_ANY; }
 
-		case S14: /* e.g. "\\x09" */
-			switch ((unsigned char) c) {
-			case '\t':
-			case '\n':
-			case '\r':
-			case ' ': break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z(lx);
-			}
-			break;
+	(void) c;
 
-		case S15: /* e.g. "st" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 's':
-			case 't':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case 'a': state = S16; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_ANY;
 
-		case S16: /* e.g. "sta" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 's':
-			case 't':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case 'r': state = S17; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+l5: /* e.g. "-" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-		case S17: /* e.g. "star" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 's':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case 't': state = S18; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+	if (c != '>') { lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_TO; }
 
-		case S18: /* e.g. "start" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 's':
-			case 't':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case ':': state = S19; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+	(void) c;
 
-		case S19: /* e.g. "start:" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_START;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_TO;
 
-		case S20: /* e.g. "en" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 's':
-			case 't':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case 'd': state = S21; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+l6: /* e.g. "[" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z1, TOK_OPENENDIDS; }
 
-		case S21: /* e.g. "end" */
-			switch ((unsigned char) c) {
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-			case '4':
-			case '5':
-			case '6':
-			case '7':
-			case '8':
-			case '9':
-			case 'A':
-			case 'B':
-			case 'C':
-			case 'D':
-			case 'E':
-			case 'F':
-			case 'G':
-			case 'H':
-			case 'I':
-			case 'J':
-			case 'K':
-			case 'L':
-			case 'M':
-			case 'N':
-			case 'O':
-			case 'P':
-			case 'Q':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'U':
-			case 'V':
-			case 'W':
-			case 'X':
-			case 'Y':
-			case 'Z':
-			case '_':
-			case 'a':
-			case 'b':
-			case 'c':
-			case 'd':
-			case 'e':
-			case 'f':
-			case 'g':
-			case 'h':
-			case 'i':
-			case 'j':
-			case 'k':
-			case 'l':
-			case 'm':
-			case 'n':
-			case 'o':
-			case 'p':
-			case 'q':
-			case 'r':
-			case 's':
-			case 't':
-			case 'u':
-			case 'v':
-			case 'w':
-			case 'x':
-			case 'y':
-			case 'z': state = S10; break;
-			case ':': state = S22; break;
-			default:  lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
-			}
-			break;
+	(void) c;
 
-		case S22: /* e.g. "end:" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_END;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z1, TOK_OPENENDIDS;
 
-		case S23: /* e.g. "->" */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_TO;
+l7: /* e.g. "=" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EQUALS; }
 
-		case S24: /* e.g. ".." */
-			lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_RANGE;
+	(void) c;
 
-		default:
-			; /* unreached */
-		}
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_EQUALS;
+
+l8: /* e.g. "e" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'm') goto l0;
+	if (c == 'n') goto l9;
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
+
+l9: /* e.g. "en" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'c') goto l0;
+	if (c == 'd') goto l10;
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
+
+l10: /* e.g. "end" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c == ':') goto l11;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
+
+l11: /* e.g. "end:" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_END; }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_END;
+
+l12: /* e.g. "s" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 's') goto l0;
+	if (c == 't') goto l13;
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
+
+l13: /* e.g. "st" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == 'a') goto l14;
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
+
+l14: /* e.g. "sta" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'q') goto l0;
+	if (c == 'r') goto l15;
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
+
+l15: /* e.g. "star" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 's') goto l0;
+	if (c == 't') goto l16;
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
+
+l16: /* e.g. "start" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_IDENT; }
+
+	if (c <= '/') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= '9') goto l0;
+	if (c == ':') goto l17;
+	if (c <= '@') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'Z') goto l0;
+	if (c <= '^') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c == '_') goto l0;
+	if (c == '`') { lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT; }
+	if (c <= 'z') goto l0;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_IDENT;
+
+l17: /* e.g. "start:" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_START; }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return TOK_START;
+
+l18: /* e.g. "'" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z2, lx->z(lx); }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z2, lx->z(lx);
+
+l19: /* e.g. "\"" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z3, lx->z(lx); }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z3, lx->z(lx);
+
+l20: /* e.g. "#" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z4, lx->z(lx); }
+
+	(void) c;
+
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z = z4, lx->z(lx);
+
+l21: /* e.g. "\\x09" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
+
+	if (c == '\t') goto l21;
+	if (c == '\n') goto l21;
+	if (c == '\r') goto l21;
+	if (c == ' ') goto l21;
+	lx_ungetc(lx, c); lx_dynpop(lx->buf_opaque); return lx->z(lx);
 	}
-
-	/* end states */
-	switch (state) {
-	case S2: return TOK_COMMA;
-	case S3: return TOK_SEP;
-	case S4: return TOK_ANY;
-	case S6: return lx->z = z1, TOK_OPENENDIDS;
-	case S7: return TOK_EQUALS;
-	case S8: return TOK_IDENT;
-	case S9: return TOK_IDENT;
-	case S10: return TOK_IDENT;
-	case S11: return lx->z = z2, lx->z(lx);
-	case S12: return lx->z = z3, lx->z(lx);
-	case S13: return lx->z = z4, lx->z(lx);
-	case S14: return TOK_EOF;
-	case S15: return TOK_IDENT;
-	case S16: return TOK_IDENT;
-	case S17: return TOK_IDENT;
-	case S18: return TOK_IDENT;
-	case S19: return TOK_START;
-	case S20: return TOK_IDENT;
-	case S21: return TOK_IDENT;
-	case S22: return TOK_END;
-	case S23: return TOK_TO;
-	case S24: return TOK_RANGE;
-	default: 
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-	}
-
-		switch (state) {
-		case S11:
-		case S12:
-		case S13:
-		case S14:
-			break;
-
-		default:
-			if (lx->push != NULL) {
-				if (-1 == lx->push(lx->buf_opaque, (char)c)) {
-					return TOK_ERROR;
-				}
-			}
-			break;
-
-		}
-
-	lx->lgetc = NULL;
-
-	if (!has_consumed_input) {
-		return TOK_EOF;
-	} 
-	return TOK_ERROR;
 }
 
 const char *
@@ -1575,9 +752,9 @@ lx_name(enum lx_token t)
 	case TOK_OCT: return "OCT";
 	case TOK_ESC: return "ESC";
 	case TOK_LABEL: return "LABEL";
-	case TOK_EOF:     return "EOF";
-	case TOK_ERROR:   return "ERROR";
+	case TOK_ERROR: return "ERROR";
 	case TOK_UNKNOWN: return "UNKNOWN";
+	case TOK_EOF: return "EOF";
 	default: return "?";
 	}
 }
@@ -1606,6 +783,9 @@ lx_example(enum lx_token (*z)(struct lx *), enum lx_token t)
 		case TOK_OCT: return "";
 		case TOK_ESC: return "";
 		case TOK_LABEL: return "";
+		case TOK_ERROR: return "";
+		case TOK_UNKNOWN: return "";
+		case TOK_EOF: return "";
 		default: goto error;
 		}
 	} else
@@ -1628,6 +808,9 @@ lx_example(enum lx_token (*z)(struct lx *), enum lx_token t)
 		case TOK_OCT: return "";
 		case TOK_ESC: return "";
 		case TOK_LABEL: return "";
+		case TOK_ERROR: return "";
+		case TOK_UNKNOWN: return "";
+		case TOK_EOF: return "";
 		default: goto error;
 		}
 	} else
@@ -1650,6 +833,9 @@ lx_example(enum lx_token (*z)(struct lx *), enum lx_token t)
 		case TOK_OCT: return "";
 		case TOK_ESC: return "";
 		case TOK_LABEL: return "";
+		case TOK_ERROR: return "";
+		case TOK_UNKNOWN: return "";
+		case TOK_EOF: return "";
 		default: goto error;
 		}
 	} else
@@ -1672,6 +858,9 @@ lx_example(enum lx_token (*z)(struct lx *), enum lx_token t)
 		case TOK_OCT: return "";
 		case TOK_ESC: return "";
 		case TOK_LABEL: return "";
+		case TOK_ERROR: return "";
+		case TOK_UNKNOWN: return "";
+		case TOK_EOF: return "";
 		default: goto error;
 		}
 	} else
@@ -1694,6 +883,9 @@ lx_example(enum lx_token (*z)(struct lx *), enum lx_token t)
 		case TOK_OCT: return "";
 		case TOK_ESC: return "";
 		case TOK_LABEL: return "";
+		case TOK_ERROR: return "";
+		case TOK_UNKNOWN: return "";
+		case TOK_EOF: return "";
 		default: goto error;
 		}
 	} else
@@ -1716,6 +908,9 @@ lx_example(enum lx_token (*z)(struct lx *), enum lx_token t)
 		case TOK_OCT: return "";
 		case TOK_ESC: return "";
 		case TOK_LABEL: return "";
+		case TOK_ERROR: return "";
+		case TOK_UNKNOWN: return "";
+		case TOK_EOF: return "";
 		default: goto error;
 		}
 	}
