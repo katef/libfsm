@@ -183,9 +183,9 @@ print_vm_op(FILE *f, struct dfavm_vm_op *op)
 
 	if (op->cmp != VM_CMP_ALWAYS) {
 		if (isprint(op->cmp_arg)) {
-			fprintf(f, " '%c'", op->cmp_arg);
+			fprintf(f, " '%c'", (char) op->cmp_arg);
 		} else {
-			fprintf(f, " 0x%02x",(unsigned)op->cmp_arg);
+			fprintf(f, " 0x%02x", op->cmp_arg);
 		}
 
 		nargs++;

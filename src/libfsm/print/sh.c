@@ -171,7 +171,7 @@ print_cond(FILE *f, const struct dfavm_op_ir *op)
 
 	fprintf(f, "[[ ");
 
-	c = op->cmp_arg;
+	c = (char) op->cmp_arg;
 
 	if (c == '\0') {
 		fprintf(f, "$c %s ''", str_operator(op->cmp));

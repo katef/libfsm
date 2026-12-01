@@ -237,15 +237,15 @@ print_asm_amd64(FILE *f,
 					if (op->cmp != VM_CMP_ALWAYS) {
 						switch (dialect) {
 						case AMD64_ATT:
-							fprintf(f, "\tcmpl    $0x%02x,%%%s\n", (unsigned)op->cmp_arg, chr_reg);
+							fprintf(f, "\tcmpl    $0x%02x,%%%s\n", op->cmp_arg, chr_reg);
 							break;
 
 						case AMD64_NASM:
-							fprintf(f, "\tCMP   %s,%02xh\n", chr_reg, (unsigned)op->cmp_arg);
+							fprintf(f, "\tCMP   %s,%02xh\n", chr_reg, op->cmp_arg);
 							break;
 
 						case AMD64_GO:
-							fprintf(f, "\tCMPL   %s, $0x%02x\n", chr_reg, (unsigned)op->cmp_arg);
+							fprintf(f, "\tCMPL   %s, $0x%02x\n", chr_reg, op->cmp_arg);
 							break;
 						}
 					}
@@ -307,15 +307,15 @@ print_asm_amd64(FILE *f,
 				if (op->cmp != VM_CMP_ALWAYS) {
 					switch (dialect) {
 					case AMD64_ATT:
-						fprintf(f, "\tcmpl    $0x%02x, %%%s\n", (unsigned)op->cmp_arg, chr_reg);
+						fprintf(f, "\tcmpl    $0x%02x, %%%s\n", op->cmp_arg, chr_reg);
 						break;
 
 					case AMD64_NASM:
-						fprintf(f, "\tCMP   %s, %02xh\n", chr_reg, (unsigned)op->cmp_arg);
+						fprintf(f, "\tCMP   %s, %02xh\n", chr_reg, op->cmp_arg);
 						break;
 
 					case AMD64_GO:
-						fprintf(f, "\tCMPL    %s, $0x%02x\n", chr_reg, (unsigned)op->cmp_arg);
+						fprintf(f, "\tCMPL    %s, $0x%02x\n", chr_reg, op->cmp_arg);
 						break;
 					}
 				}

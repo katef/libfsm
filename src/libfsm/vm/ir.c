@@ -209,9 +209,9 @@ print_op_ir(FILE *f, struct dfavm_op_ir *op)
 
 	if (op->cmp != VM_CMP_ALWAYS) {
 		if (isprint(op->cmp_arg)) {
-			n = snprintf(opstr, nop, " '%c'", op->cmp_arg);
+			n = snprintf(opstr, nop, " '%c'", (char) op->cmp_arg);
 		} else {
-			n = snprintf(opstr, nop, " 0x%02x",(unsigned)op->cmp_arg);
+			n = snprintf(opstr, nop, " 0x%02x", op->cmp_arg);
 		}
 
 		opstr += n;

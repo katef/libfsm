@@ -82,7 +82,7 @@ encode_opasm_v2(const struct dfavm_vm_op *instr, size_t ninstr)
 		case VM_OP_FETCH:
 			instr_bits = VM_V2_OP_FETCH;
 			cmp_bits   = 0;
-			cmp_arg    = 0;
+			cmp_arg    = '\0';
 			result_bit = (op->u.fetch.end_bits == VM_END_SUCC) ? 0x1 : 0x0;
 			dest_arg   = 0;
 			break;
