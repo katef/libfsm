@@ -82,7 +82,7 @@ struct dfavm_op_ir {
 	uint32_t num_incoming:31; // number of branches to this instruction, :31 for packing
 	unsigned int in_trace:1;
 
-	int cmp_arg;
+	unsigned char cmp_arg;
 
 	enum dfavm_op_cmp cmp;
 	enum dfavm_op_instr instr;
