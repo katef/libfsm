@@ -201,7 +201,7 @@ print_edges(FILE *f, const struct fsm_options *opt,
 						fprintf(f, ", ");
 					}
 
-					print_char_range(f, opt, (char) lower, (char) i - 1);
+					print_char_range(f, opt, (char) lower, (char) (i - 1));
 					ranges++;
 				}
 				lower = 256;
