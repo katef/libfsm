@@ -94,7 +94,7 @@ encode_opasm_v2(const struct dfavm_vm_op *instr, size_t ninstr)
 
 				if (state_diff >= INT16_MIN && state_diff <= INT16_MAX) {
 					instr_bits = VM_V2_OP_BRANCH;
-					dest_arg = (int16_t)state_diff;
+					dest_arg = (uint16_t) state_diff;
 				}
 				else {
 					/* allocate address in address table */
@@ -312,7 +312,11 @@ vm_match_v2(const struct dfavm_v2 *vm, struct vm_state *st, const char *buf, siz
 						} packed;
 
 						packed.u = dest;
-						st->pc += packed.rel;
+						if (packed.rel >= 0) {
+							st->pc += (uint32_t) packed.rel;
+						} else {
+							st->pc -= (uint32_t) -packed.rel;
+						}
 					}
 					break;
 

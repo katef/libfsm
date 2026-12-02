@@ -412,7 +412,7 @@ vm_match_v1(const struct dfavm_v1 *vm, struct vm_state *st, const char *buf, siz
 						uint32_t u;
 						int32_t  i;
 					} packed;
-					packed.u = vm->ops[off+0] | (vm->ops[off+1] << 8) | (vm->ops[off+2] << 16) | (vm->ops[off+3] << 24);
+					packed.u = vm->ops[off+0] | (vm->ops[off+1] << 8) | (vm->ops[off+2] << 16) | ((uint32_t) vm->ops[off+3] << 24);
 					rel = packed.i;
 				}
 
