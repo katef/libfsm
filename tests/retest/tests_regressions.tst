@@ -99,3 +99,12 @@ R pcre
 -a
 -b
 
+# 0x80..0xff are out of range for a signed char
+R pcre
+~^(?:[\x80-\x90]x|\x91|\x80\x81\x82abc)$
++\x85x
++\221
++\200\201\202abc
+-\x92
+-\x80\x81\x82ab
+
