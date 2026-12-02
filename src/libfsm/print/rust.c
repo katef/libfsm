@@ -268,10 +268,12 @@ fsm_print_rustfrag(FILE *f,
 	{
 		uint32_t l;
 
-		l = START;
+		ops->index = START;
 
-		for (op = ops; op != NULL; op = op->next) {
-			if (op == ops || op->num_incoming > 0) {
+		l = 0;
+
+		for (op = ops->next; op != NULL; op = op->next) {
+			if (op->num_incoming > 0) {
 				op->index = l++;
 			}
 		}
