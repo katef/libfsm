@@ -58,7 +58,7 @@ print_endpoint(FILE *f, const struct fsm_options *opt, unsigned char c)
 	assert(f != NULL);
 	assert(opt != NULL);
 
-	dot_escputc_html(f, opt, c);
+	dot_escputc_html(f, opt, (char) c);
 }
 
 static void

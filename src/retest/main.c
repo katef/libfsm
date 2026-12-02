@@ -362,7 +362,7 @@ octdig:
 				ccode = (ccode * 8) + (s[i] - '0');
 				ndig++;
 			} else {
-				s[j++] = ccode;
+				s[j++] = (char) ccode;
 				st = ST_BARE;
 				goto bare;
 			}
