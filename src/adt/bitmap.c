@@ -125,7 +125,7 @@ bm_print(FILE *f, const struct fsm_options *opt, const struct bm *bm,
 	escputc *escputc)
 {
 	unsigned int count;
-	int hi, lo;
+	unsigned hi, lo;
 	int r, n;
 
 	enum {
