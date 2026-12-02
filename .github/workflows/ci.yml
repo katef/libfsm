@@ -450,7 +450,8 @@ jobs:
     - name: Fuzz
       env:
         MODE: ${{ env.mode }}
-        UBSAN_OPTIONS: ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
+        ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+        UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
       run: ./${{ env.build }}/fuzz/fuzzer -fork=$((${{ steps.cpu-cores.outputs.count }} + 1)) -max_total_time=60 ${{ env.seeds }}-${{ matrix.mode }}
 
     # saving the cache would fail because this key already exists,
