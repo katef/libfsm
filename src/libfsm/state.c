@@ -246,6 +246,23 @@ fsm_compact_states(struct fsm *fsm,
 		return 0;
 	}
 
+	if (fsm->linkage_info != NULL) {
+		struct linkage_info *li = fsm->linkage_info;
+
+		if (li->unanchored_start_loop != LINKAGE_NO_STATE) {
+			li->unanchored_start_loop = mapping[li->unanchored_start_loop];
+		}
+		if (li->unanchored_end_loop != LINKAGE_NO_STATE) {
+			li->unanchored_end_loop = mapping[li->unanchored_end_loop];
+		}
+		if (li->unanchored_end_loop_end != LINKAGE_NO_STATE) {
+			li->unanchored_end_loop_end = mapping[li->unanchored_end_loop_end];
+		}
+
+		state_set_compact(&li->anchored_starts, mapping_cb, mapping);
+		state_set_compact(&li->anchored_ends, mapping_cb, mapping);
+	}
+
 	assert(dst == kept);
 	assert(kept == fsm->statecount);
 
