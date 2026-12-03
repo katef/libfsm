@@ -195,7 +195,7 @@ fsm_determinise_with_config(struct fsm *nfa,
 		struct map_iter it;
 		struct mapping *m;
 
-		dfa = fsm_new(nfa->alloc);
+		dfa = fsm_new_statealloc(nfa->alloc, dfacount);
 		if (dfa == NULL) {
 			goto cleanup;
 		}
