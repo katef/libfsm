@@ -26,6 +26,7 @@ fsm_complete(struct fsm *fsm,
 	int (*predicate)(const struct fsm *, fsm_state_t))
 {
 	fsm_state_t new, s;
+	int added;
 
 	assert(fsm != NULL);
 	assert(predicate != NULL);
@@ -57,6 +58,8 @@ fsm_complete(struct fsm *fsm,
 		return 0;
 	}
 
+	added = 0;
+
 	for (s = 0; s < fsm->statecount; s++) {
 		struct bm bm;
 
@@ -78,6 +81,13 @@ fsm_complete(struct fsm *fsm,
 			/* TODO: free stuff */
 			return 0;
 		}
+
+		added = 1;
+	}
+
+	/* already complete, our error state would be unused */
+	if (!added) {
+		return fsm_removestate(fsm, new);
 	}
 
 	return 1;
