@@ -16,7 +16,7 @@
 #define DEF_CEIL2 4
 #define REGEX_BUF_MAX (1024LU * 1024)
 
-static bool needs_escape(char c);
+static bool needs_escape(uint8_t c);
 
 struct buf *
 buf_new(void)
@@ -76,7 +76,7 @@ buf_grow(struct buf *buf, size_t size)
 }
 
 bool
-buf_append(struct buf *buf, char c, bool escape)
+buf_append(struct buf *buf, uint8_t c, bool escape)
 {
 	if (escape && needs_escape(c)) {
 		if (!buf_grow(buf, buf->size + 2)) {
@@ -192,7 +192,7 @@ buf_pop(struct buf *curr)
 }
 
 static bool
-needs_escape(char c)
+needs_escape(uint8_t c)
 {
 	switch (c) {
 	case '[':

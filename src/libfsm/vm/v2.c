@@ -176,7 +176,7 @@ error:
 } while(0)
 
 void
-running_print_op_v2(const struct dfavm_v2 *vm, uint32_t pc, const char *sp, const char *buf, size_t n, char ch, FILE *f)
+running_print_op_v2(const struct dfavm_v2 *vm, uint32_t pc, const char *sp, const char *buf, size_t n, int ch, FILE *f)
 {
 	int op, cmp, end, arg, dest;
 

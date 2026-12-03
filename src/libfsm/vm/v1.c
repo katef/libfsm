@@ -227,7 +227,7 @@ error:
 }
 
 uint32_t
-running_print_op_v1(const unsigned char *ops, uint32_t pc, const char *sp, const char *buf, size_t n, char ch, FILE *f) {
+running_print_op_v1(const unsigned char *ops, uint32_t pc, const char *sp, const char *buf, size_t n, int ch, FILE *f) {
 	int op, cmp, end, dest;
 	unsigned char b = ops[pc];
 	op = (b >> 3) & 0x03;
