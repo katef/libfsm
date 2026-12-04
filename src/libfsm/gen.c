@@ -582,7 +582,7 @@ dump_edges(fsm_state_t state, struct edge_set *edges)
 {
 	struct edge_group_iter ei;
 	struct edge_group_iter_info eg;
-	size_t count = edge_set_count_transitions(edges);
+	size_t count = edge_set_count(edges);
 
 	edge_set_group_iter_reset(edges,
 	    EDGE_GROUP_ITER_ALL, &ei);
@@ -590,10 +590,10 @@ dump_edges(fsm_state_t state, struct edge_set *edges)
 	size_t i = 0;
 	while (edge_set_group_iter_next(&ei, &eg)) {
 		const unsigned char symbol = first_symbol(eg.symbols);
-		const unsigned char symbol = random_symbol(eg.symbols);
 		fprintf(stderr, "%s: %d -- %zu/%zu -- 0x%02x (%c) -> %d\n",
 		    __func__, state, i, count,
 		    symbol, isprint(symbol) ? symbol : '.', eg.to);
+		i++;
 	}
 }
 #endif
