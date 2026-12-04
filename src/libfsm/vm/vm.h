@@ -82,7 +82,7 @@ struct dfavm_op_ir {
 	uint32_t num_incoming:31; // number of branches to this instruction, :31 for packing
 	unsigned int in_trace:1;
 
-	int cmp_arg;
+	unsigned char cmp_arg;
 
 	enum dfavm_op_cmp cmp;
 	enum dfavm_op_instr instr;
@@ -214,7 +214,7 @@ struct fsm_dfavm *
 encode_opasm_v1(const struct dfavm_vm_op *instr, size_t ninstr, size_t total_bytes);
 uint32_t
 running_print_op_v1(const unsigned char *ops, uint32_t pc,
-	const char *sp, const char *buf, size_t n, char ch, FILE *f);
+	const char *sp, const char *buf, size_t n, int ch, FILE *f);
 enum dfavm_state
 vm_match_v1(const struct dfavm_v1 *vm, struct vm_state *st, const char *buf, size_t n);
 
@@ -222,7 +222,7 @@ vm_match_v1(const struct dfavm_v1 *vm, struct vm_state *st, const char *buf, siz
 struct fsm_dfavm *
 encode_opasm_v2(const struct dfavm_vm_op *instr, size_t ninstr);
 void
-running_print_op_v2(const struct dfavm_v2 *vm, uint32_t pc, const char *sp, const char *buf, size_t n, char ch, FILE *f);
+running_print_op_v2(const struct dfavm_v2 *vm, uint32_t pc, const char *sp, const char *buf, size_t n, int ch, FILE *f);
 enum dfavm_state
 vm_match_v2(const struct dfavm_v2 *vm, struct vm_state *st, const char *buf, size_t n);
 

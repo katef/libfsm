@@ -99,7 +99,7 @@ print_endpoint(FILE *f, const struct fsm_options *opt, const struct ast_endpoint
 {
 	switch (e->type) {
 	case AST_ENDPOINT_LITERAL:
-		pcre_escputc(f, opt, e->u.literal.c);
+		pcre_escputc(f, opt, (char) e->u.literal.c);
 		break;
 
 	case AST_ENDPOINT_CODEPOINT:

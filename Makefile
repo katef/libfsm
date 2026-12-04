@@ -135,6 +135,7 @@ SUBDIR += tests/pcre-flags
 SUBDIR += tests/pcre-repeat
 SUBDIR += tests/ast_rewriting
 SUBDIR += tests/pred
+SUBDIR += tests/print
 SUBDIR += tests/re_literal
 SUBDIR += tests/re_strings
 SUBDIR += tests/regressions

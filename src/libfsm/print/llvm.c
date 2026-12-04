@@ -282,11 +282,11 @@ print_cond(FILE *f, const struct fsm_options *opt, struct dfavm_op_ir *op,
 	print_decl(f, "r", decl(&frame->r));
 	fprintf(f, "icmp %s i8 %%c%u, ",
 		cmp_operator(op->cmp), use(&frame->c));
-	llvm_escputcharlit(f, opt, op->cmp_arg);
+	llvm_escputcharlit(f, opt, (char) op->cmp_arg);
 
 	if (opt->comments) {
 		fprintf(f, " ; ");
-		c_escputcharlit(f, opt, op->cmp_arg); // C escaping for a comment
+		c_escputcharlit(f, opt, (char) op->cmp_arg); // C escaping for a comment
 	}
 	fprintf(f, "\n");
 }

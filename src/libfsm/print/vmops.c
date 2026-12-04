@@ -127,7 +127,7 @@ static int
 print_cond(FILE *f, const struct dfavm_op_ir *op, const struct fsm_options *opt, const char *prefix)
 {
 	fprintf(f, "%s%s, ", prefix, cmp_operator(op->cmp));
-	if (-1 == c_escputcharlit(f, opt, op->cmp_arg)) {
+	if (-1 == c_escputcharlit(f, opt, (char) op->cmp_arg)) {
 		return -1;
 	}
 	fprintf(f, ", ");

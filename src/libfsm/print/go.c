@@ -170,7 +170,7 @@ print_cond(FILE *f, const struct dfavm_op_ir *op, const struct fsm_options *opt)
 
 	fprintf(f, "if data[idx] %s ", cmp_operator(op->cmp));
 	/* Go's character escapes are a superset of C's. */
-	c_escputcharlit(f, opt, op->cmp_arg);
+	c_escputcharlit(f, opt, (char) op->cmp_arg);
 	fprintf(f, " ");
 }
 

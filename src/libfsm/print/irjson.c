@@ -50,7 +50,7 @@ print_endpoint(FILE *f, const struct fsm_options *opt, unsigned char c)
 	assert(opt != NULL);
 
 	fprintf(f, "\"");
-	json_escputc(f, opt, c);
+	json_escputc(f, opt, (char) c);
 	fprintf(f, "\"");
 }
 

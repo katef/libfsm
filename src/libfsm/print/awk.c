@@ -142,7 +142,7 @@ print_cond(FILE *f, const struct dfavm_op_ir *op, const struct fsm_options *opt)
 	}
 
 	fprintf(f, "if (c %s ", cmp_operator(op->cmp));
-	awk_escputcharlit(f, opt, op->cmp_arg);
+	awk_escputcharlit(f, opt, (char) op->cmp_arg);
 	fprintf(f, ") ");
 }
 
@@ -226,10 +226,12 @@ fsm_print_awkfrag(FILE *f,
 	{
 		uint32_t l;
 
-		l = START;
+		ops->index = START;
 
-		for (op = ops; op != NULL; op = op->next) {
-			if (op == ops|| op->num_incoming > 0) {
+		l = 0;
+
+		for (op = ops->next; op != NULL; op = op->next) {
+			if (op->num_incoming > 0) {
 				op->index = l++;
 			}
 		}

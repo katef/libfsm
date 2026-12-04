@@ -114,7 +114,7 @@ print_cond(FILE *f, const struct fsm_options *opt, const struct dfavm_op_ir *op)
 	}
 
 	fprintf(f, "%s '", cmp_operator(op->cmp));
-	dot_escputc_html(f, opt, op->cmp_arg);
+	dot_escputc_html(f, opt, (char) op->cmp_arg);
 	fprintf(f, "'");
 }
 
