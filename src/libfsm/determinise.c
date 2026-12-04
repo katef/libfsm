@@ -1687,7 +1687,7 @@ commit_buffered_result(struct analyze_closures_env *env, uint32_t *cache_result_
 		    nr->count * sizeof(env->results.buffer.entries[0]));
 #if LOG_GROUPING || LOG_COMMIT_BUFFERED_GROUP
 		fprintf(stderr, "%s: alloc %zu, count %u\n",
-		    __func__, alloc_sz, nr->count));
+		    __func__, alloc_sz, nr->count);
 #endif
 	}
 
