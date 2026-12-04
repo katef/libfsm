@@ -108,6 +108,7 @@ SUBDIR += src/lx/print
 SUBDIR += src/lx
 SUBDIR += src
 SUBDIR += tests/capture
+SUBDIR += tests/complete
 SUBDIR += tests/complement
 SUBDIR += tests/gen
 SUBDIR += tests/idmap
