@@ -173,9 +173,6 @@ lx_literal_dynfree(void *buf_opaque)
 static enum lx_literal_token
 z0(struct lx_literal_lx *lx)
 {
-	int has_consumed_input = 0;
-	int c;
-
 	assert(lx != NULL);
 
 	if (lx->clear != NULL) {
@@ -184,47 +181,18 @@ z0(struct lx_literal_lx *lx)
 
 	lx->start = lx->end;
 
+	{
 	void *getc_opaque = (void *)lx;
-	enum {
-		S0, S1
-	} state;
 
-	state = S0;
+	int c;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
 
-	while (c = fsm_getc(getc_opaque), c != EOF) {
-		has_consumed_input = 1;
-		switch (state) {
-		case S0: /* e.g. "" */
-			state = S1; break;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CHAR; }
 
-		case S1: /* e.g. "" */
-			lx_literal_ungetc(lx, c); lx_literal_dynpop(lx->buf_opaque); return TOK_CHAR;
+	(void) c;
 
-		default:
-			; /* unreached */
-		}
+	lx_literal_ungetc(lx, c); lx_literal_dynpop(lx->buf_opaque); return TOK_CHAR;
 	}
-
-	/* end states */
-	switch (state) {
-	case S1: return TOK_CHAR;
-	default: 
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_literal_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-	}
-
-		if (lx->push != NULL) {
-			if (-1 == lx->push(lx->buf_opaque, (char)c)) {
-				return TOK_ERROR;
-			}
-		}
-
-	lx->lgetc = NULL;
-
-	if (!has_consumed_input) {
-		return TOK_EOF;
-	} 
-	return TOK_ERROR;
 }
 
 const char *
@@ -232,9 +200,9 @@ lx_literal_name(enum lx_literal_token t)
 {
 	switch (t) {
 	case TOK_CHAR: return "CHAR";
-	case TOK_EOF:     return "EOF";
-	case TOK_ERROR:   return "ERROR";
+	case TOK_ERROR: return "ERROR";
 	case TOK_UNKNOWN: return "UNKNOWN";
+	case TOK_EOF: return "EOF";
 	default: return "?";
 	}
 }
@@ -247,6 +215,9 @@ lx_literal_example(enum lx_literal_token (*z)(struct lx_literal_lx *), enum lx_l
 	if (z == z0) {
 		switch (t) {
 		case TOK_CHAR: return "";
+		case TOK_ERROR: return "";
+		case TOK_UNKNOWN: return "";
+		case TOK_EOF: return "";
 		default: goto error;
 		}
 	}

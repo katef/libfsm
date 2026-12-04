@@ -24,37 +24,7 @@
 
 struct lx_hook_env {
 	const struct ast *ast;
-	/* Name of variable for the current character of input in the
-	 * current scope, which depends on the IO options. */
-	const char *cur_char_var;
 };
-
-
-static int
-skip(const struct fsm *fsm, fsm_state_t state)
-{
-	struct ast_mapping *m;
-
-	assert(fsm != NULL);
-	assert(state < fsm_countstates(fsm));
-
-	if (!fsm_isend(fsm, state)) {
-		return 1;
-	}
-
-	m = ast_getendmapping(fsm, state);
-	if (LOG()) {
-		fprintf(stderr, "fsm_print_cfrag: ast_getendmapping for state %d: %p\n",
-		    state, (void *)m);
-	}
-	assert(m != NULL);
-
-	if (m->token == NULL) {
-		return 1;
-	}
-
-	return 0;
-}
 
 static unsigned int
 zindexof(const struct ast *ast, const struct ast_zone *zone)
@@ -150,10 +120,11 @@ buf_op_prefix(void)
 }
 
 static void
-unget_character(FILE *f, bool pop, const char *cur_char_var)
+unget_character(FILE *f, bool pop)
 {
-	fprintf(f, "%sungetc(lx, %s); ", prefix.api, cur_char_var);
-	if (pop && (~api_exclude & API_BUF)) {
+	fprintf(f, "%sungetc(lx, c); ", prefix.api);
+
+	if (pop && (~api_exclude & API_BUF) && api_tokbuf != 0) {
 		fprintf(f, "%s%spop(lx->buf_opaque); ",
 		    prefix.api, buf_op_prefix());
 	}
@@ -188,7 +159,6 @@ accept_c(FILE *f, const struct fsm_options *opt,
 {
 	const struct ast *ast;
 	const struct ast_mapping *m;
-	struct lx_hook_env *env = hook_opaque;
 
 	assert(f != NULL);
 	assert(opt != NULL);
@@ -197,15 +167,24 @@ accept_c(FILE *f, const struct fsm_options *opt,
 	assert(lang_opaque == NULL);
 	assert(hook_opaque != NULL);
 
+	struct lx_hook_env *env = hook_opaque;
+
 	ast = env->ast;
 	m = ast_getendmappingbyendid(state_metadata->end_ids[0]);
 
-	/* re-sync before new call into zone */
+	/*
+	 * re-sync before new call into zone. We only accept at EOT.
+	 * FETCH for FSM_IO_STR has *p++ != '\0' leaving p one past the sentinel.
+	 * FETCH for FSM_IO_PAIR has not incremented p.
+	 */
 	switch (opt->io) {
 	case FSM_IO_GETC:
 		break;
 
 	case FSM_IO_STR:
+		fprintf(f, "lx->p = p - 1; ");
+		break;
+
 	case FSM_IO_PAIR:
 		fprintf(f, "lx->p = p; ");
 		break;
@@ -246,7 +225,9 @@ accept_c(FILE *f, const struct fsm_options *opt,
 			esctok(f, m->token->s);
 		}
 	}
+
 	fprintf(f, ";");
+
 	return 0;
 }
 
@@ -255,44 +236,43 @@ reject_c(FILE *f, const struct fsm_options *opt,
 	const struct fsm_state_metadata *state_metadata,
 	void *lang_opaque, void *hook_opaque)
 {
+	const struct ast *ast;
+
 	assert(f != NULL);
 	assert(opt != NULL);
 	assert(lang_opaque == NULL);
 	assert(hook_opaque != NULL);
 
-	(void) lang_opaque;
 	struct lx_hook_env *env = hook_opaque;
+
+	ast = env->ast;
+
+	(void) lang_opaque;
 
 	const struct ast_mapping *m = state_metadata != NULL && state_metadata->end_id_count > 0
 	    ? ast_getendmappingbyendid(state_metadata->end_ids[0])
 	    : NULL;
 
-	/* If there is an AST mapping associated with this end state,
-	 * then unget the previous character (in most cases), and
-	 * possibly emit its token type and/or new z state. */
-	if (m != NULL) {
-		const bool has_endids = state_metadata && state_metadata->end_id_count > 0;
-		if (m->token == NULL && m->to == NULL && !has_endids) {
-			unget_character(f, true, env->cur_char_var);
-		} else if (m->token == NULL && m->to == NULL && has_endids) {
-			unget_character(f, true, env->cur_char_var);
-		} else if (m->token == NULL && m->to != NULL) {
-		  	unget_character(f, true, env->cur_char_var);
-		} else if (m->token != NULL && m->to == NULL) {
-			assert(has_endids);
-		  	unget_character(f, true, env->cur_char_var);
-		} else if (m->token != NULL && m->to != NULL) {
-		  	unget_character(f, true, env->cur_char_var);
-		}
+	/* a shenanigan */
+	if (m == ast->eof_mapping) {
+		m = NULL;
+	}
 
-		/* re-sync before new call into zone */
+	/* If there is an AST mapping associated with this end state,
+	 * then unget the previous character, and possibly emit its
+	 * token type and/or new z state. */
+	if (m != NULL) {
+		unget_character(f, true);
+
+		/* re-sync before new call into zone.
+		 * p has been fetched past c */
 		switch (opt->io) {
 		case FSM_IO_GETC:
 			break;
 
 		case FSM_IO_STR:
 		case FSM_IO_PAIR:
-			fprintf(f, "lx->p = p; ");
+			fprintf(f, "lx->p = p - 1; ");
 			break;
 		}
 
@@ -309,9 +289,10 @@ reject_c(FILE *f, const struct fsm_options *opt,
 		fprintf(f, ";");
 		return 0;
 	} else {
-		fprintf(f, "\n\t\t\t\tif (!has_consumed_input) { return %sEOF; }\n", prefix.tok);
-		fprintf(f, "\t\t\t\t");
-		unget_character(f, false, env->cur_char_var);
+		/* NULL state_metadata is for EOT, where no character was fetched */
+		if (state_metadata != NULL) {
+			unget_character(f, false);
+		}
 	}
 
 	/* XXX: don't need this if complete */
@@ -331,11 +312,9 @@ reject_c(FILE *f, const struct fsm_options *opt,
 }
 
 static int
-advance_c(FILE *f, const struct fsm_options *opt, const char *cur_char_var, void *hook_opaque)
+advance_c(FILE *f, const struct fsm_options *opt, const char *cp, void *hook_opaque)
 {
 	(void)hook_opaque;
-
-	fprintf(f, "\t\thas_consumed_input = 1;\n");
 
 	switch (opt->io) {
 	case FSM_IO_GETC:
@@ -346,8 +325,8 @@ advance_c(FILE *f, const struct fsm_options *opt, const char *cur_char_var, void
 		/* When libfsm's generated code advances a character, update
 		 * lx's token name buffer and position bookkeeping. */
 		if (~api_exclude & API_POS) {
-			fprintf(f, "\t\tif (!%sadvance_end(lx, %s)) { return %sERROR; }\n",
-			    prefix.api, cur_char_var, prefix.tok);
+			fprintf(f, "\tif (!%sadvance_end(lx, %s)) { return %sERROR; }\n",
+			    prefix.api, cp, prefix.tok);
 		}
 		break;
 	}
@@ -379,11 +358,13 @@ print_lgetc(FILE *f, const struct fsm_options *opt)
 		fprintf(f, "int\n");
 		fprintf(f, "%sfgetc(struct %slx *lx)\n", prefix.api, prefix.lx);
 		fprintf(f, "{\n");
+		fprintf(f, "\tint c;\n");
+		fprintf(f, "\n");
 		fprintf(f, "\tassert(lx != NULL);\n");
 		fprintf(f, "\tassert(lx->getc_opaque != NULL);\n");
 		fprintf(f, "\n");
 
-		fprintf(f, "\tconst int c = fgetc(lx->getc_opaque);\n");
+		fprintf(f, "\tc = fgetc(lx->getc_opaque);\n");
 		fprintf(f, "\tif (c == EOF) {\n");
 		fprintf(f, "\t\tlx->c = EOF;\n");
 		fprintf(f, "\t\treturn EOF;\n");
@@ -813,43 +794,17 @@ print_buf(FILE *f, const struct fsm_options *opt)
 
 static int
 print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
-	const struct fsm_options *opt, const char *cur_char_var)
+	const struct fsm_options *opt)
 {
 	assert(f != NULL);
 	assert(z != NULL);
 	assert(z->fsm != NULL);
 	assert(fsm_all(z->fsm, fsm_isdfa));
 	assert(ast != NULL);
-	assert(cur_char_var != NULL);
-
-	/* prerequisite that the FSM is a DFA */
-	assert(fsm_all(z->fsm, fsm_isdfa));
 
 	fprintf(f, "static enum %stoken\n", prefix.api);
 	fprintf(f, "z%u(struct %slx *lx)\n", zindexof(ast, z), prefix.lx);
 	fprintf(f, "{\n");
-
-	/* This flag indicates whether the any of the input stream was
-	 * consumed before getting EOF and skipping over the state and
-	 * character logic expanded here.
-	 *
-	 * lx needs to track this for proper EOF handling. It previously
-	 * generated the state enum itself, so that it could include an
-	 * additional 'NONE' state. Inside the input loop, the default
-	 * state of NONE would be updated to the start state, but if the
-	 * input loop was skipped it would still be NONE. */
-	fprintf(f, "\tint has_consumed_input = 0;\n");
-
-	switch (opt->io) {
-	case FSM_IO_GETC:
-		fprintf(f, "\tint c;\n");
-		break;
-	case FSM_IO_STR:
-	case FSM_IO_PAIR:
-		break;
-	}
-
-	fprintf(f, "\n");
 
 	fprintf(f, "\tassert(lx != NULL);\n");
 	fprintf(f, "\n");
@@ -866,6 +821,8 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 		fprintf(f, "\n");
 	}
 
+	fprintf(f, "\t{\n");
+
 	switch (opt->io) {
 	case FSM_IO_GETC:
 		fprintf(f, "\tvoid *getc_opaque = (void *)lx;\n");
@@ -876,12 +833,11 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 		break;
 
 	case FSM_IO_STR:
-		fprintf(f, "const char *s = lx->p;\n");
-		fprintf(f, "const char *p;\n");
+		fprintf(f, "\tconst char *s = lx->p;\n");
 		break;
 
 	case FSM_IO_PAIR:
-		fprintf(f, "\tconst char *p, *b = lx->p, *e = lx->e;\n");
+		fprintf(f, "\tconst char *b = lx->p, *e = lx->e;\n");
 		break;
 	}
 
@@ -890,8 +846,7 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 		struct fsm_hooks hooks = defaults;
 
 		struct lx_hook_env hook_env = {
-			.ast = ast,
-			.cur_char_var = cur_char_var,
+			.ast = ast
 		};
 
 		hooks.accept      = accept_c;
@@ -899,101 +854,9 @@ print_zone(FILE *f, const struct ast *ast, const struct ast_zone *z,
 		hooks.advance     = advance_c;
 		hooks.hook_opaque = &hook_env;
 
-		fsm_print(f, z->fsm, opt, &hooks, FSM_PRINT_C);
-	}
-
-	if (~api_exclude & API_BUF) {
-		int has_skips;
-		fsm_state_t i;
-
-		has_skips = 0;
-
-		const size_t statecount = fsm_countstates(z->fsm);
-		for (i = 0; i < statecount; i++) {
-			int r;
-
-			r = fsm_reachableall(z->fsm, i, skip);
-			if (r == -1) {
-				return -1;
-			}
-
-			if (r) {
-				has_skips = 1;
-				break;
-			}
-		}
-
-		/*
-		 * An optimisation to avoid pushing to the token buffer, where all
-		 * states reachable henceforth skip, rather than emitting a token.
-		 */
-		if (has_skips) {
-			fprintf(f, "\n");
-			fprintf(f, "\t\tswitch (state) {\n");
-
-			for (i = 0; i < statecount; i++) {
-				int r;
-
-				r = fsm_reachableall(z->fsm, i, skip);
-				if (r == -1) {
-					return -1;
-				}
-
-				if (!r) {
-					continue;
-				}
-
-				fprintf(f, "\t\tcase S%u:\n", (unsigned) i);
-			}
-
-			fprintf(f, "\t\t\tbreak;\n");
-			fprintf(f, "\n");
-
-			fprintf(f, "\t\tdefault:\n");
-			fprintf(f, "\t\t\tif (lx->push != NULL) {\n");
-			fprintf(f, "\t\t\t\tif (-1 == lx->push(lx->buf_opaque, (char)%s)) {\n", cur_char_var);
-			fprintf(f, "\t\t\t\t\treturn %sERROR;\n", prefix.tok);
-			fprintf(f, "\t\t\t\t}\n");
-			fprintf(f, "\t\t\t}\n");
-			fprintf(f, "\t\t\tbreak;\n");
-			fprintf(f, "\n");
-
-			fprintf(f, "\t\t}\n");
-		} else {
-			fprintf(f, "\n");
-			fprintf(f, "\t\tif (lx->push != NULL) {\n");
-			fprintf(f, "\t\t\tif (-1 == lx->push(lx->buf_opaque, (char)%s)) {\n", cur_char_var);
-			fprintf(f, "\t\t\t\treturn %sERROR;\n", prefix.tok);
-			fprintf(f, "\t\t\t}\n");
-			fprintf(f, "\t\t}\n");
-		}
-	}
-
-	fprintf(f, "\n");
-
-	{
-		switch (opt->io) {
-		case FSM_IO_GETC:
-			fprintf(f, "\tlx->lgetc = NULL;\n");
-			fprintf(f, "\n");
-			break;
-
-		case FSM_IO_STR:
-			fprintf(f, "\tlx->p = NULL;\n");
-			fprintf(f, "\n");
-			break;
-
-		case FSM_IO_PAIR:
-			fprintf(f, "\tlx->p = NULL;\n");
-			fprintf(f, "\n");
-			break;
-		}
-
-		fprintf(f, "\tif (!has_consumed_input) {\n");
-		fprintf(f, "\t\treturn %sEOF;\n", prefix.tok);
-		fprintf(f, "\t} \n");
-		fprintf(f, "\treturn %sERROR;", prefix.tok);
 		fprintf(f, "\n");
+		fsm_print(f, z->fsm, opt, &hooks, FSM_PRINT_VMC);
+		fprintf(f, "\t}\n");
 	}
 
 	fprintf(f, "}\n\n");
@@ -1026,10 +889,6 @@ print_name(FILE *f, const struct ast *ast)
 		esctok(f, t->s);
 		fprintf(f, "\";\n");
 	}
-
-	fprintf(f, "\tcase %sEOF:     return \"EOF\";\n", prefix.tok);
-	fprintf(f, "\tcase %sERROR:   return \"ERROR\";\n", prefix.tok);
-	fprintf(f, "\tcase %sUNKNOWN: return \"UNKNOWN\";\n", prefix.tok);
 
 	fprintf(f, "\tdefault: return \"?\";\n");
 
@@ -1114,19 +973,12 @@ print_example(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 void
 lx_print_c(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 {
-	const char *cp;
 	const struct ast_zone *z;
 	unsigned int zn;
 
 	assert(f != NULL);
 	assert(ast != NULL);
 	assert(opt != NULL);
-
-	switch (opt->io) {
-	case FSM_IO_GETC: cp = "c"; break;
-	case FSM_IO_STR:  cp = "*p"; break;
-	case FSM_IO_PAIR: cp = "*p"; break;
-	}
 
 	for (z = ast->zl; z != NULL; z = z->next) {
 		if (!fsm_all(z->fsm, fsm_isdfa)) {
@@ -1179,7 +1031,7 @@ lx_print_c(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 			zn++;
 		}
 
-		if (-1 == print_zone(f, ast, z, opt, cp)) {
+		if (-1 == print_zone(f, ast, z, opt)) {
 			return; /* XXX: handle error */
 		}
 	}

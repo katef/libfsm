@@ -7,9 +7,9 @@ enum lx_like_token {
 	TOK_CHAR,
 	TOK_MANY,
 	TOK_ANY,
-	TOK_EOF,
 	TOK_ERROR,
-	TOK_UNKNOWN
+	TOK_UNKNOWN,
+	TOK_EOF
 };
 
 /*

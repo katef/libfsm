@@ -5,9 +5,9 @@
 
 enum lx_literal_token {
 	TOK_CHAR,
-	TOK_EOF,
 	TOK_ERROR,
-	TOK_UNKNOWN
+	TOK_UNKNOWN,
+	TOK_EOF
 };
 
 /*
