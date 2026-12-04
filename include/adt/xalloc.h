@@ -8,7 +8,7 @@
 #define XALLOC_H
 
 /*
- * These functions are for CLI use only; they exit on error
+ * These functions are for CLI use only; they abort on error
  */
 
 char *
