@@ -727,15 +727,14 @@ edge_set_copy(struct edge_set **dst, const struct fsm_alloc *alloc,
 	    (void *)src, (void *)*dst);
 #endif
 
+	if (edge_set_empty(src)) {
+		return 1;
+	}
+
 	if (*dst != NULL) {
 		/* The other `edge_set_copy` copies in the
 		 * edges from src if *dst already exists. */
 		return edge_set_copy_into(dst, alloc, src);
-	}
-
-	if (edge_set_empty(src)) {
-		*dst = NULL;
-		return 1;
 	}
 
 	set = f_malloc(alloc, sizeof(*set));
