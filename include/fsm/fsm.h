@@ -343,25 +343,6 @@ int
 fsm_eager_output_get(const struct fsm *fsm, fsm_state_t state,
     size_t buf_count, fsm_output_id_t *id_buf);
 
-/* Get the end IDs associated with an end state, if any.
- * id_buf is expected to have enough cells (according to id_buf_count)
- * to store all the end IDs. You can find this with fsm_endid_count().
- *
- * The end IDs in the buffer are sorted and do not have duplicates.
- *
- * A state with no end IDs set is considered equivalent to a state
- * that has the empty set, this API does not distinguish these cases.
- * This is not an error.
- *
- * It is an error to attempt to get end IDs associated with a state
- * that is not marked as an end state.
- *
- * Returns 0 if there is not enough space in id_buf for the
- * end IDs, or 1 if zero or more end IDs were returned. */
-int
-fsm_endid_get(const struct fsm *fsm, fsm_state_t end_state,
-    size_t id_buf_count, fsm_end_id_t *id_buf);
-
 /*
  * Find the state (if there is just one), or add epsilon edges from all states,
  * for which the given predicate is true.
