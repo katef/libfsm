@@ -288,23 +288,12 @@ static bool
 gen_init(struct gen_ctx *ctx, struct fsm *fsm)
 {
 	fsm_state_t start;
-	if (!fsm_getstart(ctx->fsm, &start)) {
-		return false;
-	}
 
 	if (!grow_buf(ctx)) {
 		return false;
 	}
 
 	if (!grow_stack(ctx)) {
-		return false;
-	}
-
-	const size_t count = fsm_countstates(ctx->fsm);
-
-	ctx->state_counts = f_malloc(ctx->alloc,
-	    count * sizeof(ctx->state_counts[0]));
-	if (ctx->state_counts == NULL) {
 		return false;
 	}
 
@@ -317,6 +306,19 @@ gen_init(struct gen_ctx *ctx, struct fsm *fsm)
 	long trim_res = fsm_trim(fsm, FSM_TRIM_START_AND_END_REACHABLE, &ctx->sed);
 	if (trim_res < 0) {
 		return false;
+	}
+
+	const size_t count = fsm_countstates(ctx->fsm);
+
+	ctx->state_counts = f_malloc(ctx->alloc,
+	    count * sizeof(ctx->state_counts[0]));
+	if (ctx->state_counts == NULL) {
+		return false;
+	}
+
+	if (!fsm_getstart(ctx->fsm, &start)) {
+		ctx->done = true;
+		return true;
 	}
 
 	for (size_t i = 0; i < count; i++) {
