@@ -109,6 +109,7 @@ SUBDIR += src/lx
 SUBDIR += src
 SUBDIR += tests/capture
 SUBDIR += tests/complement
+SUBDIR += tests/concat
 SUBDIR += tests/gen
 SUBDIR += tests/idmap
 SUBDIR += tests/intersect
