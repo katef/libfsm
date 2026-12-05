@@ -831,7 +831,7 @@ main(int argc, char *argv[])
 	{
 		int i;
 
-		for (i = 0; i < argc - !(fsm_lang != FSM_PRINT_NONE || example || isliteral || !!query || argc <= 1); i++) {
+		for (i = 0; i < argc - !(fsm_lang != FSM_PRINT_NONE || example || isliteral || !!query || generate_bounds > 0 || argc <= 1); i++) {
 			struct re_err err;
 			struct fsm *new, *q;
 
