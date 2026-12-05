@@ -20,6 +20,7 @@ ${BUILD}/bin/re: ${BUILD}/${src:R}.o
 # smoke test for sh codegen -- does not work for bash 3.2.x
 .if ${SYSTEM} != Darwin
 test:: ${BUILD}/bin/re
-	echo -n abcd | bash -c "`./build/bin/re -pl sh -k str -br glob 'a?c*d'`"
+	echo -n abcd | bash -c "`${BUILD}/bin/re -pl sh -k str -br glob 'a?c*d'`"
+	! echo -n abce | bash -c "`${BUILD}/bin/re -pl sh -k str -br glob 'a?c*d'`"
 .endif
 	
