@@ -21,7 +21,7 @@ esctok(FILE *f, const char *s)
 	assert(s != NULL);
 
 	for (p = s; *p != '\0'; p++) {
-		fputc(isalnum(*p) ? toupper(*p) : '_', f);
+		fputc(isalnum((unsigned char) *p) ? toupper((unsigned char) *p) : '_', f);
 	}
 }
 

@@ -312,7 +312,7 @@ parse_escapes(char *s, char **errpos, int *lenp)
 #if DEBUG_ESCAPES
 		fprintf(stderr, "%3d | st=%d hexcurly=%d ndig=%d ccode=0x%02x | %2d %c\n",
 			i, st, hexcurly, ndig, (unsigned int)ccode, s[i], 
-			isprint(s[i]) ? s[i] : ' ');
+			isprint((unsigned char) s[i]) ? s[i] : ' ');
 #endif /* DEBUG_ESCAPES */
 
 		if (s[i] == '\0') {
