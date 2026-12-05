@@ -45,7 +45,7 @@ You can override a few things:
 
 To run the tests:
 
-    ; bmake -r LX=./build/bin/lx test
+    ; bmake -r test
 
 You need bmake for building. In order of preference:
 

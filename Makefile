@@ -31,6 +31,7 @@ clean::
 CC     ?= gcc
 DOT    ?= dot
 RE     ?= re
+LX     ?= ${BUILD}/bin/lx
 BUILD  ?= build
 PREFIX ?= /usr/local
 
