@@ -1389,7 +1389,8 @@ main(int argc, char *argv[])
 			fprintf(stderr, "dfa: %u states\n", fsm_countstates(fsm));
 		}
 
-		if (-1 == fsm_print(stdout, fsm, &opt, &hooks, fsm_lang)) {
+		/* 1 is an amniguitiy, and was already reported by .conflict */
+		if (0 != fsm_print(stdout, fsm, &opt, &hooks, fsm_lang)) {
 			exit(EXIT_FAILURE);
 		}
 
