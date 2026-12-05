@@ -73,6 +73,15 @@ R pcre
 -a
 -xb
 
+# for -l rust, unused _c from a fetch followed by an unconditional branch
+R pcre
+~^(?s)(..)*$
++
++ab
++abcd
+-a
+-abc
+
 # regression for \z and $ comparing equal in AST deduplication
 # this caused \z|$ to be constructed as just \z
 R pcre
