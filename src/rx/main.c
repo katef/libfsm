@@ -517,7 +517,7 @@ build_pattern_fsm(bool show_stats,
 	 * so that unioning it with other regexes will still work.
 	 */
 	if (strict && fsm_empty(fsm)) {
-		fprintf(stdout, "re_comp: /%s/ regex is unsatisfiable\n", s);
+		fprintf(stderr, "re_comp: /%s/ regex is unsatisfiable\n", s);
 		exit(EXIT_FAILURE);
 	}
 
