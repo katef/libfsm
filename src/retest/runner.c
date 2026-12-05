@@ -514,7 +514,7 @@ fsm_runner_finalize(struct fsm_runner *r)
 
 	case IMPL_VMASM:
 		if (r->u.impl_asm.h != NULL) {
-			dlclose(r->u.impl_c.h);
+			dlclose(r->u.impl_asm.h);
 		}
 		break;
 
