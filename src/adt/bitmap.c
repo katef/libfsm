@@ -321,9 +321,11 @@ bm_snprint(const struct bm *bm, const struct fsm_options *opt,
 
 	r = bm_print(f, opt, bm, boxed, escputc);
 
-	/* buf is set after a successful fflush */
+	/* buf is set after a successful fflush (and fclose) */
 	if (EOF == fflush(f)) {
-		fclose(f);
+		if (EOF != fclose(f)) {
+			free(buf);
+		}
 		return -1;
 	}
 
