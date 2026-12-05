@@ -165,10 +165,10 @@ lang_name(const char *name, enum fsm_print_lang *fsm_lang, enum ast_print_lang *
 			", ");
 	}
 
-	for (i = 0; i < sizeof a / sizeof *a; i++) {
+	for (i = 0; i < sizeof b / sizeof *b; i++) {
 		fprintf(stderr, "%s%s",
-			a[i].name,
-			i + 1 < sizeof a / sizeof *a ? ", " : "\n");
+			b[i].name,
+			i + 1 < sizeof b / sizeof *b ? ", " : "\n");
 	}
 
 	exit(EXIT_FAILURE);
