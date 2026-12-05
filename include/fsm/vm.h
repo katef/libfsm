@@ -39,15 +39,6 @@ struct fsm_dfavm *
 fsm_vm_compile_with_options(const struct fsm *fsm,
 	const struct fsm_options *opt, struct fsm_vm_compile_opts opts);
 
-struct fsm_dfavm *
-fsm_vm_read(FILE *f);
-
-struct fsm_dfavm *
-fsm_vm_write(const struct fsm_dfavm *vm, FILE *f);
-
-struct fsm_dfavm *
-fsm_vm_print(const struct fsm_dfavm *vm, FILE *f);
-
 int
 fsm_vm_match_file(const struct fsm_dfavm *mv, FILE *f);
 
