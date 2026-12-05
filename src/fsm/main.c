@@ -712,6 +712,12 @@ main(int argc, char *argv[])
 			uint64_t charmap[4];
 			size_t count;
 			enum fsm_detect_required_characters_res res;
+
+			if (!fsm_determinise(fsm)) {
+				perror("fsm_determinise");
+				exit(EXIT_FAILURE);
+			}
+
 			res = fsm_detect_required_characters(fsm, step_limit, charmap, &count);
 			if (res == FSM_DETECT_REQUIRED_CHARACTERS_STEP_LIMIT_REACHED) {
 				fprintf(stderr, "fsm_detect_required_characters: step limit reached (%zd)\n", step_limit);
