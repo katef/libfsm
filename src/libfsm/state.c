@@ -126,6 +126,10 @@ fsm_removestate(struct fsm *fsm, fsm_state_t state)
 	if (state < fsm->statecount - 1) {
 		fsm->states[state] = fsm->states[fsm->statecount - 1];
 
+		if (fsm_getstart(fsm, &start) && start == fsm->statecount - 1) {
+			fsm_setstart(fsm, state);
+		}
+
 		for (i = 0; i < fsm->statecount - 1; i++) {
 			state_set_replace(&fsm->states[i].epsilons, fsm->statecount - 1, state);
 			if (!edge_set_replace_state(&fsm->states[i].edges, fsm->alloc, fsm->statecount - 1, state)) {
