@@ -62,7 +62,7 @@ ${TEST_OUTDIR.tests/rx}/res${n}: \
 	${TEST_SRCDIR.tests/rx}/out${n}.txt \
 	${TEST_OUTDIR.tests/rx}/got${n}.txt
 	diff ${.ALLSRC:M*.txt}; \
-	if [ $$? -ne 1 ]; then echo PASS; else echo FAIL; fi \
+	if [ $$? -eq 0 ]; then echo PASS; else echo FAIL; fi \
 	> $@
 
 test:: ${TEST_OUTDIR.tests/rx}/res${n}
