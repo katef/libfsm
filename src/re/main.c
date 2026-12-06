@@ -495,7 +495,7 @@ parse_flags(const char *arg, enum re_flags *flags)
 		/* others? */
 
 		default:
-			printf("unknown flag '%c'\n", *arg);
+			fprintf(stderr, "unknown flag '%c'\n", *arg);
 			usage();
 			exit(EXIT_FAILURE);
 		}
