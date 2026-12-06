@@ -407,7 +407,10 @@ zone_minimise(void *arg)
 			}
 
 			if (!ast_setendmapping(m->fsm, m)) {
-				assert(!"failed");
+				pthread_mutex_lock(&zmtx);
+				zerror = errno;
+				pthread_mutex_unlock(&zmtx);
+				return "ast_setendmapping";
 			}
 
 			(void) fsm_getstart(m->fsm, &ms);
