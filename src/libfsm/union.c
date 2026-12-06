@@ -214,7 +214,7 @@ fsm_union_array(size_t fsm_count,
 #if LOG_UNION_ARRAY
 	if (bases != NULL) {
 		for (i = 0; i < fsm_count; i++) {
-			fprintf(stderr, "union_array: bases %u: %zu, %zu\n",
+			fprintf(stderr, "union_array: bases %zu: %u, %u\n",
 				i, bases[i].state, bases[i].capture);
 		}
 	}
