@@ -16,6 +16,7 @@
 #include <adt/edgeset.h>
 
 #include "internal.h"
+#include "eager_output.h"
 
 int
 fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
@@ -72,7 +73,9 @@ fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
 		}
 	}
 
-	/* TODO: likewise copy over eager outputs */
+	if (!fsm_eager_output_copy(fsm, a, b)) {
+		return 0;
+	}
 
 	if (!fsm_removestate(fsm, b)) {
 		return 0;

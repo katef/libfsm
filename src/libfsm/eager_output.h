@@ -47,6 +47,10 @@ void
 fsm_eager_output_iter_all(const struct fsm *fsm,
     fsm_eager_output_iter_cb *cb, void *opaque);
 
+/* Add src_state's eager outputs to dst_state's, within the same fsm. */
+int
+fsm_eager_output_copy(struct fsm *fsm, fsm_state_t dst_state, fsm_state_t src_state);
+
 /* Compact eager output metadata. */
 int
 fsm_eager_output_compact(struct fsm *fsm, fsm_state_t *mapping, size_t mapping_count);
