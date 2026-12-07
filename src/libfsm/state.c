@@ -97,6 +97,45 @@ fsm_removestate(struct fsm *fsm, fsm_state_t state)
 	assert(fsm != NULL);
 	assert(state < fsm->statecount);
 
+	/*
+	 * endids are stored outwith a state, but keyed by fsm_state_t.
+	 * here we're reampping the numbering for states to account for the
+	 * forthcoming removal.
+	 *
+	 * sadly we can't if (fsm_isend(fsm, state)) for this entire block,
+	 * beause aho-corasick-style "eager" outputs apply to non-end states too.
+	 * XXX: allocating for this is crazy expensive, there has to be a better way
+	 */
+	{
+		fsm_state_t *mapping;
+
+		mapping = f_malloc(fsm->alloc, fsm->statecount * sizeof *mapping);
+		if (mapping == NULL) {
+			return 0;
+		}
+
+		for (i = 0; i < fsm->statecount; i++) {
+			mapping[i] = i != state ? i : FSM_STATE_REMAP_NO_STATE;
+		}
+		if (state != fsm->statecount - 1) {
+			mapping[fsm->statecount - 1] = state;
+		}
+
+		if (!fsm_endid_compact(fsm, mapping, fsm->statecount)) {
+			f_free(fsm->alloc, mapping);
+			return 0;
+		}
+
+		if (!fsm_eager_output_compact(fsm, mapping, fsm->statecount)) {
+			f_free(fsm->alloc, mapping);
+			return 0;
+		}
+
+		f_free(fsm->alloc, mapping);
+	}
+
+	/* TODO: we also need to do this for captures */
+
 	/* for endcount accounting */
 	fsm_setend(fsm, state, 0);
 
