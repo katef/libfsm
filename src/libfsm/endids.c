@@ -228,7 +228,8 @@ rehash:
 			return b;
 		}
 
-		else if (b->state == BUCKET_NO_STATE) { /* empty */
+		if (b->state == BUCKET_NO_STATE) {
+			/* empty */
 
 			LOG_2("fsm_endid_set: setting empty bucket %lu\n", b_i);
 
@@ -242,6 +243,7 @@ rehash:
 					return NULL;
 				}
 				has_grown = 1;
+
 				/* At this point, we need to re-hash, since
 				 * the mask has changed and the collisions
 				 * may be different. */
@@ -249,11 +251,10 @@ rehash:
 			}
 
 			return b;
-
-		} else {   /* collision */
-			LOG_4("fsm_endid_set: collision, continuing\n");
-			continue;
 		}
+
+		/* collision */
+		LOG_4("fsm_endid_set: collision, continuing\n");
 	}
 
 	assert(!"unreachable: full but not resizing");
@@ -673,11 +674,13 @@ fsm_endid_count(const struct fsm *fsm,
 
 		if (b->state == BUCKET_NO_STATE) {
 			return 0; /* not found */
-		} else if (b->state == state) {
-			return b->ids->count;
-		} else {	/* collision */
-			continue;
 		}
+
+		if (b->state == state) {
+			return b->ids->count;
+		}
+
+		/* collision */
 	}
 	assert(!"unreachable");
 	return 0;
@@ -742,12 +745,12 @@ fsm_endid_get(const struct fsm *fsm, fsm_state_t end_state,
 			qsort(ids, result_count, sizeof *ids, cmp_endids);
 
 			return 1;
-		} else {	/* collision */
-#if LOG_ENDIDS > 4
-			fprintf(stderr, "fsm_endid_get: collision\n");
-#endif
-			continue;
 		}
+
+		/* collision */
+#if LOG_ENDIDS > 4
+		fprintf(stderr, "fsm_endid_get: collision\n");
+#endif
 	}
 
 	assert(!"unreachable");
