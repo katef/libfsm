@@ -236,6 +236,11 @@ fsm_endid_get(const struct fsm *fsm, fsm_state_t end_state,
 size_t
 fsm_endid_count(const struct fsm *fsm, fsm_state_t end_state);
 
+/* Append src_state's end ids into dst_state.
+ * The end ids are left in src_state unchanged */
+int
+fsm_endid_copy(struct fsm *fsm, fsm_state_t dst_state, fsm_state_t src_state);
+
 /* Callback function to remap the end ids of a state.  This function can
  * remap to fewer end ids, but cannot add additional end ids, and cannot
  * remove all end ids from a state.

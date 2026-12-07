@@ -6,11 +6,11 @@
 
 #include <assert.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
 
-#include <adt/alloc.h>
 #include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
@@ -65,33 +65,14 @@ fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
 	}
 
 	if (fsm_isend(fsm, b)) {
-		fsm_end_id_t *ids;
-		size_t count, j;
-
 		fsm_setend(fsm, a, 1);
 
-		count = fsm_endid_count(fsm, b);
-		if (count > 0) {
-			ids = f_malloc(fsm->alloc, count * sizeof *ids);
-			if (ids == NULL) {
-				return 0;
-			}
-
-			if (!fsm_endid_get(fsm, b, count, ids)) {
-				f_free(fsm->alloc, ids);
-				return 0;
-			}
-
-			for (j = 0; j < count; j++) {
-				if (!fsm_endid_set(fsm, a, ids[j])) {
-					f_free(fsm->alloc, ids);
-					return 0;
-				}
-			}
-
-			f_free(fsm->alloc, ids);
+		if (!fsm_endid_copy(fsm, a, b)) {
+			return 0;
 		}
 	}
+
+	/* TODO: likewise copy over eager outputs */
 
 	if (!fsm_removestate(fsm, b)) {
 		return 0;

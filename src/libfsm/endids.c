@@ -828,6 +828,47 @@ fsm_endid_carry(const struct fsm *src_fsm, const struct state_set *src_set,
 	return 1;
 }
 
+int
+fsm_endid_copy(struct fsm *fsm, fsm_state_t dst_state, fsm_state_t src_state)
+{
+	const struct endid_info *ei;
+	uint64_t hash = hash_id(src_state);
+	uint64_t mask;
+	size_t i;
+
+	assert(fsm != NULL);
+
+	/* growing dst's ids would realloc src's ids */
+	assert(src_state != dst_state);
+
+	ei = fsm->endid_info;
+	assert(ei != NULL);
+
+	mask = ei->bucket_count - 1;
+	assert((mask & ei->bucket_count) == 0);
+
+	for (i = 0; i < ei->bucket_count; i++) {
+		const struct endid_info_bucket *b = &ei->buckets[(hash + i) & mask];
+
+		if (b->state == BUCKET_NO_STATE) {
+			/* nothing to copy */
+			return 1;
+		}
+
+		if (b->state == src_state) {
+			const struct end_info_ids *src = b->ids;
+
+			return fsm_endid_set_bulk(fsm, dst_state, src->count, src->ids,
+			    FSM_ENDID_BULK_APPEND);
+		}
+
+		/* collision */
+	}
+
+	assert(!"unreachable");
+	return 0;
+}
+
 void
 fsm_endid_iter(const struct fsm *fsm,
     fsm_endid_iter_cb *cb, void *opaque)
