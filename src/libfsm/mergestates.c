@@ -8,7 +8,9 @@
 #include <stdlib.h>
 
 #include <fsm/fsm.h>
+#include <fsm/pred.h>
 
+#include <adt/alloc.h>
 #include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
@@ -21,7 +23,7 @@ fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
 {
 	struct fsm_edge e;
 	struct edge_iter it;
-	fsm_state_t i;
+	fsm_state_t i, start;
 
 	assert(fsm != NULL);
 	assert(a < fsm->statecount);
@@ -56,6 +58,39 @@ fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
 		}
 
 		edge_set_remove_state(&fsm->states[i].edges, b);
+	}
+
+	if (fsm_getstart(fsm, &start) && start == b) {
+		fsm_setstart(fsm, a);
+	}
+
+	if (fsm_isend(fsm, b)) {
+		fsm_end_id_t *ids;
+		size_t count, j;
+
+		fsm_setend(fsm, a, 1);
+
+		count = fsm_endid_count(fsm, b);
+		if (count > 0) {
+			ids = f_malloc(fsm->alloc, count * sizeof *ids);
+			if (ids == NULL) {
+				return 0;
+			}
+
+			if (!fsm_endid_get(fsm, b, count, ids)) {
+				f_free(fsm->alloc, ids);
+				return 0;
+			}
+
+			for (j = 0; j < count; j++) {
+				if (!fsm_endid_set(fsm, a, ids[j])) {
+					f_free(fsm->alloc, ids);
+					return 0;
+				}
+			}
+
+			f_free(fsm->alloc, ids);
+		}
 	}
 
 	if (!fsm_removestate(fsm, b)) {
