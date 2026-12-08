@@ -147,7 +147,7 @@ encode_opasm_v2(const struct dfavm_vm_op *instr, size_t ninstr)
 
 #if DEBUG_ENCODING
 		fprintf(stderr, "enc[%4zu] instr=0x%02x cmp=0x%02x result=0x%02x cmp_arg=0x%02x dest_arg=0x%04" PRIx16 " (%" PRId16 " | %" PRId16 ") instr=0x%08" PRIx32 "\n",
-			off, instr_bits, cmp_bits, result_bit, cmp_arg, dest_arg, dest_arg, dest_arg,
+			i, instr_bits, cmp_bits, result_bit, cmp_arg, dest_arg, dest_arg, dest_arg,
 			instr);
 #endif /* DEBUG_ENCODING */
 

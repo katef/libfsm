@@ -7,6 +7,7 @@
 #include <assert.h>
 #include <stddef.h>
 #include <errno.h>
+#include <limits.h>
 
 #include <fsm/fsm.h>
 #include <fsm/cost.h>

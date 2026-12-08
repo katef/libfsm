@@ -517,7 +517,7 @@ build_pattern_fsm(bool show_stats,
 	 * so that unioning it with other regexes will still work.
 	 */
 	if (strict && fsm_empty(fsm)) {
-		fprintf(stdout, "re_comp: /%s/ regex is unsatisfiable\n", s);
+		fprintf(stderr, "re_comp: /%s/ regex is unsatisfiable\n", s);
 		exit(EXIT_FAILURE);
 	}
 
@@ -787,7 +787,7 @@ parse_flags(const char *arg, enum re_flags *flags)
 		/* others? */
 
 		default:
-			printf("unknown flag '%c'\n", *arg);
+			fprintf(stderr, "unknown flag '%c'\n", *arg);
 			exit(EXIT_FAILURE);
 		}
 	}
@@ -804,7 +804,7 @@ usage(const char *name)
 		name = p != NULL ? p + 1 : name;
 	}
 
-	printf("usage: %s: [-aciQqstuvwXx] [-C charset] [-k io] [-l <language> ] [-r dialect] [-R reject] [-d declined-file] [-E <package_prefix>] [-e <prefix>] input-file...\n", name);
+	printf("usage: %s: [-aciQqstuvwXx] [-C charset] [-k io] [-l <language> ] [-r dialect] [-R reject] [-d declined-file] [-E <package_prefix>] [-e <prefix>] [-F <flags>] [-n <limit>] input-file...\n", name);
 	printf("       %s -h\n", name);
 }
 
@@ -1389,7 +1389,9 @@ main(int argc, char *argv[])
 			fprintf(stderr, "dfa: %u states\n", fsm_countstates(fsm));
 		}
 
-		if (-1 == fsm_print(stdout, fsm, &opt, &hooks, fsm_lang)) {
+		/* 1 is an ambiguity, and was already reported by .conflict */
+		if (0 != fsm_print(stdout, fsm, &opt, &hooks, fsm_lang)) {
+			perror("fsm_print");
 			exit(EXIT_FAILURE);
 		}
 

@@ -97,8 +97,6 @@ fsm_exec(const struct fsm *fsm,
 	assert(fsm_getc != NULL);
 	assert(end != NULL);
 
-	capture_count = fsm_countcaptures(fsm);
-
 	/* TODO: check prerequisites; that it has literal edges, DFA, etc */
 
 	/* TODO: pass struct of callbacks to call during each event; transitions etc */
@@ -113,6 +111,8 @@ fsm_exec(const struct fsm *fsm,
 		return -1;
 	}
 	const fsm_state_t start = state;
+
+	capture_count = captures != NULL ? fsm_countcaptures(fsm) : 0;
 
 	for (i = 0; i < capture_count; i++) {
 		captures[i].pos[0] = FSM_CAPTURE_NO_POS;

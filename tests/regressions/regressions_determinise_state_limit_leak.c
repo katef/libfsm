@@ -30,7 +30,7 @@ int main(void)
 	struct fsm *combined_fsm = fsm_union_array(STRING_COUNT, fsms, NULL);
 	assert(combined_fsm != NULL);
 
-	size_t state_limit_base = fsm_countstates(combined_fsm);
+	size_t state_limit_base = fsm_countstates(combined_fsm) - 1;
 	size_t max_state_limit = state_limit_base + 100;
 
 	bool hit_state_limit = false;
@@ -46,8 +46,8 @@ int main(void)
 		 * early exit, because the edge sets for the DFA being constructed were
 		 * not freed properly.
 		 *
-		 * The first time this should fail immediately because the state limit IS the starting size,
-		 * but later on it should halt in the middle of construction. */
+		 * The first time this should fail immediately because the state limit is less than the
+		 * starting size, but later on it should halt in the middle of construction. */
 		switch (fsm_determinise_with_config(cp, &det_config)) {
 		case FSM_DETERMINISE_WITH_CONFIG_OK:
 			fsm_free(cp);
