@@ -110,6 +110,7 @@ SUBDIR += src
 SUBDIR += tests/capture
 SUBDIR += tests/complete
 SUBDIR += tests/complement
+SUBDIR += tests/concat
 SUBDIR += tests/gen
 SUBDIR += tests/idmap
 SUBDIR += tests/intersect
