@@ -173,9 +173,6 @@ lx_like_dynfree(void *buf_opaque)
 static enum lx_like_token
 z0(struct lx_like_lx *lx)
 {
-	int has_consumed_input = 0;
-	int c;
-
 	assert(lx != NULL);
 
 	if (lx->clear != NULL) {
@@ -184,60 +181,34 @@ z0(struct lx_like_lx *lx)
 
 	lx->start = lx->end;
 
+	{
 	void *getc_opaque = (void *)lx;
-	enum {
-		S0, S1, S2, S3
-	} state;
 
-	state = S0;
+	int c;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
 
-	while (c = fsm_getc(getc_opaque), c != EOF) {
-		has_consumed_input = 1;
-		switch (state) {
-		case S0: /* e.g. "" */
-			switch ((unsigned char) c) {
-			case '%': state = S2; break;
-			case '_': state = S3; break;
-			default: state = S1; break;
-			}
-			break;
+	if (c == '%') goto l0;
+	if (c == '_') goto l1;
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CHAR; }
 
-		case S1: /* e.g. "\\x00" */
-			lx_like_ungetc(lx, c); lx_like_dynpop(lx->buf_opaque); return TOK_CHAR;
+	(void) c;
 
-		case S2: /* e.g. "%" */
-			lx_like_ungetc(lx, c); lx_like_dynpop(lx->buf_opaque); return TOK_MANY;
+	lx_like_ungetc(lx, c); lx_like_dynpop(lx->buf_opaque); return TOK_CHAR;
 
-		case S3: /* e.g. "_" */
-			lx_like_ungetc(lx, c); lx_like_dynpop(lx->buf_opaque); return TOK_ANY;
+l0: /* e.g. "%" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_MANY; }
 
-		default:
-			; /* unreached */
-		}
+	(void) c;
+
+	lx_like_ungetc(lx, c); lx_like_dynpop(lx->buf_opaque); return TOK_MANY;
+
+l1: /* e.g. "_" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_ANY; }
+
+	(void) c;
+
+	lx_like_ungetc(lx, c); lx_like_dynpop(lx->buf_opaque); return TOK_ANY;
 	}
-
-	/* end states */
-	switch (state) {
-	case S1: return TOK_CHAR;
-	case S2: return TOK_MANY;
-	case S3: return TOK_ANY;
-	default: 
-				if (!has_consumed_input) { return TOK_EOF; }
-				lx_like_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
-	}
-
-		if (lx->push != NULL) {
-			if (-1 == lx->push(lx->buf_opaque, (char)c)) {
-				return TOK_ERROR;
-			}
-		}
-
-	lx->lgetc = NULL;
-
-	if (!has_consumed_input) {
-		return TOK_EOF;
-	} 
-	return TOK_ERROR;
 }
 
 const char *
@@ -247,9 +218,9 @@ lx_like_name(enum lx_like_token t)
 	case TOK_CHAR: return "CHAR";
 	case TOK_MANY: return "MANY";
 	case TOK_ANY: return "ANY";
-	case TOK_EOF:     return "EOF";
-	case TOK_ERROR:   return "ERROR";
+	case TOK_ERROR: return "ERROR";
 	case TOK_UNKNOWN: return "UNKNOWN";
+	case TOK_EOF: return "EOF";
 	default: return "?";
 	}
 }
@@ -264,6 +235,9 @@ lx_like_example(enum lx_like_token (*z)(struct lx_like_lx *), enum lx_like_token
 		case TOK_CHAR: return "";
 		case TOK_MANY: return "";
 		case TOK_ANY: return "";
+		case TOK_ERROR: return "";
+		case TOK_UNKNOWN: return "";
+		case TOK_EOF: return "";
 		default: goto error;
 		}
 	}

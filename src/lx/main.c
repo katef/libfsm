@@ -50,11 +50,11 @@ static struct fsm_alloc *alloc;
 struct fsm_options opt;
 
 int print_progress;
-int keep_nfa;
+static int keep_nfa;
 
-struct ast_zone *cur_zone = NULL;
-unsigned zn = 0;
-int zerror = 0;
+static struct ast_zone *cur_zone = NULL;
+static unsigned zn = 0;
+static int zerror = 0;
 static pthread_mutex_t zmtx = PTHREAD_MUTEX_INITIALIZER;
 
 void
@@ -413,7 +413,9 @@ zone_minimise(void *arg)
 				return "ast_setendmapping";
 			}
 
-			(void) fsm_getstart(m->fsm, &ms);
+			if (!fsm_getstart(m->fsm, &ms)) {
+				assert(!"fsm_getstart");
+			}
 
 			z->fsm = fsm_merge(z->fsm, m->fsm, &combine_info);
 			if (z->fsm == NULL) {
@@ -608,6 +610,7 @@ main(int argc, char *argv[])
 	opt.comments          = 1;
 	opt.io                = FSM_IO_GETC;
 	opt.prefix            = NULL;
+	opt.vm_greedy         = 1;
 
 	{
 		int c;
@@ -910,9 +913,12 @@ main(int argc, char *argv[])
 
 			(void) fsm_getstart(z->fsm, &start);
 
-			if (fsm_isend(z->fsm, start)) {
-				fprintf(stderr, "start state accepts\n"); /* TODO */
+			/* XXX: this is an extremely unhelpful error message,
+			 * rephrase in terms of the empty string */
+			if (fsm_endid_count(z->fsm, start) > 1) {
+				fprintf(stderr, "start state accepts\n");
 				e = 1;
+				continue;
 			}
 
 			{

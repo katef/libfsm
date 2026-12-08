@@ -22,9 +22,9 @@ enum lx_sql_token {
 	TOK_OPENSUB,
 	TOK_MANY,
 	TOK_ANY,
-	TOK_EOF,
 	TOK_ERROR,
-	TOK_UNKNOWN
+	TOK_UNKNOWN,
+	TOK_EOF
 };
 
 /*

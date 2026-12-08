@@ -177,20 +177,34 @@ print_cond(FILE *f, const struct dfavm_op_ir *op, const struct fsm_options *opt)
 }
 
 static int
-print_end(FILE *f, const struct dfavm_op_ir *op,
+print_always_end(FILE *f, const struct dfavm_op_ir *op,
 	const struct fsm_options *opt,
 	const struct fsm_hooks *hooks,
 	enum dfavm_op_end end_bits)
 {
 	switch (end_bits) {
 	case VM_END_FAIL:
+		/*
+		 * STOP rejects the current character, FETCH rejects at EOT.
+		 * state_metadata is NULL for EOT.
+		 */
+		if (op != NULL && op->instr == VM_OP_STOP) {
+			const struct fsm_state_metadata state_metadata = {
+				.end_ids      = op->ret != NULL ? op->ret->ids : NULL,
+				.end_id_count = op->ret != NULL ? op->ret->count : 0,
+			};
+
+			return print_hook_reject(f, opt, hooks, &state_metadata, default_reject, NULL);
+		}
+
 		return print_hook_reject(f, opt, hooks, NULL, default_reject, NULL);
 
-	case VM_END_SUCC:;
-		struct fsm_state_metadata state_metadata = {
-			.end_ids = op->ret->ids,
+	case VM_END_SUCC: {
+		const struct fsm_state_metadata state_metadata = {
+			.end_ids      = op->ret->ids,
 			.end_id_count = op->ret->count,
 		};
+
 		if (-1 == print_hook_accept(f, opt, hooks,
 			&state_metadata,
 			default_accept,
@@ -206,11 +220,46 @@ print_end(FILE *f, const struct dfavm_op_ir *op,
 		}
 
 		return 0;
+	}
 
 	default:
 		assert(!"unreached");
 		abort();
 	}
+}
+
+static int
+print_cond_end(FILE *f, const struct dfavm_op_ir *op,
+	const struct fsm_options *opt,
+	const struct fsm_hooks *hooks,
+	enum dfavm_op_end end_bits)
+{
+	bool brace;
+
+	switch (end_bits) {
+	case VM_END_FAIL: brace = hooks->reject != NULL; break;
+	case VM_END_SUCC: brace = hooks->accept != NULL; break;
+
+	default:
+		assert(!"unreached");
+		abort();
+	}
+
+	/* the braces are for following a non-VM_CMP_ALWAYS if,
+	 * the logic here is kind of in the wrong place */
+	if (brace) {
+		fprintf(f, "{ ");
+	}
+
+	if (-1 == print_always_end(f, op, opt, hooks, end_bits)) {
+		return -1;
+	}
+
+	if (brace) {
+		fprintf(f, " }");
+	}
+
+	return 0;
 }
 
 static void
@@ -398,9 +447,6 @@ fsm_print_cfrag(FILE *f,
 	assert(retlist != NULL);
 	assert(cp != NULL);
 
-	/* TODO: we'll need to heed cp for e.g. lx's codegen */
-	(void) cp;
-
 	/*
 	 * We only output labels for ops which are branched to. This gives
 	 * gaps in the sequence for ops which don't need a label.
@@ -458,9 +504,15 @@ fsm_print_cfrag(FILE *f,
 
 		switch (op->instr) {
 		case VM_OP_STOP:
-			print_cond(f, op, opt);
-			if (-1 == print_end(f, op, opt, hooks, op->u.stop.end_bits)) {
-				return -1;
+			if (op->cmp == VM_CMP_ALWAYS) {
+				if (-1 == print_always_end(f, op, opt, hooks, op->u.stop.end_bits)) {
+					return -1;
+				}
+			} else {
+				print_cond(f, op, opt);
+				if (-1 == print_cond_end(f, op, opt, hooks, op->u.stop.end_bits)) {
+					return -1;
+				}
 			}
 			break;
 
@@ -471,13 +523,18 @@ fsm_print_cfrag(FILE *f,
 
 			char buf[8192];
 
-			n = walk_sequence(op, &end_bits, buf, sizeof buf, &tail);
+			/* the advance hook is per character, so sequences can't be consolidated */
+			if (hooks->advance != NULL) {
+				n = 0;
+			} else {
+				n = walk_sequence(op, &end_bits, buf, sizeof buf, &tail);
+			}
 
 			if (n > 1 && opt->io == FSM_IO_PAIR) {
 				fprintf(f, "if (e - p < %zu || 0 != memcmp(p, \"", n);
 				escputbuf(f, opt, c_escputc_str, buf, n);
 				fprintf(f, "\", %zu)) ", n);
-				if (-1 == print_end(f, NULL, opt, hooks, end_bits)) {
+				if (-1 == print_cond_end(f, NULL, opt, hooks, end_bits)) {
 					return -1;
 				}
 				fprintf(f, "\n");
@@ -490,7 +547,7 @@ fsm_print_cfrag(FILE *f,
 				fprintf(f, "if (0 != strncmp(p, \"");
 				escputbuf(f, opt, c_escputc_str, buf, n);
 				fprintf(f, "\", %zu)) ", n);
-				if (-1 == print_end(f, NULL, opt, hooks, end_bits)) {
+				if (-1 == print_cond_end(f, NULL, opt, hooks, end_bits)) {
 					return -1;
 				}
 				fprintf(f, "\n");
@@ -501,13 +558,19 @@ fsm_print_cfrag(FILE *f,
 				op = tail;
 			} else {
 				print_fetch(f, opt);
-				if (-1 == print_end(f, op, opt, hooks, op->u.fetch.end_bits)) {
+				if (-1 == print_cond_end(f, op, opt, hooks, op->u.fetch.end_bits)) {
 					return -1;
 				}
 				if (opt->io == FSM_IO_PAIR) {
 					/* second part of FSM_IO_PAIR fetch */
 					fprintf(f, "\n\n\t");
 					fprintf(f, "c = (unsigned char) *p++;");
+				}
+				if (hooks->advance != NULL) {
+					fprintf(f, "\n");
+					if (-1 == hooks->advance(f, opt, cp, hooks->hook_opaque)) {
+						return -1;
+					}
 				}
 			}
 
@@ -550,8 +613,7 @@ fsm_print_vmc(FILE *f,
 {
 	const char *prefix;
 
-	/* TODO: currently unused, but must be non-NULL */
-	const char *cp = "";
+	const char *cp = "c";
 
 	assert(f != NULL);
 	assert(opt != NULL);

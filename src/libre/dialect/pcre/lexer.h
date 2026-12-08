@@ -48,9 +48,9 @@ enum lx_pcre_token {
 	TOK_OPENCAPTURE,
 	TOK_CLOSE,
 	TOK_OPEN,
-	TOK_EOF,
 	TOK_ERROR,
-	TOK_UNKNOWN
+	TOK_UNKNOWN,
+	TOK_EOF
 };
 
 /*

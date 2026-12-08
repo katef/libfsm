@@ -21,9 +21,9 @@ enum lx_token {
 	TOK_OCT,
 	TOK_ESC,
 	TOK_LABEL,
-	TOK_EOF,
 	TOK_ERROR,
-	TOK_UNKNOWN
+	TOK_UNKNOWN,
+	TOK_EOF
 };
 
 /*
