@@ -21,6 +21,8 @@
 
 #include "internal.h"
 
+#define NO_STATE (fsm_state_t) -1
+
 int
 fsm_complete(struct fsm *fsm,
 	int (*predicate)(const struct fsm *, fsm_state_t))
@@ -47,14 +49,8 @@ fsm_complete(struct fsm *fsm,
 	 * to itself. That error state is implicit in most FSMs, but rarely
 	 * actually drawn. The idea here is to explicitly create it.
 	 */
-	if (!fsm_addstate(fsm, &new)) {
-		return 0;
-	}
 
-	if (!fsm_addedge_any(fsm, new, new)) {
-		/* TODO: free stuff */
-		return 0;
-	}
+	new = NO_STATE;
 
 	for (s = 0; s < fsm->statecount; s++) {
 		struct bm bm;
@@ -73,8 +69,21 @@ fsm_complete(struct fsm *fsm,
 			continue;
 		}
 
+		if (new == NO_STATE) {
+			if (!fsm_addstate(fsm, &new)) {
+				return 0;
+			}
+
+			assert(new != NO_STATE);
+
+			if (!fsm_addedge_any(fsm, new, new)) {
+				(void) fsm_removestate(fsm, new);
+				return 0;
+			}
+		}
+
 		if (!edge_set_add_bulk(&fsm->states[s].edges, fsm->alloc, bm.map, new)) {
-			/* TODO: free stuff */
+			(void) fsm_removestate(fsm, new);
 			return 0;
 		}
 	}
