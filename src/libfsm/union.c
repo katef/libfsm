@@ -168,9 +168,15 @@ struct fsm *
 fsm_union_array(size_t fsm_count,
     struct fsm **fsms, struct fsm_combined_base_pair *bases)
 {
+	struct fsm *res;
 	size_t i;
-	struct fsm *res = fsms[0];
 
+	if (fsm_count == 0) {
+		errno = EINVAL;
+		return NULL;
+	}
+
+	res = fsms[0];
 	fsms[0] = NULL;
 	if (bases != NULL) {
 		memset(bases, 0x00, fsm_count * sizeof(bases[0]));
@@ -208,7 +214,7 @@ fsm_union_array(size_t fsm_count,
 #if LOG_UNION_ARRAY
 	if (bases != NULL) {
 		for (i = 0; i < fsm_count; i++) {
-			fprintf(stderr, "union_array: bases %u: %zu, %zu\n",
+			fprintf(stderr, "union_array: bases %zu: %u, %u\n",
 				i, bases[i].state, bases[i].capture);
 		}
 	}

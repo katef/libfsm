@@ -97,6 +97,45 @@ fsm_removestate(struct fsm *fsm, fsm_state_t state)
 	assert(fsm != NULL);
 	assert(state < fsm->statecount);
 
+	/*
+	 * endids are stored outwith a state, but keyed by fsm_state_t.
+	 * here we're reampping the numbering for states to account for the
+	 * forthcoming removal.
+	 *
+	 * sadly we can't if (fsm_isend(fsm, state)) for this entire block,
+	 * beause aho-corasick-style "eager" outputs apply to non-end states too.
+	 * XXX: allocating for this is crazy expensive, there has to be a better way
+	 */
+	{
+		fsm_state_t *mapping;
+
+		mapping = f_malloc(fsm->alloc, fsm->statecount * sizeof *mapping);
+		if (mapping == NULL) {
+			return 0;
+		}
+
+		for (i = 0; i < fsm->statecount; i++) {
+			mapping[i] = i != state ? i : FSM_STATE_REMAP_NO_STATE;
+		}
+		if (state != fsm->statecount - 1) {
+			mapping[fsm->statecount - 1] = state;
+		}
+
+		if (!fsm_endid_compact(fsm, mapping, fsm->statecount)) {
+			f_free(fsm->alloc, mapping);
+			return 0;
+		}
+
+		if (!fsm_eager_output_compact(fsm, mapping, fsm->statecount)) {
+			f_free(fsm->alloc, mapping);
+			return 0;
+		}
+
+		f_free(fsm->alloc, mapping);
+	}
+
+	/* TODO: we also need to do this for captures */
+
 	/* for endcount accounting */
 	fsm_setend(fsm, state, 0);
 
@@ -125,6 +164,10 @@ fsm_removestate(struct fsm *fsm, fsm_state_t state)
 	 */
 	if (state < fsm->statecount - 1) {
 		fsm->states[state] = fsm->states[fsm->statecount - 1];
+
+		if (fsm_getstart(fsm, &start) && start == fsm->statecount - 1) {
+			fsm_setstart(fsm, state);
+		}
 
 		for (i = 0; i < fsm->statecount - 1; i++) {
 			state_set_replace(&fsm->states[i].epsilons, fsm->statecount - 1, state);
@@ -244,6 +287,23 @@ fsm_compact_states(struct fsm *fsm,
 	if (!fsm_eager_output_compact(fsm, mapping, orig_statecount)) {
 		f_free(fsm->alloc, mapping);
 		return 0;
+	}
+
+	if (fsm->linkage_info != NULL) {
+		struct linkage_info *li = fsm->linkage_info;
+
+		if (li->unanchored_start_loop != LINKAGE_NO_STATE) {
+			li->unanchored_start_loop = mapping[li->unanchored_start_loop];
+		}
+		if (li->unanchored_end_loop != LINKAGE_NO_STATE) {
+			li->unanchored_end_loop = mapping[li->unanchored_end_loop];
+		}
+		if (li->unanchored_end_loop_end != LINKAGE_NO_STATE) {
+			li->unanchored_end_loop_end = mapping[li->unanchored_end_loop_end];
+		}
+
+		state_set_compact(&li->anchored_starts, mapping_cb, mapping);
+		state_set_compact(&li->anchored_ends, mapping_cb, mapping);
 	}
 
 	assert(dst == kept);

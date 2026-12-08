@@ -22,11 +22,8 @@ fsm_complement(struct fsm *fsm)
 
 	assert(fsm != NULL);
 
-	if (!fsm_all(fsm, fsm_iscomplete)) {
-		if (!fsm_complete(fsm, fsm_isany)) {
-			fsm_free(fsm);
-			return 0;
-		}
+	if (!fsm_complete(fsm, fsm_isany)) {
+		return 0;
 	}
 
 	/*

@@ -62,7 +62,7 @@ print_edge_symbol(FILE *f, int *notfirst, const struct fsm_options *opt,
 		fprintf(f, "%u", symbol);
 	} else {
 		fprintf(f, "\"");
-		json_escputc(f, opt, symbol);
+		json_escputc(f, opt, (char) symbol);
 		fprintf(f, "\"");
 	}
 

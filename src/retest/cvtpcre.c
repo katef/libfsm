@@ -51,7 +51,7 @@ str_append(struct str *str, int ch)
 		str->cap = newcap;
 	}
 
-	str->s[str->len++] = ch;
+	str->s[str->len++] = (char) ch;
 	str->s[str->len] = '\0';
 }
 
@@ -111,7 +111,7 @@ rstrip(char *s)
 	n = strlen(s);
 	if (n > 0) {
 		e = s+n-1;
-		while (e>s && isspace(*e)) {
+		while (e>s && isspace((unsigned char) *e)) {
 			*e = '\0';
 			e--;
 		}

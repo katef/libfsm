@@ -50,7 +50,7 @@ fsm_walk_edges(const struct fsm *fsm, void *opaque,
 		struct edge_iter ei;
 
 		for (edge_set_reset(fsm->states[i].edges, &ei); edge_set_next(&ei, &e); ) {
-			if (!callback_literal(fsm, i, e.state, e.symbol, opaque)) {
+			if (!callback_literal(fsm, i, e.state, (char) e.symbol, opaque)) {
 				return 0;
 			}
 		}

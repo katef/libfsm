@@ -247,7 +247,7 @@ ast_print_dot(FILE *f, const struct fsm_options *opt,
 	fprintf(f, "digraph G {\n");
 	fprintf(f, "\tnode [ shape = Mrecord ];\n");
 	fprintf(f, "\tedge [ dir = none ];\n");
-	fprintf(f, "\troot = n%p;\n", (void *) ast);
+	fprintf(f, "\troot = n%p;\n", (void *) ast->expr);
 	fprintf(f, "\tsplines = false;\n");
 	fprintf(f, "\n");
 

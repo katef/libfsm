@@ -165,10 +165,10 @@ lang_name(const char *name, enum fsm_print_lang *fsm_lang, enum ast_print_lang *
 			", ");
 	}
 
-	for (i = 0; i < sizeof a / sizeof *a; i++) {
+	for (i = 0; i < sizeof b / sizeof *b; i++) {
 		fprintf(stderr, "%s%s",
-			a[i].name,
-			i + 1 < sizeof a / sizeof *a ? ", " : "\n");
+			b[i].name,
+			i + 1 < sizeof b / sizeof *b ? ", " : "\n");
 	}
 
 	exit(EXIT_FAILURE);
@@ -495,7 +495,7 @@ parse_flags(const char *arg, enum re_flags *flags)
 		/* others? */
 
 		default:
-			printf("unknown flag '%c'\n", *arg);
+			fprintf(stderr, "unknown flag '%c'\n", *arg);
 			usage();
 			exit(EXIT_FAILURE);
 		}
@@ -632,12 +632,12 @@ main(int argc, char *argv[])
 		return EXIT_FAILURE;
 	}
 
-	if ((fsm_lang != FSM_PRINT_NONE) + (ast_lang != AST_PRINT_NONE) + example + isliteral + !!query > 1) {
-		fprintf(stderr, "-m, -p, -q and -t are mutually exclusive\n");
+	if ((fsm_lang != FSM_PRINT_NONE) + (ast_lang != AST_PRINT_NONE) + example + isliteral + !!query + (generate_bounds > 0) > 1) {
+		fprintf(stderr, "-G, -m, -p, -q and -t are mutually exclusive\n");
 		return EXIT_FAILURE;
 	}
 
-	if ((fsm_lang != FSM_PRINT_NONE) + (ast_lang != AST_PRINT_NONE) + example + isliteral + !!query && xfiles) {
+	if ((fsm_lang != FSM_PRINT_NONE) + (ast_lang != AST_PRINT_NONE) + example + isliteral + !!query + (generate_bounds > 0) && xfiles) {
 		fprintf(stderr, "-x applies only when executing\n");
 		return EXIT_FAILURE;
 	}
@@ -831,7 +831,7 @@ main(int argc, char *argv[])
 	{
 		int i;
 
-		for (i = 0; i < argc - !(fsm_lang != FSM_PRINT_NONE || example || isliteral || !!query || argc <= 1); i++) {
+		for (i = 0; i < argc - !(fsm_lang != FSM_PRINT_NONE || example || isliteral || !!query || generate_bounds > 0 || argc <= 1); i++) {
 			struct re_err err;
 			struct fsm *new, *q;
 

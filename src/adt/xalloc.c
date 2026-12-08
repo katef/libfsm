@@ -23,7 +23,7 @@ xstrdup(const char *s)
 	new = strdup(s);
 	if (new == NULL) {
 		perror("strdup");
-		return NULL;
+		abort();
 	}
 
 	return new;
@@ -39,7 +39,7 @@ xstrndup(const char *s, size_t n)
 	new = strndup(s, n);
 	if (new == NULL) {
 		perror("strndup");
-		return NULL;
+		abort();
 	}
 
 	return new;

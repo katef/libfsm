@@ -195,7 +195,7 @@ fsm_determinise_with_config(struct fsm *nfa,
 		struct map_iter it;
 		struct mapping *m;
 
-		dfa = fsm_new(nfa->alloc);
+		dfa = fsm_new_statealloc(nfa->alloc, dfacount);
 		if (dfa == NULL) {
 			goto cleanup;
 		}
@@ -913,7 +913,9 @@ analyze_closures__pairwise_grouping(struct analyze_closures_env *env,
 	fprintf(stderr, "%s: iss_id %lu\n", __func__, iss_id);
 #endif
 
-	analyze_closures__init_groups(env);
+	if (!analyze_closures__init_groups(env)) {
+		return 0;
+	}
 
 	INIT_TIMERS();
 	TIME(&pre);
@@ -1086,7 +1088,9 @@ cache_single_state_analysis(struct analyze_closures_env *env, fsm_state_t state_
 	struct edge_group_iter iter;
 	struct edge_group_iter_info info;
 
-	analyze_closures__init_groups(env);
+	if (!analyze_closures__init_groups(env)) {
+		return 0;
+	}
 	assert(env->group_count == 0);
 
 	/* collect groups */
@@ -1683,7 +1687,7 @@ commit_buffered_result(struct analyze_closures_env *env, uint32_t *cache_result_
 		    nr->count * sizeof(env->results.buffer.entries[0]));
 #if LOG_GROUPING || LOG_COMMIT_BUFFERED_GROUP
 		fprintf(stderr, "%s: alloc %zu, count %u\n",
-		    __func__, alloc_sz, nr->count));
+		    __func__, alloc_sz, nr->count);
 #endif
 	}
 

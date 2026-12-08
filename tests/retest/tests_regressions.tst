@@ -73,6 +73,15 @@ R pcre
 -a
 -xb
 
+# for -l rust, unused _c from a fetch followed by an unconditional branch
+R pcre
+~^(?s)(..)*$
++
++ab
++abcd
+-a
+-abc
+
 # regression for \z and $ comparing equal in AST deduplication
 # this caused \z|$ to be constructed as just \z
 R pcre
@@ -98,4 +107,20 @@ R pcre
 +
 -a
 -b
+
+# 0x80..0xff are out of range for a signed char
+R pcre
+~^(?:[\x80-\x90]x|\x91|\x80\x81\x82abc)$
++\x85x
++\221
++\200\201\202abc
+-\x92
+-\x80\x81\x82ab
+
+# branch out of range for int16_t v1 encoding
+R pcre
+~^(?:a|b[cegikmoqsuwACEGIKMOQSUW]{500}y)*$
++bccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccy
++abccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccya
+-bccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccyb
 

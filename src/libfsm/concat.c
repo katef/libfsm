@@ -23,6 +23,7 @@ fsm_concat(struct fsm *a, struct fsm *b,
 	struct fsm *q;
 	fsm_state_t ea, sb;
 	fsm_state_t sq;
+	fsm_state_t i;
 	struct fsm_combine_info combine_info_internal;
 
 	if (combine_info == NULL) {
@@ -53,7 +54,9 @@ fsm_concat(struct fsm *a, struct fsm *b,
 		return NULL;
 	}
 
-	fsm_setend(a, ea, 1);
+	for (i = 0; i < a->statecount; i++) {
+		fsm_setend(a, i, 0);
+	}
 
 	q = fsm_merge(a, b, combine_info);
 	if (q == NULL) {
@@ -63,8 +66,6 @@ fsm_concat(struct fsm *a, struct fsm *b,
 	sq += combine_info->base_a;
 	ea += combine_info->base_a;
 	sb += combine_info->base_b;
-
-	fsm_setend(q, ea, 0);
 
 	/*
 	 * The textbook approach is to create epsilon transition(s) from the end

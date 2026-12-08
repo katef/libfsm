@@ -25,7 +25,7 @@ void buf_free(struct buf *buf);
 bool buf_grow(struct buf *buf, size_t size);
 
 /* Append a single char (with optional escaping). */
-bool buf_append(struct buf *buf, char c, bool escape);
+bool buf_append(struct buf *buf, uint8_t c, bool escape);
 
 /* Memcpy RAW to BUF (growing it as necessary), with any characters
  * that are part of RE syntax escaped. */

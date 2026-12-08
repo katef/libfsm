@@ -196,14 +196,14 @@ fsm_print_api(FILE *f,
 				} else if (lo == hi - 1) {
 					fprintf(f, "\tif (!fsm_addedge_literal(fsm, s[%u], s[%u], (char) ",
 						from, to);
-					c_escputcharlit(f, opt, lo);
+					c_escputcharlit(f, opt, (char) lo);
 					fprintf(f, ")) { return 0; }\n");
 				} else {
 					fprintf(f, "\tif (!fsm_addedge_range(fsm, s[%u], s[%u], (char) ",
 						from, to);
-					c_escputcharlit(f, opt, lo);
+					c_escputcharlit(f, opt, (char) lo);
 					fprintf(f, ", (char) ");
-					c_escputcharlit(f, opt, hi - 1);
+					c_escputcharlit(f, opt, (char) (hi - 1));
 					fprintf(f, ")) { return 0; }\n");
 				}
 			}

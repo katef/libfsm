@@ -159,7 +159,7 @@ print_cond(FILE *f, const struct dfavm_op_ir *op, const struct fsm_options *opt)
 	}
 
 	fprintf(f, "if c %s ", cmp_operator(op->cmp));
-	rust_escputcharlit(f, opt, op->cmp_arg);
+	rust_escputcharlit(f, opt, (char) op->cmp_arg);
 	fprintf(f, " ");
 }
 
@@ -268,10 +268,12 @@ fsm_print_rustfrag(FILE *f,
 	{
 		uint32_t l;
 
-		l = START;
+		ops->index = START;
 
-		for (op = ops; op != NULL; op = op->next) {
-			if (op == ops || op->num_incoming > 0) {
+		l = 0;
+
+		for (op = ops->next; op != NULL; op = op->next) {
+			if (op->num_incoming > 0) {
 				op->index = l++;
 			}
 		}
@@ -392,18 +394,16 @@ fsm_print_rustfrag(FILE *f,
 			/*
 			 * We won't be using this value if the following instruction
 			 * starts another match arm, or if it doesn't make a comparison.
-			 * That happens for an unconditional return, an unconditional
-			 * branch back to this fetch, or for another fetch.
+			 * That happens for an unconditional return, any unconditional
+			 * branch, or for another fetch.
 			 *
 			 * This differs to the similar unused variable criteria for
 			 * the vmc codegen because over there the equivalent variable
 			 * is declared at function scope. For the Rust codegen,
 			 * c is scoped to each match arm.
 			 */
-			if (op->next != NULL && op->next->cmp == VM_CMP_ALWAYS
-				&& (op->next->instr == VM_OP_STOP
-				|| (op->next->instr == VM_OP_BRANCH && op->next->u.br.dest_arg == op)
-				|| (op->next->instr == VM_OP_FETCH)))
+			if (op->next == NULL || op->next->num_incoming > 0
+				|| op->next->cmp == VM_CMP_ALWAYS)
 			{
 				c =  "_c";
 			} else {

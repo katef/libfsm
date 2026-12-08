@@ -1112,11 +1112,19 @@ ast_compile(const struct ast *ast,
 		}
 	}
 
-/* XXX:
-	if (-1 == fsm_trim(fsm)) {
+	/*
+	 * XXX: We produce chains of unreachable states from repetitions
+	 * of nullable subexpressions. We shouldn't be constructing these
+	 * in the first place; this isn't what the trim here is for.
+	 *
+	 * Trimming here is for stuff we can't reasonably avoid,
+	 * especially self-loops for anchoring linkage.
+	 *
+	 * This may leave the FSM with no states and no start state.
+	 */
+	if (-1 == fsm_trim(fsm, FSM_TRIM_START_AND_END_REACHABLE, NULL)) {
 		goto error;
 	}
-*/
 
 	/*
 	 * All flags operators commute with respect to composition.

@@ -99,7 +99,7 @@ print_endpoint(FILE *f, const struct fsm_options *opt, const struct ast_endpoint
 {
 	switch (e->type) {
 	case AST_ENDPOINT_LITERAL:
-		pcre_escputc(f, opt, e->u.literal.c);
+		pcre_escputc(f, opt, (char) e->u.literal.c);
 		break;
 
 	case AST_ENDPOINT_CODEPOINT:
@@ -370,9 +370,9 @@ pp_iter(FILE *f, const struct fsm_options *opt, enum re_flags *re_flags,
 		 * is it exactly equivalent to subtraction? i don't know */
 		enum re_flags local_flags = *re_flags;
 		fprintf(f, "(?!");
-		pp_iter(f, opt, &local_flags, n->u.subtract.a);
+		pp_iter(f, opt, &local_flags, n->u.subtract.b);
 		fprintf(f, ")");
-		pp_iter(f, opt, re_flags, n->u.subtract.b);
+		pp_atomic(f, opt, re_flags, n->u.subtract.a, n);
 		break;
 	}
 

@@ -4,6 +4,8 @@ TEST.tests/minimise != ls -1 tests/minimise/out*.fsm
 TEST_SRCDIR.tests/minimise = tests/minimise
 TEST_OUTDIR.tests/minimise = ${BUILD}/tests/minimise
 
+TEST.tests/minimise-endids != ls -1 tests/minimise/endids-out*.fsm
+
 TEST.tests/minimise-rdrd != ls -1 tests/minimise/out*.fsm
 TEST_SRCDIR.tests/minimise-rdrd = tests/minimise
 TEST_OUTDIR.tests/minimise-rdrd = ${BUILD}/tests/minimise-rdrd
@@ -55,6 +57,20 @@ ${TEST_OUTDIR.tests/minimise}/res${n}: \
 	${TEST_OUTDIR.tests/minimise}/got${n}.fsm
 
 FSMTEST_RESULT += ${TEST_OUTDIR.tests/minimise}/res${n}
+
+.endfor
+
+.for n in ${TEST.tests/minimise-endids:T:R:C/^endids-out//}
+
+${TEST_OUTDIR.tests/minimise}/endids-got${n}.fsm: ${TEST_SRCDIR.tests/minimise}/endids-in${n}.fsm
+	${FSM} -pm ${.ALLSRC:M*.fsm} \
+	> $@
+
+${TEST_OUTDIR.tests/minimise}/endids-res${n}: \
+	${TEST_SRCDIR.tests/minimise}/endids-out${n}.fsm \
+	${TEST_OUTDIR.tests/minimise}/endids-got${n}.fsm
+
+FSMTEST_EQUAL += ${TEST_OUTDIR.tests/minimise}/endids-res${n}
 
 .endfor
 

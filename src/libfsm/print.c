@@ -38,7 +38,7 @@ print_hook_args(FILE *f,
 		assert(lang_opaque == NULL);
 	}
 
-	if (hooks->accept != NULL) {
+	if (hooks->args != NULL) {
 		return hooks->args(f, opt,
 			lang_opaque, hooks->hook_opaque);
 	} else if (default_args != NULL) {

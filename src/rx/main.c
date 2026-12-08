@@ -124,9 +124,8 @@ xgetline(FILE *f)
 		exit(EXIT_FAILURE);
 	}
 
-	/* n == 0 for an empty line */
-	if (n > 0) {
-		assert(buf[n - 1] == '\n');
+	/* n == 0 for an empty line, and it needn't end in a newline */
+	if (n > 0 && buf[n - 1] == '\n') {
 		buf[n - 1] = '\0';
 	}
 
@@ -313,16 +312,15 @@ categorize(enum re_dialect dialect, enum re_flags flags,
 		return CATEGORY_ERROR;
 	}
 
+	if (r == 1 && category == RE_LITERAL_UNSATISFIABLE) {
+		assert(lit_s == NULL);
+		return CATEGORY_UNSATISFIABLE;
+	}
+
 	/* empty string */
 	if (r == 1 && lit_n == 0) {
 		assert(lit_s == NULL);
 		return CATEGORY_EMPTY;
-	}
-
-	/* unsatisfiable */
-	if (r == 1 && category == RE_LITERAL_UNSATISFIABLE) {
-		assert(lit_s == NULL);
-		return CATEGORY_UNSATISFIABLE;
 	}
 
 	/* is a literal */
@@ -519,7 +517,7 @@ build_pattern_fsm(bool show_stats,
 	 * so that unioning it with other regexes will still work.
 	 */
 	if (strict && fsm_empty(fsm)) {
-		fprintf(stdout, "re_comp: /%s/ regex is unsatisfiable\n", s);
+		fprintf(stderr, "re_comp: /%s/ regex is unsatisfiable\n", s);
 		exit(EXIT_FAILURE);
 	}
 
@@ -621,10 +619,10 @@ conflict(FILE *f, const struct fsm_options *opt,
 
 		for (size_t j = 0; j < env->general->count; j++) {
 			// TODO: delimiters per dialect, centralise with libre's re_perror()
-			if (env->general->a[i].id == state_metadata->end_ids[i]) {
+			if (env->general->a[j].id == state_metadata->end_ids[i]) {
 				fprintf(stderr, "#%u: /%s/\n",
 					state_metadata->end_ids[i],
-					env->general->a[i].s);
+					env->general->a[j].s);
 				goto next;
 			}
 		}
@@ -789,7 +787,7 @@ parse_flags(const char *arg, enum re_flags *flags)
 		/* others? */
 
 		default:
-			printf("unknown flag '%c'\n", *arg);
+			fprintf(stderr, "unknown flag '%c'\n", *arg);
 			exit(EXIT_FAILURE);
 		}
 	}
@@ -806,7 +804,7 @@ usage(const char *name)
 		name = p != NULL ? p + 1 : name;
 	}
 
-	printf("usage: %s: [-aciQqstuvwXx] [-C charset] [-k io] [-l <language> ] [-r dialect] [-R reject] [-d declined-file] [-E <package_prefix>] [-e <prefix>] input-file...\n", name);
+	printf("usage: %s: [-aciQqstuvwXx] [-C charset] [-k io] [-l <language> ] [-r dialect] [-R reject] [-d declined-file] [-E <package_prefix>] [-e <prefix>] [-F <flags>] [-n <limit>] input-file...\n", name);
 	printf("       %s -h\n", name);
 }
 
@@ -1391,7 +1389,9 @@ main(int argc, char *argv[])
 			fprintf(stderr, "dfa: %u states\n", fsm_countstates(fsm));
 		}
 
-		if (-1 == fsm_print(stdout, fsm, &opt, &hooks, fsm_lang)) {
+		/* 1 is an ambiguity, and was already reported by .conflict */
+		if (0 != fsm_print(stdout, fsm, &opt, &hooks, fsm_lang)) {
+			perror("fsm_print");
 			exit(EXIT_FAILURE);
 		}
 

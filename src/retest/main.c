@@ -14,6 +14,7 @@
 
 #include <assert.h>
 #include <errno.h>
+#include <limits.h>
 #include <stdbool.h>
 #include <string.h>
 #include <stdlib.h>
@@ -312,7 +313,7 @@ parse_escapes(char *s, char **errpos, int *lenp)
 #if DEBUG_ESCAPES
 		fprintf(stderr, "%3d | st=%d hexcurly=%d ndig=%d ccode=0x%02x | %2d %c\n",
 			i, st, hexcurly, ndig, (unsigned int)ccode, s[i], 
-			isprint(s[i]) ? s[i] : ' ');
+			isprint((unsigned char) s[i]) ? s[i] : ' ');
 #endif /* DEBUG_ESCAPES */
 
 		if (s[i] == '\0') {
@@ -359,10 +360,16 @@ bare:
 		case ST_OCT:
 octdig:
 			if (ndig < 3 && s[i] >= '0' && s[i] <= '7') {
+				if (ccode > UCHAR_MAX / 8) {
+					if (errpos) {
+						*errpos = &s[i];
+					}
+					return PARSE_INVALID_ESCAPE;
+				}
 				ccode = (ccode * 8) + (s[i] - '0');
 				ndig++;
 			} else {
-				s[j++] = ccode;
+				s[j++] = (char) ccode;
 				st = ST_BARE;
 				goto bare;
 			}

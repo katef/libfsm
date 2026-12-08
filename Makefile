@@ -31,6 +31,7 @@ clean::
 CC     ?= gcc
 DOT    ?= dot
 RE     ?= re
+LX     ?= ${BUILD}/bin/lx
 BUILD  ?= build
 PREFIX ?= /usr/local
 
@@ -108,7 +109,9 @@ SUBDIR += src/lx/print
 SUBDIR += src/lx
 SUBDIR += src
 SUBDIR += tests/capture
+SUBDIR += tests/complete
 SUBDIR += tests/complement
+SUBDIR += tests/concat
 SUBDIR += tests/gen
 SUBDIR += tests/idmap
 SUBDIR += tests/intersect
@@ -135,6 +138,7 @@ SUBDIR += tests/pcre-flags
 SUBDIR += tests/pcre-repeat
 SUBDIR += tests/ast_rewriting
 SUBDIR += tests/pred
+SUBDIR += tests/print
 SUBDIR += tests/re_literal
 SUBDIR += tests/re_strings
 SUBDIR += tests/regressions

@@ -947,7 +947,8 @@ print_example(FILE *f, const struct ast *ast, const struct fsm_options *opt)
 			esctok(f, t->s);
 			fprintf(f, ": return \"");
 			escputs(f, opt, c_escputc_str, buf);
-			fprintf(f, "%s", n >= (int) sizeof buf - 1 ? "..." : "");
+			/* n is the example's full length, as for snprintf() */
+			fprintf(f, "%s", n >= (int) sizeof buf ? "..." : "");
 			fprintf(f, "\";\n");
 		}
 

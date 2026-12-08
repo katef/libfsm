@@ -609,7 +609,7 @@ counter_used(struct error_counter *bomb)
 }
 
 static bool
-allowed_set_char(char c)
+allowed_set_char(uint8_t c)
 {
 	return isprint(c);
 }

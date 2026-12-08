@@ -206,8 +206,8 @@ copy_end_ids_cb(fsm_state_t state, const fsm_end_id_t *ids, size_t num_ids, void
 	assert(env->tag == 'M');
 
 #if LOG_MERGE_ENDIDS > 1
-	fprintf(stderr, "merge[%d] <- %d\n",
-	    state + env->base_src, id);
+	fprintf(stderr, "merge[%d] <- %zu end ids\n",
+	    state + env->base_src, num_ids);
 #endif
 
 	return fsm_endid_set_bulk(env->dst, state + env->base_src,

@@ -288,23 +288,12 @@ static bool
 gen_init(struct gen_ctx *ctx, struct fsm *fsm)
 {
 	fsm_state_t start;
-	if (!fsm_getstart(ctx->fsm, &start)) {
-		return false;
-	}
 
 	if (!grow_buf(ctx)) {
 		return false;
 	}
 
 	if (!grow_stack(ctx)) {
-		return false;
-	}
-
-	const size_t count = fsm_countstates(ctx->fsm);
-
-	ctx->state_counts = f_malloc(ctx->alloc,
-	    count * sizeof(ctx->state_counts[0]));
-	if (ctx->state_counts == NULL) {
 		return false;
 	}
 
@@ -317,6 +306,24 @@ gen_init(struct gen_ctx *ctx, struct fsm *fsm)
 	long trim_res = fsm_trim(fsm, FSM_TRIM_START_AND_END_REACHABLE, &ctx->sed);
 	if (trim_res < 0) {
 		return false;
+	}
+
+	const size_t count = fsm_countstates(ctx->fsm);
+
+	if (count == 0) {
+		ctx->done = true;
+		return true;
+	}
+
+	ctx->state_counts = f_malloc(ctx->alloc,
+	    count * sizeof(ctx->state_counts[0]));
+	if (ctx->state_counts == NULL) {
+		return false;
+	}
+
+	if (!fsm_getstart(ctx->fsm, &start)) {
+		ctx->done = true;
+		return true;
 	}
 
 	for (size_t i = 0; i < count; i++) {
@@ -582,7 +589,7 @@ dump_edges(fsm_state_t state, struct edge_set *edges)
 {
 	struct edge_group_iter ei;
 	struct edge_group_iter_info eg;
-	size_t count = edge_set_count_transitions(edges);
+	size_t count = edge_set_count(edges);
 
 	edge_set_group_iter_reset(edges,
 	    EDGE_GROUP_ITER_ALL, &ei);
@@ -590,10 +597,10 @@ dump_edges(fsm_state_t state, struct edge_set *edges)
 	size_t i = 0;
 	while (edge_set_group_iter_next(&ei, &eg)) {
 		const unsigned char symbol = first_symbol(eg.symbols);
-		const unsigned char symbol = random_symbol(eg.symbols);
 		fprintf(stderr, "%s: %d -- %zu/%zu -- 0x%02x (%c) -> %d\n",
 		    __func__, state, i, count,
 		    symbol, isprint(symbol) ? symbol : '.', eg.to);
+		i++;
 	}
 }
 #endif

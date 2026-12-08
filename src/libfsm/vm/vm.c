@@ -183,9 +183,9 @@ print_vm_op(FILE *f, struct dfavm_vm_op *op)
 
 	if (op->cmp != VM_CMP_ALWAYS) {
 		if (isprint(op->cmp_arg)) {
-			fprintf(f, " '%c'", op->cmp_arg);
+			fprintf(f, " '%c'", (char) op->cmp_arg);
 		} else {
-			fprintf(f, " 0x%02x",(unsigned)op->cmp_arg);
+			fprintf(f, " 0x%02x", op->cmp_arg);
 		}
 
 		nargs++;
@@ -434,8 +434,8 @@ dfavm_compile_vm(const struct dfavm_assembler_ir *a, struct fsm_vm_compile_opts 
 	assign_rel_dests(&b);
 
 #if DEBUG_VM_OPCODES
-	dump_states(stdout, a);
-	fprintf(f, "%6" PRIu32 " total bytes\n", b.nbytes);
+	print_vm_instr(stderr, &b);
+	fprintf(stderr, "%6" PRIu32 " total bytes\n", b.nbytes);
 #endif /* DEBUG_VM_OPCODES */
 
 	if (opts.flags & FSM_VM_COMPILE_PRINT_ENC) {
