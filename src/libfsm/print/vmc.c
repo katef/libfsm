@@ -172,7 +172,7 @@ print_cond(FILE *f, const struct dfavm_op_ir *op, const struct fsm_options *opt)
 	}
 
 	fprintf(f, "if (c %s ", cmp_operator(op->cmp));
-	c_escputcharlit(f, opt, op->cmp_arg);
+	c_escputcharlit(f, opt, (char) op->cmp_arg);
 	fprintf(f, ") ");
 }
 
@@ -313,7 +313,7 @@ walk_sequence(struct dfavm_op_ir *op,
 		goto done;
 	}
 
-	buf[n] = op->cmp_arg;
+	buf[n] = (char) op->cmp_arg;
 
 	*end_bits = op->u.stop.end_bits;
 
@@ -365,7 +365,7 @@ walk_sequence(struct dfavm_op_ir *op,
 			break;
 		}
 
-		buf[n] = op->cmp_arg;
+		buf[n] = (char) op->cmp_arg;
 
 		*tail = op;
 

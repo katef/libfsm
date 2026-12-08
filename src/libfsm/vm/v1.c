@@ -227,7 +227,7 @@ error:
 }
 
 uint32_t
-running_print_op_v1(const unsigned char *ops, uint32_t pc, const char *sp, const char *buf, size_t n, char ch, FILE *f) {
+running_print_op_v1(const unsigned char *ops, uint32_t pc, const char *sp, const char *buf, size_t n, int ch, FILE *f) {
 	int op, cmp, end, dest;
 	unsigned char b = ops[pc];
 	op = (b >> 3) & 0x03;
@@ -412,7 +412,7 @@ vm_match_v1(const struct dfavm_v1 *vm, struct vm_state *st, const char *buf, siz
 						uint32_t u;
 						int32_t  i;
 					} packed;
-					packed.u = vm->ops[off+0] | (vm->ops[off+1] << 8) | (vm->ops[off+2] << 16) | (vm->ops[off+3] << 24);
+					packed.u = vm->ops[off+0] | (vm->ops[off+1] << 8) | (vm->ops[off+2] << 16) | ((uint32_t) vm->ops[off+3] << 24);
 					rel = packed.i;
 				}
 

@@ -88,7 +88,7 @@ fsm_consolidate(const struct fsm *src,
 		}
 	}
 
-	dst = fsm_new(src->alloc);
+	dst = fsm_new_statealloc(src->alloc, max_used + 1);
 	if (dst == NULL) {
 		return NULL;
 	}

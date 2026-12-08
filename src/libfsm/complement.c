@@ -23,7 +23,6 @@ fsm_complement(struct fsm *fsm)
 	assert(fsm != NULL);
 
 	if (!fsm_complete(fsm, fsm_isany)) {
-		fsm_free(fsm);
 		return 0;
 	}
 

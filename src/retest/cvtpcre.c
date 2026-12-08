@@ -51,7 +51,7 @@ str_append(struct str *str, int ch)
 		str->cap = newcap;
 	}
 
-	str->s[str->len++] = ch;
+	str->s[str->len++] = (char) ch;
 	str->s[str->len] = '\0';
 }
 

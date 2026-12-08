@@ -82,7 +82,7 @@ encode_opasm_v2(const struct dfavm_vm_op *instr, size_t ninstr)
 		case VM_OP_FETCH:
 			instr_bits = VM_V2_OP_FETCH;
 			cmp_bits   = 0;
-			cmp_arg    = 0;
+			cmp_arg    = '\0';
 			result_bit = (op->u.fetch.end_bits == VM_END_SUCC) ? 0x1 : 0x0;
 			dest_arg   = 0;
 			break;
@@ -94,7 +94,7 @@ encode_opasm_v2(const struct dfavm_vm_op *instr, size_t ninstr)
 
 				if (state_diff >= INT16_MIN && state_diff <= INT16_MAX) {
 					instr_bits = VM_V2_OP_BRANCH;
-					dest_arg = (int16_t)state_diff;
+					dest_arg = (uint16_t) state_diff;
 				}
 				else {
 					/* allocate address in address table */
@@ -176,7 +176,7 @@ error:
 } while(0)
 
 void
-running_print_op_v2(const struct dfavm_v2 *vm, uint32_t pc, const char *sp, const char *buf, size_t n, char ch, FILE *f)
+running_print_op_v2(const struct dfavm_v2 *vm, uint32_t pc, const char *sp, const char *buf, size_t n, int ch, FILE *f)
 {
 	int op, cmp, end, arg, dest;
 
@@ -312,7 +312,11 @@ vm_match_v2(const struct dfavm_v2 *vm, struct vm_state *st, const char *buf, siz
 						} packed;
 
 						packed.u = dest;
-						st->pc += packed.rel;
+						if (packed.rel >= 0) {
+							st->pc += (uint32_t) packed.rel;
+						} else {
+							st->pc -= (uint32_t) -packed.rel;
+						}
 					}
 					break;
 

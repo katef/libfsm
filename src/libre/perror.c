@@ -24,7 +24,7 @@ re_fprint(FILE *f, enum re_dialect dialect, const char *s)
 		start = '[';
 		end   = ']';
 	} else {
-		dialect &= ~RE_GROUP;
+		dialect &= ~ (unsigned) RE_GROUP;
 
 		switch (dialect) {
 		case RE_LITERAL: start = '\''; end = start; break;

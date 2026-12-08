@@ -191,7 +191,7 @@ bm_print(FILE *f, const struct fsm_options *opt, const struct bm *bm,
 		hi = bm_next(bm, lo, mode == MODE_INVERT);
 
 		if (!isalnum((unsigned char) lo) && isalnum((unsigned char) hi)) {
-			r = escputc(f, opt, lo);
+			r = escputc(f, opt, (char) lo);
 			if (r == -1) {
 				return -1;
 			}
@@ -233,7 +233,7 @@ bm_print(FILE *f, const struct fsm_options *opt, const struct bm *bm,
 		case 1:
 		case 2:
 		case 3:
-			r = escputc(f, opt, lo);
+			r = escputc(f, opt, (char) lo);
 			if (r == -1) {
 				return -1;
 			}
@@ -243,7 +243,7 @@ bm_print(FILE *f, const struct fsm_options *opt, const struct bm *bm,
 			break;
 
 		default:
-			r = escputc(f, opt, lo);
+			r = escputc(f, opt, (char) lo);
 			if (r == -1) {
 				return -1;
 			}
@@ -255,7 +255,7 @@ bm_print(FILE *f, const struct fsm_options *opt, const struct bm *bm,
 			}
 			n += 1;
 
-			r = escputc(f, opt, hi - 1);
+			r = escputc(f, opt, (char) (hi - 1));
 			if (r == -1) {
 				return -1;
 			}
