@@ -261,7 +261,9 @@ print_state(FILE *f, const struct fsm_options *opt, const struct fsm_hooks *hook
 		}
 	}
 
-	print_edges(f, opt, fsm, s, fsm->states[s].edges);
+	if (-1 == print_edges(f, opt, fsm, s, fsm->states[s].edges)) {
+		return -1;
+	}
 
 	return 0;
 }

@@ -208,19 +208,16 @@ ast_getendmapping(const struct fsm *fsm, fsm_state_t s)
 
 	if (!fsm_isend(fsm, s)) {
 		errno = EINVAL;
-		return NULL;
+		abort(); // XXX
 	}
 
 	count = fsm_endid_count(fsm, s);
 	if (count == 0) {
 		errno = EINVAL;
-		return NULL;
+		abort(); // XXX
 	}
 
-	ids = malloc(count * sizeof *ids);
-	if (ids == NULL) {
-		return NULL;
-	}
+	ids = xmalloc(count * sizeof *ids);
 
 	res = fsm_endid_get(fsm, s, count, ids);
 	assert(res == 1);

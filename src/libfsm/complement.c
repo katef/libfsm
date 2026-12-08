@@ -24,7 +24,6 @@ fsm_complement(struct fsm *fsm)
 
 	if (!fsm_all(fsm, fsm_iscomplete)) {
 		if (!fsm_complete(fsm, fsm_isany)) {
-			fsm_free(fsm);
 			return 0;
 		}
 	}

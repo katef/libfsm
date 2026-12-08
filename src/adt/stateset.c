@@ -241,9 +241,15 @@ state_set_add(struct state_set **setp, const struct fsm_alloc *alloc,
 		a[0] = SINGLETON_DECODE(*setp);
 		a[1] = state;
 
-		*setp = NULL;
+		set = NULL;
 
-		return state_set_add_bulk(setp, alloc, a, sizeof a / sizeof *a);
+		if (!state_set_add_bulk(&set, alloc, a, sizeof a / sizeof *a)) {
+			return 0;
+		}
+
+		*setp = set;
+
+		return 1;
 	}
 
 	set = *setp;
@@ -323,13 +329,10 @@ state_set_add_bulk(struct state_set **setp, const struct fsm_alloc *alloc,
 		assert(!IS_SINGLETON(*setp));
 
 		if (!state_set_add(setp, alloc, prev)) {
+			state_set_free(*setp);
 			return 0;
 		}
-
-		/* fallthrough */
-	}
-
-	if (*setp == NULL) {
+	} else if (*setp == NULL) {
 		*setp = state_set_create(alloc);
 		if (*setp == NULL) {
 			return 0;
