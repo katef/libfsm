@@ -81,6 +81,12 @@ fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
 		return 0;
 	}
 
+	/* fsm_removestate() moved the last state into b's slot.
+	 * XXX: we're breaking abstraction here, this is a cheesy fix */
+	if (a == fsm->statecount) {
+		a = b;
+	}
+
 	if (q != NULL) {
 		*q = a;
 	}
