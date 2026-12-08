@@ -255,7 +255,7 @@ fsm_print(FILE *f, const struct fsm *fsm,
 	int r;
 
 	static const struct dfavm_assembler_ir zero;
-	static struct fsm_vm_compile_opts vm_opts = {
+	struct fsm_vm_compile_opts vm_opts = {
 		FSM_VM_COMPILE_DEFAULT_FLAGS,
 		FSM_VM_COMPILE_VM_V1,
 		NULL
