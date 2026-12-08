@@ -215,6 +215,43 @@ fsm_eager_output_set(struct fsm *fsm, fsm_state_t state, fsm_output_id_t id)
 	return 1;
 }
 
+int
+fsm_eager_output_copy(struct fsm *fsm, fsm_state_t dst_state, fsm_state_t src_state)
+{
+	assert(fsm != NULL);
+
+	assert(src_state != dst_state);
+
+	const uint64_t hash = hash_id(src_state);
+
+	struct eager_output_info *info = fsm->eager_output_info;
+	const uint64_t mask = info->htab.bucket_count - 1;
+	assert((mask & info->htab.bucket_count) == 0); /* power of 2 */
+
+	for (size_t probes = 0; probes < info->htab.bucket_count; probes++) {
+		const size_t b_i = (hash + probes) & mask;
+		const struct eager_output_bucket *b = &info->htab.buckets[b_i];
+
+		const struct eager_output_entry *e = b->entry;
+		if (e == NULL) {
+			/* empty */
+			return 1;
+		}
+
+		if (b->state == src_state) {
+			for (size_t i = 0; i < e->used; i++) {
+				if (!fsm_eager_output_set(fsm, dst_state, e->ids[i])) { return 0; }
+			}
+
+			return 1;
+		}
+
+		/* collision */
+	}
+
+	return 1;
+}
+
 bool
 fsm_eager_output_has_eager_output(const struct fsm *fsm)
 {

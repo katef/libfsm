@@ -6,14 +6,17 @@
 
 #include <assert.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/pred.h>
 
 #include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 
 #include "internal.h"
+#include "eager_output.h"
 
 int
 fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
@@ -21,7 +24,7 @@ fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
 {
 	struct fsm_edge e;
 	struct edge_iter it;
-	fsm_state_t i;
+	fsm_state_t i, start;
 
 	assert(fsm != NULL);
 	assert(a < fsm->statecount);
@@ -58,8 +61,30 @@ fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
 		edge_set_remove_state(&fsm->states[i].edges, b);
 	}
 
+	if (fsm_getstart(fsm, &start) && start == b) {
+		fsm_setstart(fsm, a);
+	}
+
+	if (fsm_isend(fsm, b)) {
+		fsm_setend(fsm, a, 1);
+
+		if (!fsm_endid_copy(fsm, a, b)) {
+			return 0;
+		}
+	}
+
+	if (!fsm_eager_output_copy(fsm, a, b)) {
+		return 0;
+	}
+
 	if (!fsm_removestate(fsm, b)) {
 		return 0;
+	}
+
+	/* fsm_removestate() moved the last state into b's slot.
+	 * XXX: we're breaking abstraction here, this is a cheesy fix */
+	if (a == fsm->statecount) {
+		a = b;
 	}
 
 	if (q != NULL) {
