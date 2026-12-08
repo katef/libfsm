@@ -1389,7 +1389,7 @@ main(int argc, char *argv[])
 			fprintf(stderr, "dfa: %u states\n", fsm_countstates(fsm));
 		}
 
-		/* 1 is an amniguitiy, and was already reported by .conflict */
+		/* 1 is an ambiguity, and was already reported by .conflict */
 		if (0 != fsm_print(stdout, fsm, &opt, &hooks, fsm_lang)) {
 			perror("fsm_print");
 			exit(EXIT_FAILURE);
