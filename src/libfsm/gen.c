@@ -310,6 +310,11 @@ gen_init(struct gen_ctx *ctx, struct fsm *fsm)
 
 	const size_t count = fsm_countstates(ctx->fsm);
 
+	if (count == 0) {
+		ctx->done = true;
+		return true;
+	}
+
 	ctx->state_counts = f_malloc(ctx->alloc,
 	    count * sizeof(ctx->state_counts[0]));
 	if (ctx->state_counts == NULL) {
