@@ -23,3 +23,29 @@ R pcre
 -abc~
 -abc
 
+# an escaped non-alphanumeric character in a class may be a range endpoint
+~^[\]-a]$
++]
++^
++a
+-\\
+-b
+
+~^[!-\]]$
++!
++\\
++]
+-^
+
+~^[\/-1]$
++/
++0
++1
+-.
+-2
+
+~^[\ -"]$
++\x20
++!
++"
+-#
