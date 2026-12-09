@@ -314,10 +314,10 @@ z3(struct lx_pcre_lx *lx)
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c == '\x00') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c == '-') goto l6;
-	if (c == '[') goto l1;
+	if (c == '-') goto l7;
+	if (c == '[') goto l2;
 	if (c == '\\') goto l0;
-	if (c == ']') goto l7;
+	if (c == ']') goto l8;
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CHAR; }
 
 	(void) c;
@@ -327,78 +327,86 @@ z3(struct lx_pcre_lx *lx)
 l0: /* e.g. "\\" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_INVALID; }
 
-	if (c == '$') goto l22;
-	if (c == '(') goto l22;
-	if (c == '*') goto l22;
-	if (c == '+') goto l22;
-	if (c == '-') goto l22;
-	if (c == '.') goto l22;
-	if (c == '0') goto l32;
-	if (c == '1') goto l23;
-	if (c == '2') goto l23;
-	if (c == '3') goto l23;
-	if (c == '4') goto l23;
-	if (c == '5') goto l23;
-	if (c == '6') goto l23;
-	if (c == '7') goto l23;
-	if (c == '8') goto l23;
-	if (c == '9') goto l23;
-	if (c == '?') goto l22;
-	if (c == 'D') goto l5;
-	if (c == 'E') goto l25;
-	if (c == 'H') goto l5;
-	if (c == 'Q') goto l24;
-	if (c == 'S') goto l5;
-	if (c == 'V') goto l5;
-	if (c == 'W') goto l5;
-	if (c == '[') goto l22;
-	if (c == '\\') goto l22;
-	if (c == '^') goto l22;
-	if (c == 'a') goto l22;
-	if (c == 'b') goto l22;
-	if (c == 'c') goto l21;
-	if (c == 'd') goto l5;
-	if (c == 'e') goto l22;
-	if (c == 'f') goto l22;
-	if (c == 'h') goto l5;
-	if (c == 'n') goto l22;
-	if (c == 'o') goto l26;
-	if (c == 'r') goto l22;
-	if (c == 's') goto l5;
-	if (c == 't') goto l22;
-	if (c == 'v') goto l5;
-	if (c == 'w') goto l5;
-	if (c == 'x') goto l29;
-	if (c == '{') goto l22;
-	if (c == '|') goto l22;
+	if (c <= '#') goto l1;
+	if (c == '$') goto l23;
+	if (c <= '\'') goto l1;
+	if (c == '(') goto l23;
+	if (c == ')') goto l1;
+	if (c <= '+') goto l23;
+	if (c == ',') goto l1;
+	if (c <= '.') goto l23;
+	if (c == '/') goto l1;
+	if (c == '0') goto l29;
+	if (c <= '9') goto l33;
+	if (c <= '>') goto l1;
+	if (c == '?') goto l23;
+	if (c == '@') goto l1;
+	if (c <= 'C') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'D') goto l6;
+	if (c == 'E') goto l28;
+	if (c <= 'G') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'H') goto l6;
+	if (c <= 'O') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'P') goto l34;
+	if (c == 'Q') goto l27;
+	if (c == 'R') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'S') goto l6;
+	if (c <= 'U') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c <= 'W') goto l6;
+	if (c <= 'Z') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c <= '\\') goto l23;
+	if (c == ']') goto l1;
+	if (c == '^') goto l23;
+	if (c <= '`') goto l1;
+	if (c <= 'b') goto l23;
+	if (c == 'c') goto l22;
+	if (c == 'd') goto l6;
+	if (c <= 'f') goto l23;
+	if (c == 'g') goto l1;
+	if (c == 'h') goto l6;
+	if (c <= 'm') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'n') goto l23;
+	if (c == 'o') goto l31;
+	if (c == 'p') goto l34;
+	if (c == 'q') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'r') goto l23;
+	if (c == 's') goto l6;
+	if (c == 't') goto l23;
+	if (c == 'u') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c <= 'w') goto l6;
+	if (c == 'x') goto l24;
+	if (c <= 'z') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c <= '|') goto l23;
+
+l1: /* e.g. "\\\\x00" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NOESC; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NOESC;
 
-l1: /* e.g. "[" */
+l2: /* e.g. "[" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CHAR; }
 
 	if (c != ':') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_CHAR; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	if (c == 'a') goto l14;
-	if (c == 'b') goto l15;
-	if (c == 'c') goto l9;
-	if (c == 'd') goto l2;
-	if (c == 'g') goto l12;
-	if (c == 'l') goto l10;
-	if (c == 'p') goto l8;
-	if (c == 's') goto l13;
-	if (c == 'u') goto l16;
-	if (c == 'w') goto l17;
+	if (c == 'a') goto l15;
+	if (c == 'b') goto l16;
+	if (c == 'c') goto l10;
+	if (c == 'd') goto l3;
+	if (c == 'g') goto l13;
+	if (c == 'l') goto l11;
+	if (c == 'p') goto l9;
+	if (c == 's') goto l14;
+	if (c == 'u') goto l17;
+	if (c == 'w') goto l18;
 	if (c != 'x') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'd') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l2: /* e.g. "[:d" */
+l3: /* e.g. "[:d" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'i') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
@@ -409,12 +417,12 @@ l2: /* e.g. "[:d" */
 
 	if (c != 'i') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l3: /* e.g. "[:digi" */
+l4: /* e.g. "[:digi" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 't') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l4: /* e.g. "[:word" */
+l5: /* e.g. "[:word" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != ':') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
@@ -422,14 +430,14 @@ l4: /* e.g. "[:word" */
 
 	if (c != ']') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l5: /* e.g. "\\D" */
+l6: /* e.g. "\\D" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NAMED__CLASS; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NAMED__CLASS;
 
-l6: /* e.g. "-" */
+l7: /* e.g. "-" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_RANGE; }
 
 	if (c != ']') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_RANGE; }
@@ -439,17 +447,17 @@ l6: /* e.g. "-" */
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z7, TOK_CLOSEGROUPRANGE;
 
-l7: /* e.g. "]" */
+l8: /* e.g. "]" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z7, TOK_CLOSEGROUP; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z7, TOK_CLOSEGROUP;
 
-l8: /* e.g. "[:p" */
+l9: /* e.g. "[:p" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	if (c == 'r') goto l20;
+	if (c == 'r') goto l21;
 	if (c != 'u') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
@@ -457,9 +465,9 @@ l8: /* e.g. "[:p" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'c') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l3;
+	goto l4;
 
-l9: /* e.g. "[:c" */
+l10: /* e.g. "[:c" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'n') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
@@ -472,9 +480,9 @@ l9: /* e.g. "[:c" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'l') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l10: /* e.g. "[:l" */
+l11: /* e.g. "[:l" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'o') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
@@ -482,16 +490,16 @@ l10: /* e.g. "[:l" */
 
 	if (c != 'w') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l11: /* e.g. "[:low" */
+l12: /* e.g. "[:low" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'e') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'r') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l12: /* e.g. "[:g" */
+l13: /* e.g. "[:g" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'r') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
@@ -504,9 +512,9 @@ l12: /* e.g. "[:g" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'h') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l13: /* e.g. "[:s" */
+l14: /* e.g. "[:s" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'p') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
@@ -519,12 +527,12 @@ l13: /* e.g. "[:s" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'e') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l14: /* e.g. "[:a" */
+l15: /* e.g. "[:a" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	if (c == 'l') goto l18;
+	if (c == 'l') goto l19;
 	if (c != 's') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
@@ -535,9 +543,9 @@ l14: /* e.g. "[:a" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'i') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l15: /* e.g. "[:b" */
+l16: /* e.g. "[:b" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'l') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
@@ -550,18 +558,18 @@ l15: /* e.g. "[:b" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'k') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l16: /* e.g. "[:u" */
+l17: /* e.g. "[:u" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'p') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'p') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l11;
+	goto l12;
 
-l17: /* e.g. "[:w" */
+l18: /* e.g. "[:w" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'o') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
@@ -571,12 +579,12 @@ l17: /* e.g. "[:w" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'd') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l18: /* e.g. "[:al" */
+l19: /* e.g. "[:al" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-	if (c == 'n') goto l19;
+	if (c == 'n') goto l20;
 	if (c != 'p') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
@@ -584,28 +592,28 @@ l18: /* e.g. "[:al" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'a') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l19: /* e.g. "[:aln" */
+l20: /* e.g. "[:aln" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'u') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'm') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l4;
+	goto l5;
 
-l20: /* e.g. "[:pr" */
+l21: /* e.g. "[:pr" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'i') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != 'n') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	goto l3;
+	goto l4;
 
-l21: /* e.g. "\\c" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NOESC; }
+l22: /* e.g. "\\c" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CONTROL; }
 
@@ -613,98 +621,67 @@ l21: /* e.g. "\\c" */
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_CONTROL;
 
-l22: /* e.g. "\\$" */
+l23: /* e.g. "\\$" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_ESC; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_ESC;
 
-l23: /* e.g. "\\1" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_UNSUPPORTED; }
-
-	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED; }
-	if (c <= '9') goto l23;
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED;
-
-l24: /* e.g. "\\Q" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z2, lx->z(lx); }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z2, lx->z(lx);
-
-l25: /* e.g. "\\E" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z(lx);
-
-l26: /* e.g. "\\o" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NOESC; }
-
-	if (c != '{') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NOESC; }
-	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c > '7') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-l27: /* e.g. "\\o{0" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '7') goto l27;
-	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c != '}') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-l28: /* e.g. "\\000" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT;
-
-l29: /* e.g. "\\x" */
+l24: /* e.g. "\\x" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= '9') goto l33;
+	if (c <= '9') goto l35;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'F') goto l33;
+	if (c <= 'F') goto l35;
 	if (c <= '`') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'f') goto l33;
+	if (c <= 'f') goto l35;
 	if (c <= 'z') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
 	if (c != '{') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '9') goto l30;
+	if (c <= '9') goto l25;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'F') goto l30;
+	if (c <= 'F') goto l25;
 	if (c <= '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c > 'f') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l30: /* e.g. "\\x{0" */
+l25: /* e.g. "\\x{0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '9') goto l30;
+	if (c <= '9') goto l25;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'F') goto l30;
+	if (c <= 'F') goto l25;
 	if (c <= '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'f') goto l30;
+	if (c <= 'f') goto l25;
 	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c != '}') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l31: /* e.g. "\\x00" */
+l26: /* e.g. "\\x00" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX;
 
-l32: /* e.g. "\\0" */
+l27: /* e.g. "\\Q" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z2, lx->z(lx); }
+
+	(void) c;
+
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z2, lx->z(lx);
+
+l28: /* e.g. "\\E" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
+
+	(void) c;
+
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z(lx);
+
+l29: /* e.g. "\\0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT; }
@@ -712,18 +689,56 @@ l32: /* e.g. "\\0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT; }
-	if (c <= '7') goto l28;
+	if (c > '7') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT; }
+
+l30: /* e.g. "\\000" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
+
+	(void) c;
+
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT;
 
-l33: /* e.g. "\\x0" */
+l31: /* e.g. "\\o" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+	if (c != '{') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c > '7') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+l32: /* e.g. "\\o{0" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '7') goto l32;
+	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '}') goto l30;
+	lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
+
+l33: /* e.g. "\\1" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_UNSUPPORTED; }
+
+	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED; }
+	if (c <= '9') goto l33;
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED;
+
+l34: /* e.g. "\\P" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_UNSUPPORTED; }
+
+	(void) c;
+
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED;
+
+l35: /* e.g. "\\x0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= '9') goto l31;
+	if (c <= '9') goto l26;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'F') goto l31;
+	if (c <= 'F') goto l26;
 	if (c <= '`') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'f') goto l31;
+	if (c <= 'f') goto l26;
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX;
 	}
 }
@@ -1244,25 +1259,25 @@ z7(struct lx_pcre_lx *lx)
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
 
 	if (c == '\x00') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c == '\t') goto l2;
-	if (c == '\n') goto l1;
-	if (c == '\v') goto l2;
-	if (c == '\f') goto l2;
-	if (c == '\r') goto l1;
-	if (c == ' ') goto l2;
-	if (c == '#') goto l3;
-	if (c == '$') goto l13;
-	if (c == '(') goto l6;
-	if (c == ')') goto l15;
-	if (c == '*') goto l11;
-	if (c == '+') goto l10;
-	if (c == '.') goto l9;
-	if (c == '?') goto l12;
-	if (c == '[') goto l5;
+	if (c == '\t') goto l3;
+	if (c == '\n') goto l2;
+	if (c == '\v') goto l3;
+	if (c == '\f') goto l3;
+	if (c == '\r') goto l2;
+	if (c == ' ') goto l3;
+	if (c == '#') goto l4;
+	if (c == '$') goto l14;
+	if (c == '(') goto l7;
+	if (c == ')') goto l16;
+	if (c == '*') goto l12;
+	if (c == '+') goto l11;
+	if (c == '.') goto l10;
+	if (c == '?') goto l13;
+	if (c == '[') goto l6;
 	if (c == '\\') goto l0;
-	if (c == '^') goto l14;
-	if (c == '{') goto l4;
-	if (c == '|') goto l8;
+	if (c == '^') goto l15;
+	if (c == '{') goto l5;
+	if (c == '|') goto l9;
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CHAR; }
 
 	(void) c;
@@ -1272,100 +1287,106 @@ z7(struct lx_pcre_lx *lx)
 l0: /* e.g. "\\" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_INVALID; }
 
-	if (c == '$') goto l22;
-	if (c == '(') goto l22;
-	if (c == ')') goto l22;
-	if (c == '*') goto l22;
-	if (c == '+') goto l22;
-	if (c == '.') goto l22;
-	if (c == '0') goto l36;
-	if (c == '1') goto l25;
-	if (c == '2') goto l25;
-	if (c == '3') goto l25;
-	if (c == '4') goto l25;
-	if (c == '5') goto l25;
-	if (c == '6') goto l25;
-	if (c == '7') goto l25;
-	if (c == '8') goto l25;
-	if (c == '9') goto l25;
-	if (c == '?') goto l22;
-	if (c == 'A') goto l14;
-	if (c == 'B') goto l7;
-	if (c == 'C') goto l7;
-	if (c == 'D') goto l34;
-	if (c == 'E') goto l23;
-	if (c == 'G') goto l7;
-	if (c == 'H') goto l34;
-	if (c == 'K') goto l7;
-	if (c == 'N') goto l34;
-	if (c == 'Q') goto l26;
-	if (c == 'R') goto l35;
-	if (c == 'S') goto l34;
-	if (c == 'V') goto l34;
-	if (c == 'W') goto l34;
-	if (c == 'X') goto l7;
-	if (c == 'Z') goto l13;
-	if (c == '[') goto l22;
-	if (c == '\\') goto l22;
-	if (c == '^') goto l22;
-	if (c == 'a') goto l22;
-	if (c == 'b') goto l7;
-	if (c == 'c') goto l27;
-	if (c == 'd') goto l34;
-	if (c == 'e') goto l22;
-	if (c == 'f') goto l22;
-	if (c == 'g') goto l7;
-	if (c == 'h') goto l34;
-	if (c == 'k') goto l7;
-	if (c == 'n') goto l22;
-	if (c == 'o') goto l28;
-	if (c == 'r') goto l22;
-	if (c == 's') goto l34;
-	if (c == 't') goto l22;
-	if (c == 'v') goto l34;
-	if (c == 'w') goto l34;
-	if (c == 'x') goto l31;
-	if (c == 'z') goto l24;
-	if (c == '{') goto l22;
-	if (c == '|') goto l22;
+	if (c <= '#') goto l1;
+	if (c == '$') goto l23;
+	if (c <= '\'') goto l1;
+	if (c <= '+') goto l23;
+	if (c <= '-') goto l1;
+	if (c == '.') goto l23;
+	if (c == '/') goto l1;
+	if (c == '0') goto l34;
+	if (c <= '9') goto l26;
+	if (c <= '>') goto l1;
+	if (c == '?') goto l23;
+	if (c == '@') goto l1;
+	if (c == 'A') goto l15;
+	if (c <= 'C') goto l8;
+	if (c == 'D') goto l31;
+	if (c == 'E') goto l24;
+	if (c == 'F') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'G') goto l8;
+	if (c == 'H') goto l31;
+	if (c <= 'J') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'K') goto l8;
+	if (c <= 'M') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'N') goto l31;
+	if (c == 'O') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'P') goto l8;
+	if (c == 'Q') goto l27;
+	if (c == 'R') goto l33;
+	if (c == 'S') goto l31;
+	if (c <= 'U') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c <= 'W') goto l31;
+	if (c == 'X') goto l8;
+	if (c == 'Y') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'Z') goto l14;
+	if (c <= '\\') goto l23;
+	if (c == ']') goto l1;
+	if (c == '^') goto l23;
+	if (c <= '`') goto l1;
+	if (c == 'a') goto l23;
+	if (c == 'b') goto l8;
+	if (c == 'c') goto l32;
+	if (c == 'd') goto l31;
+	if (c <= 'f') goto l23;
+	if (c == 'g') goto l8;
+	if (c == 'h') goto l31;
+	if (c <= 'j') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'k') goto l8;
+	if (c <= 'm') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'n') goto l23;
+	if (c == 'o') goto l36;
+	if (c == 'p') goto l8;
+	if (c == 'q') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'r') goto l23;
+	if (c == 's') goto l31;
+	if (c == 't') goto l23;
+	if (c == 'u') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c <= 'w') goto l31;
+	if (c == 'x') goto l28;
+	if (c == 'y') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_INVALID; }
+	if (c == 'z') goto l25;
+	if (c <= '|') goto l23;
+
+l1: /* e.g. "\\\\x00" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NOESC; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NOESC;
 
-l1: /* e.g. "\\x0a" */
+l2: /* e.g. "\\x0a" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NEWLINE; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NEWLINE;
 
-l2: /* e.g. "\\x09" */
+l3: /* e.g. "\\x09" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_WHITESPACE; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_WHITESPACE;
 
-l3: /* e.g. "#" */
+l4: /* e.g. "#" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_MAYBE_COMMENT; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_MAYBE_COMMENT;
 
-l4: /* e.g. "{" */
+l5: /* e.g. "{" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z1, TOK_OPENCOUNT; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z1, TOK_OPENCOUNT;
 
-l5: /* e.g. "[" */
+l6: /* e.g. "[" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z3, TOK_OPENGROUP; }
 
-	if (c == ']') goto l21;
+	if (c == ']') goto l22;
 	if (c != '^') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z3, TOK_OPENGROUP; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z3, TOK_OPENGROUPINV; }
 
@@ -1376,180 +1397,226 @@ l5: /* e.g. "[" */
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z3, TOK_OPENGROUPINVCB;
 
-l6: /* e.g. "(" */
+l7: /* e.g. "(" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OPEN; }
 
-	if (c == '*') goto l16;
+	if (c == '*') goto l17;
 	if (c != '?') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OPEN; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z4, TOK_FLAGS; }
 
-	if (c == '!') goto l7;
-	if (c == '#') goto l17;
-	if (c == '&') goto l7;
-	if (c == '<') goto l18;
-	if (c == '=') goto l7;
+	if (c == '!') goto l8;
+	if (c == '#') goto l18;
+	if (c == '&') goto l8;
+	if (c == '<') goto l19;
+	if (c == '=') goto l8;
 	if (c != 'P') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z4, TOK_FLAGS; }
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c != '>') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l7: /* e.g. "\\B" */
+l8: /* e.g. "\\B" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_UNSUPPORTED; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED;
 
-l8: /* e.g. "|" */
+l9: /* e.g. "|" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_ALT; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_ALT;
 
-l9: /* e.g. "." */
+l10: /* e.g. "." */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_ANY; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_ANY;
 
-l10: /* e.g. "+" */
+l11: /* e.g. "+" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_PLUS; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_PLUS;
 
-l11: /* e.g. "*" */
+l12: /* e.g. "*" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_STAR; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_STAR;
 
-l12: /* e.g. "\077" */
+l13: /* e.g. "\077" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OPT; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OPT;
 
-l13: /* e.g. "$" */
+l14: /* e.g. "$" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_END__NL; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_END__NL;
 
-l14: /* e.g. "^" */
+l15: /* e.g. "^" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_START; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_START;
 
-l15: /* e.g. ")" */
+l16: /* e.g. ")" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CLOSE; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_CLOSE;
 
-l16: /* e.g. "(*" */
+l17: /* e.g. "(*" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z6, lx->z(lx); }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z6, lx->z(lx);
 
-l17: /* e.g. "(\077#" */
+l18: /* e.g. "(\077#" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z5, lx->z(lx); }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z5, lx->z(lx);
 
-l18: /* e.g. "(\077<" */
+l19: /* e.g. "(\077<" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c <= ' ') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c == '!') goto l7;
+	if (c == '!') goto l8;
 	if (c <= '<') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c == '=') goto l7;
+	if (c == '=') goto l8;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'Z') goto l19;
+	if (c <= 'Z') goto l20;
 	if (c <= '^') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c == '_') goto l19;
+	if (c == '_') goto l20;
 	if (c == '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c > 'z') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l19: /* e.g. "(\077<A" */
+l20: /* e.g. "(\077<A" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '9') goto l19;
+	if (c <= '9') goto l20;
 	if (c <= '=') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c == '>') goto l20;
+	if (c == '>') goto l21;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'Z') goto l19;
+	if (c <= 'Z') goto l20;
 	if (c <= '^') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c == '_') goto l19;
+	if (c == '_') goto l20;
 	if (c == '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'z') goto l19;
+	if (c <= 'z') goto l20;
 	lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
 
-l20: /* e.g. "(\077<A>" */
+l21: /* e.g. "(\077<A>" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OPENCAPTURE; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OPENCAPTURE;
 
-l21: /* e.g. "[]" */
+l22: /* e.g. "[]" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z3, TOK_OPENGROUPCB; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z3, TOK_OPENGROUPCB;
 
-l22: /* e.g. "\\$" */
+l23: /* e.g. "\\$" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_ESC; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_ESC;
 
-l23: /* e.g. "\\E" */
+l24: /* e.g. "\\E" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOF; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z(lx);
 
-l24: /* e.g. "\\z" */
+l25: /* e.g. "\\z" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_END; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_END;
 
-l25: /* e.g. "\\1" */
+l26: /* e.g. "\\1" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_UNSUPPORTED; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED; }
-	if (c <= '9') goto l25;
+	if (c <= '9') goto l26;
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED;
 
-l26: /* e.g. "\\Q" */
+l27: /* e.g. "\\Q" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z0, lx->z(lx); }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z0, lx->z(lx);
 
-l27: /* e.g. "\\c" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NOESC; }
+l28: /* e.g. "\\x" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
+
+	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
+	if (c <= '9') goto l38;
+	if (c <= '@') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
+	if (c <= 'F') goto l38;
+	if (c <= '`') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
+	if (c <= 'f') goto l38;
+	if (c <= 'z') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
+	if (c != '{') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '9') goto l29;
+	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= 'F') goto l29;
+	if (c <= '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c > 'f') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+l29: /* e.g. "\\x{0" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '9') goto l29;
+	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= 'F') goto l29;
+	if (c <= '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= 'f') goto l29;
+	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c != '}') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+l30: /* e.g. "\\x00" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
+
+	(void) c;
+
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX;
+
+l31: /* e.g. "\\D" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NAMED__CLASS; }
+
+	(void) c;
+
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NAMED__CLASS;
+
+l32: /* e.g. "\\c" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CONTROL; }
 
@@ -1557,84 +1624,14 @@ l27: /* e.g. "\\c" */
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_CONTROL;
 
-l28: /* e.g. "\\o" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NOESC; }
-
-	if (c != '{') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NOESC; }
-	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c > '7') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-l29: /* e.g. "\\o{0" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '7') goto l29;
-	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c != '}') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-l30: /* e.g. "\\000" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT;
-
-l31: /* e.g. "\\x" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
-
-	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= '9') goto l37;
-	if (c <= '@') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'F') goto l37;
-	if (c <= '`') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'f') goto l37;
-	if (c <= 'z') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c != '{') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '9') goto l32;
-	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'F') goto l32;
-	if (c <= '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c > 'f') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-l32: /* e.g. "\\x{0" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '9') goto l32;
-	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'F') goto l32;
-	if (c <= '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'f') goto l32;
-	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c != '}') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-
-l33: /* e.g. "\\x00" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX;
-
-l34: /* e.g. "\\D" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NAMED__CLASS; }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NAMED__CLASS;
-
-l35: /* e.g. "\\R" */
+l33: /* e.g. "\\R" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOL; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_EOL;
 
-l36: /* e.g. "\\0" */
+l34: /* e.g. "\\0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT; }
@@ -1642,18 +1639,42 @@ l36: /* e.g. "\\0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT; }
-	if (c <= '7') goto l30;
+	if (c > '7') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT; }
+
+l35: /* e.g. "\\000" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
+
+	(void) c;
+
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT;
 
-l37: /* e.g. "\\x0" */
+l36: /* e.g. "\\o" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+	if (c != '{') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c > '7') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+l37: /* e.g. "\\o{0" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
+
+	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c <= '7') goto l37;
+	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
+	if (c == '}') goto l35;
+	lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN;
+
+l38: /* e.g. "\\x0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= '9') goto l33;
+	if (c <= '9') goto l30;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'F') goto l33;
+	if (c <= 'F') goto l30;
 	if (c <= '`') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'f') goto l33;
+	if (c <= 'f') goto l30;
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX;
 	}
 }
