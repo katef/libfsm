@@ -37,6 +37,10 @@
 # unicode extended grapheme cluster
 '\X' -> $unsupported;
 
+# unicode properties
+'\p' -> $unsupported;
+'\P' -> $unsupported;
+
 # this could be implemented
 # > matches at the first matching position in the subject
 # also:
@@ -183,7 +187,7 @@
 '\b' -> $unsupported;
 '\B' -> $unsupported;
 
-'\' /./ - ($esc | $control | $oct | $hex | '\Q' | '\A' | '\Z' | '\z' | '\E' | '\R' | $named__class | $unsupported) -> $noesc;
+'\' /[^0-9A-Za-z]/ - ($esc | $control | $oct | $hex | '\Q' | '\A' | '\Z' | '\z' | '\E' | '\R' | $named__class | $unsupported) -> $noesc;
 '\' -> $invalid;
 
 # Comments are just ignored... no token emitted
@@ -257,13 +261,19 @@
 	'\+' -> $esc;
 	'\{' -> $esc;
 
-	# "The sequences \B, \N, \R, and \X are not special inside a character class.
-	# Like any other unrecognized escape sequences, they are treated as the literal
-	# characters "B", "N", "R", and "X" by default"
-	'\B' -> $noesc;
-	'\N' -> $noesc;
-	'\R' -> $noesc;
-	'\X' -> $noesc;
+	# pcrepattern(3) (libpcre, not libpcre2):
+	# "The sequences \B, \N, \R, and \X are not special inside a
+	# character class. Like any other unrecognized escape sequences,
+	# they are treated as the literal characters "B", "N", "R",
+	# and "X" by default"
+	#
+	# PCRE2 however makes these and other other unrecognised alphanumeric
+	# escapes an error. with the exception of \g, which is a literal.
+	'\g' -> $noesc;
+
+	# unicode properties
+	'\p' -> $unsupported;
+	'\P' -> $unsupported;
 
 	'\d' -> $named__class;
 	'\D' -> $named__class;
@@ -296,7 +306,7 @@
 	# presence of capturing groups.
 	'\'   /[1-9][0-9]*/     -> $unsupported;
 
-	'\' /./ - ($esc | $control | $oct | $hex | '\Q' | '\E' | '\B' | '\N' | '\R' | '\X' | $named__class | '\' /[1-9][0-9]*/ ) -> $noesc;
+	'\' /[^0-9A-Za-z]/ - ($esc | $control | $oct | $hex | '\Q' | '\E' | $named__class | '\' /[1-9][0-9]*/ ) -> $noesc;
 	'\' -> $invalid;
 
 	# FIXME: negated character classes, e.g. [:^alpha:]
