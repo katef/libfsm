@@ -261,6 +261,9 @@
 	'\+' -> $esc;
 	'\{' -> $esc;
 
+	# any other non-alphanumeric is literal, and so may be a range endpoint
+	'\' /[^0-9A-Za-z\x00]/ -> $esc;
+
 	# pcrepattern(3) (libpcre, not libpcre2):
 	# "The sequences \B, \N, \R, and \X are not special inside a
 	# character class. Like any other unrecognized escape sequences,
