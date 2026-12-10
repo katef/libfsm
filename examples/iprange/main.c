@@ -773,7 +773,7 @@ main(int argc, char **argv)
 		opt.fragment = 1;
 		opt.comments = 1;
 		hooks.comment = comment_c;
-		fsm_print(stdout, fsm, &opt, &hooks, FSM_PRINT_C);
+		fsm_print(stdout, fsm, &opt, &hooks, FSM_PRINT_VMC);
 	} else if (odot) {
 		hooks.accept = accept_dot;
 		fsm_print(stdout, fsm, &opt, &hooks, FSM_PRINT_DOT);
