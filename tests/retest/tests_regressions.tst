@@ -108,6 +108,32 @@ R pcre
 -a
 -b
 
+# regression for consecutive end anchors collapsing to the first anchor,
+# this caused $\z to be constructed as just $
+R pcre
+~a$\z
+-a\n
+-aa\n
+-ba\n
++a
++aa
+-
+-b
+
+R pcre
+~^$\z
+-\n
++
+-a
+-b
+
+R pcre
+~$\z^
+-\n
++
+-a
+-b
+
 # 0x80..0xff are out of range for a signed char
 R pcre
 ~^(?:[\x80-\x90]x|\x91|\x80\x81\x82abc)$
