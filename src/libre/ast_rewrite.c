@@ -273,6 +273,10 @@ rewrite_concat(struct ast_expr_pool **poolp, struct ast_expr *n)
 					break;
 				}
 
+				/* $\z means just \z
+				 * we keep .is_end_nl only if every anchor has it */
+				n->u.concat.n[i]->u.anchor.is_end_nl &= child->u.anchor.is_end_nl;
+
 				/* delete node */
 				ast_expr_free(*poolp, n->u.concat.n[j]);
 				if (j + 1 < n->u.concat.count) {
