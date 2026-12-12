@@ -577,9 +577,7 @@
 			{
 				node = list-of-counts(e);
 			||
-				/* TODO: can this move into the count production? */
-				c = <count-one>;
-				node = <ast-make-piece>(e, c);
+				node = e;
 			};
 		};
 

@@ -402,8 +402,6 @@
 				(!, end) = CLOSECOUNT;
 				<mark-count>(start, end);
 				c = <count-range>(m, start, n, end);
-			||
-				c = <count-one>;
 			##
 				<err-expected-count>;
 				c = <count-one>;
@@ -411,9 +409,12 @@
 
 		] = {
 			e = atom;
-			c = count;
-
-			node = <ast-make-piece>(e, c);
+			{
+				c = count;
+				node = <ast-make-piece>(e, c);
+			||
+				node = e;
+			};
 		};
 
 		list-of-pieces: (cat :ast_expr) -> () = {
