@@ -8,9 +8,21 @@ RE=${BUILD}/bin/re
 
 .for n in ${TEST.tests/re_literal:T:Mout*.txt:R:C/^out//}
 
+.if exists(${TEST_SRCDIR.tests/re_literal}/mode${n})
+
+TEST_OUTDIR.tests/re_literal/mode${n} != cat ${TEST_SRCDIR.tests/re_literal}/mode${n}
+
+${TEST_OUTDIR.tests/re_literal}/got${n}.txt: ${TEST_SRCDIR.tests/re_literal}/in${n}.re
+	( ${RE} -F "${TEST_OUTDIR.tests/re_literal/mode${n}}" -r pcre -t -y ${.ALLSRC:M*.re} || echo non-literal ) \
+	> $@
+
+.else
+
 ${TEST_OUTDIR.tests/re_literal}/got${n}.txt: ${TEST_SRCDIR.tests/re_literal}/in${n}.re
 	( ${RE} -r pcre -t -y ${.ALLSRC:M*.re} || echo non-literal ) \
 	> $@
+
+.endif
 
 ${TEST_OUTDIR.tests/re_literal}/res${n}: \
 	${TEST_SRCDIR.tests/re_literal}/out${n}.txt \
