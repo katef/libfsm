@@ -570,6 +570,30 @@ p_expr_C_Ccharacter_Hclass_C_Crange_Hendpoint_C_Crange_Hendpoint_Hliteral(flags 
 					ADVANCE_LEXER;
 				}
 				break;
+			case (TOK_NOESC):
+				{
+					/* BEGINNING OF EXTRACT: NOESC */
+					{
+#line 412 "src/libre/parser.act"
+
+		assert(lex_state->buf.a[0] == '\\');
+		assert(lex_state->buf.a[1] != '\0');
+		assert(lex_state->buf.a[2] == '\0');
+
+		ZIc = lex_state->buf.a[1];
+
+		ZIstart = lex_state->lx.start;
+		ZIend   = lex_state->lx.end;
+
+		(void) ZIstart;
+		(void) ZIend;
+	
+#line 576 "src/libre/dialect/pcre/parser.c"
+					}
+					/* END OF EXTRACT: NOESC */
+					ADVANCE_LEXER;
+				}
+				break;
 			case (TOK_HEX):
 				{
 					/* BEGINNING OF EXTRACT: HEX */
@@ -2364,8 +2388,8 @@ p_expr_C_Ccharacter_Hclass_C_Crange_Hendpoint_Hend(flags flags, lex_state lex_st
 					/* END OF ACTION: ast-range-endpoint-literal */
 				}
 				break;
-			case (TOK_NAMED__CLASS): case (TOK_ESC): case (TOK_CONTROL): case (TOK_OCT):
-			case (TOK_HEX): case (TOK_CHAR): case (TOK_UNSUPPORTED):
+			case (TOK_NAMED__CLASS): case (TOK_ESC): case (TOK_NOESC): case (TOK_CONTROL):
+			case (TOK_OCT): case (TOK_HEX): case (TOK_CHAR): case (TOK_UNSUPPORTED):
 				{
 					t_pos ZI162;
 
@@ -3341,8 +3365,8 @@ p_expr_C_Ccharacter_Hclass_C_Crange_Hendpoint(flags flags, lex_state lex_state, 
 					}
 				}
 				break;
-			case (TOK_ESC): case (TOK_CONTROL): case (TOK_OCT): case (TOK_HEX):
-			case (TOK_CHAR): case (TOK_UNSUPPORTED):
+			case (TOK_ESC): case (TOK_NOESC): case (TOK_CONTROL): case (TOK_OCT):
+			case (TOK_HEX): case (TOK_CHAR): case (TOK_UNSUPPORTED):
 				{
 					p_expr_C_Ccharacter_Hclass_C_Crange_Hendpoint_C_Crange_Hendpoint_Hliteral (flags, lex_state, act_state, err, &ZIr, &ZIstart, &ZIend);
 					if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
