@@ -1190,7 +1190,7 @@ done:
 
 		/* mask out re flags that we don't handle here yet (the caller is responsible for these) */
 		int re_flags = nodes[i]->re_flags
-			& ~ (unsigned) RE_END_NL;
+			& ~ (unsigned) (RE_END_NL | RE_ANCHORED);
 
 		/* and we don't permit any other re_flags */
 		if (re_flags != 0) {
