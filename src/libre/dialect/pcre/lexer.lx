@@ -4,8 +4,8 @@
 # See LICENCE for the full copyright terms.
 #
 
-'('  -> $open;
-')'  -> $close;
+'(' -> $open;
+')' -> $close;
 
 # partial support for named capture groups...  the syntax is recognized,
 # but because capture groups are not yet supported, we don't (yet) link
@@ -13,8 +13,8 @@
 '(?<' /[_A-Za-z][_A-Za-z0-9]*/ '>' -> $opencapture;
 
 # predicates
-'^'  -> $start;
-'$'  -> $end__nl; # equivalent to \Z in single-line mode
+'^' -> $start;
+'$' -> $end__nl; # equivalent to \Z in single-line mode
 
 # Similar predicates.  Without the concept of "multiline mode," these
 # should be the same as ^ and $.
@@ -134,7 +134,7 @@
 # I'm disallowing both of these here for now. I think it is possible that we
 # could lex and parse these eventually though (which I do not think we could
 # do for the same sequence inside a character class).
-'\'   /[1-9][0-9]*/    -> $unsupported;
+'\' /[1-9][0-9]*/ -> $unsupported;
 
 # the new and proper way for back references
 '\g' -> $unsupported;
@@ -189,10 +189,10 @@
 # Comments are just ignored... no token emitted
 '(?#' .. ')' {
 	# emit a token if the comment has nested parens, which are
-        # explicitly not permitted according to the pcrepattern(3)
-        # documentation -- see COMMENTS. While the PCRE library does
-        # accept them (example: `echo x | pcregrep '(?#...(abc)x'`),
-        # this is a bug in PCRE.
+	# explicitly not permitted according to the pcrepattern(3)
+	# documentation -- see COMMENTS. While the PCRE library does
+	# accept them (example: `echo x | pcregrep '(?#...(abc)x'`),
+	# this is a bug in PCRE.
 	'(' -> $invalid__comment;
 	/[^()]+/;
 }
