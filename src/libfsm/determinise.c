@@ -63,7 +63,7 @@ fsm_determinise_with_config(struct fsm *nfa,
 		return FSM_DETERMINISE_WITH_CONFIG_ERRNO;
 	}
 
-	if (state_limit != 0 && fsm_countstates(nfa) > state_limit) {
+	if (state_limit != 0 && fsm_countstates(nfa) >= state_limit) {
 		res = FSM_DETERMINISE_WITH_CONFIG_STATE_LIMIT_REACHED;
 		goto cleanup;
 	}
@@ -164,7 +164,7 @@ fsm_determinise_with_config(struct fsm *nfa,
 			} else {
 				/* not found -- add a new one and push it to the stack for processing */
 
-				if (state_limit != 0 && dfacount > state_limit) {
+				if (state_limit != 0 && dfacount >= state_limit) {
 					res = FSM_DETERMINISE_WITH_CONFIG_STATE_LIMIT_REACHED;
 					goto cleanup;
 				}
