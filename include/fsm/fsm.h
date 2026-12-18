@@ -467,9 +467,11 @@ fsm_remove_epsilons(struct fsm *fsm);
 int
 fsm_determinise(struct fsm *fsm);
 
-/* Determinise, with a passed in configuration
- * and a distinct return value for reaching
- * the state limit. */
+/*
+ * Determinise with a configuration for state limit.
+ * The state limit is the maximum count of DFA states constructed for output.
+ * The count of NFA states is not limited.
+ */
 struct fsm_determinise_config {
 	size_t state_limit;	/* 0: no limit */
 };

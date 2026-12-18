@@ -63,11 +63,6 @@ fsm_determinise_with_config(struct fsm *nfa,
 		return FSM_DETERMINISE_WITH_CONFIG_ERRNO;
 	}
 
-	if (state_limit != 0 && fsm_countstates(nfa) >= state_limit) {
-		res = FSM_DETERMINISE_WITH_CONFIG_STATE_LIMIT_REACHED;
-		goto cleanup;
-	}
-
 	{
 		fsm_state_t start;
 		interned_state_set_id start_set;
