@@ -169,7 +169,6 @@ lang_name(const char *name)
 	} a[] = {
 		{ "api",        FSM_PRINT_API        },
 		{ "awk",        FSM_PRINT_AWK        },
-		{ "c",          FSM_PRINT_C          },
 		{ "dot",        FSM_PRINT_DOT        },
 		{ "fsm",        FSM_PRINT_FSM        },
 		{ "ir",         FSM_PRINT_IR         },

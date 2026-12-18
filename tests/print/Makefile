@@ -15,7 +15,7 @@ PRINT_FLAGS.unconsolidated = -c
 
 .for n in ${TEST.tests/print:T:Min*.re:R:C/^in//}
 
-.for lang in api awk c dot fsm go ir irjson json llvm rust sh vmc vmdot vmops_c vmops_h vmops_main
+.for lang in api awk dot fsm go ir irjson json llvm rust sh vmc vmdot vmops_c vmops_h vmops_main
 .for edges in consolidated unconsolidated
 
 ${TEST_OUTDIR.tests/print}/res-${lang}-${edges}${n}: ${TEST_SRCDIR.tests/print}/in${n}.re

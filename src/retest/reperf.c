@@ -1159,8 +1159,6 @@ main(int argc, char *argv[])
 			case 'l':
 				if (strcmp(optarg, "asm") == 0) {
 					impl = IMPL_VMASM;
-				} else if (strcmp(optarg, "c") == 0) {
-					impl = IMPL_C;
 				} else if (strcmp(optarg, "go") == 0) {
 					impl = IMPL_GO;
 				} else if (strcmp(optarg, "goasm") == 0) {

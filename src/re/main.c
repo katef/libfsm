@@ -113,7 +113,6 @@ lang_name(const char *name, enum fsm_print_lang *fsm_lang, enum ast_print_lang *
 
 		{ "api",        FSM_PRINT_API        },
 		{ "awk",        FSM_PRINT_AWK        },
-		{ "c",          FSM_PRINT_C          },
 		{ "dot",        FSM_PRINT_DOT        },
 		{ "fsm",        FSM_PRINT_FSM        },
 		{ "go",         FSM_PRINT_GO         },
@@ -1000,7 +999,7 @@ main(int argc, char *argv[])
 			return EXIT_FAILURE;
 		}
 
-		if (!patterns && example && fsm_lang != FSM_PRINT_C) {
+		if (!patterns && example) {
 			if (!fsm_minimise(fsm)) {
 				perror("fsm_minimise");
 				return EXIT_FAILURE;
@@ -1070,7 +1069,6 @@ main(int argc, char *argv[])
 		case FSM_PRINT_NONE:
 			break;
 
-		case FSM_PRINT_C:
 		case FSM_PRINT_VMC:
 			hooks.comment = comment_c;
 			break;

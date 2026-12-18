@@ -142,8 +142,8 @@ main(int argc, char *argv[])
 					lang = FSM_PRINT_DOT;
 				} else if (strcmp(optarg, "api") == 0) {
 					lang = FSM_PRINT_API;
-				} else if (strcmp(optarg, "c") == 0) {
-					lang = FSM_PRINT_C;
+				} else if (strcmp(optarg, "vmc") == 0) {
+					lang = FSM_PRINT_VMC;
 				} else {
 					fprintf(stderr, "Invalid language '%s'", optarg);
 					exit(1);

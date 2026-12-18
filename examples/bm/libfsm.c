@@ -80,7 +80,7 @@ main(int argc, char *argv[])
 	printf("#include <time.h>\n");
 	printf("\n");
 
-	fsm_print(stdout, fsm, &opt, NULL, FSM_PRINT_C);
+	fsm_print(stdout, fsm, &opt, NULL, FSM_PRINT_VMC);
 
 	printf("int\n");
 	printf("main(void)\n");

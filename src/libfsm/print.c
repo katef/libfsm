@@ -317,7 +317,6 @@ fsm_print(FILE *f, const struct fsm *fsm,
 
 	case FSM_PRINT_API:        print_fsm = fsm_print_api;        break;
 	case FSM_PRINT_AWK:        print_vm  = fsm_print_awk;        break;
-	case FSM_PRINT_C:          print_ir  = fsm_print_c;          break;
 	case FSM_PRINT_DOT:        print_fsm = fsm_print_dot;        break;
 	case FSM_PRINT_FSM:        print_fsm = fsm_print_fsm;        break;
 	case FSM_PRINT_GO:         print_vm  = fsm_print_go;         break;

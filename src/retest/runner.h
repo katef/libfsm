@@ -26,7 +26,6 @@ enum error_type {
 };
 
 enum implementation {
-	IMPL_C,
 	IMPL_GO,
 	IMPL_GOASM,
 	IMPL_INTERPRET,

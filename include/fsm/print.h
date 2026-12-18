@@ -24,7 +24,6 @@ enum fsm_print_lang {
 
 	FSM_PRINT_API,        /* C code which calls the fsm(3) API */
 	FSM_PRINT_AWK,        /* awk code (gawk dialect) */
-	FSM_PRINT_C,          /* ISO C90 code */
 	FSM_PRINT_DOT,        /* Graphviz Dot format, intended for rendering graphically */
 	FSM_PRINT_FSM,        /* fsm(5) .fsm format, suitable for parsing by fsm(1) */
 	FSM_PRINT_GO,         /* Go code */

@@ -46,7 +46,6 @@ cmp_operator(int cmp)
 	}
 }
 
-// TODO: centralise vmc/c
 static int
 print_ids(FILE *f,
 	enum fsm_ambig ambig, const struct fsm_state_metadata *state_metadata)
