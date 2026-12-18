@@ -188,7 +188,11 @@
 '\b' -> $unsupported;
 '\B' -> $unsupported;
 
-'\' /./ - ($unsupported | $esc | $control | $oct | $hex | '\c' | '\Q' | '\A' | '\Z' | '\z' | '\E' | '\R' | $named__class) -> $noesc;
+'\' /./ - ($unsupported | $named__class
+	| $esc | $oct | $hex
+	| '\c' | '\Q'
+	| '\A' | '\Z' | '\z'
+	| '\E' | '\R') -> $noesc;
 '\' -> $invalid;
 
 # Comments are just ignored... no token emitted
@@ -303,7 +307,10 @@
 	# presence of capturing groups.
 	'\'   /[1-9][0-9]*/     -> $unsupported;
 
-	'\' /./ - ($unsupported | $esc | $control | $oct | $hex | '\Q' | '\E' | $named__class | '\' /[1-9][0-9]*/ ) -> $noesc;
+	'\' /./ - ($unsupported | $named__class
+		| $esc | $control | $oct | $hex
+		| '\Q' | '\E'
+		| '\' /[1-9][0-9]*/) -> $noesc;
 	'\' -> $invalid;
 
 	# FIXME: negated character classes, e.g. [:^alpha:]
