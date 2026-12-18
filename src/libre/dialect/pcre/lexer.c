@@ -1292,17 +1292,18 @@ l0: /* e.g. "\\" */
 	if (c == 'A') goto l14;
 	if (c == 'B') goto l7;
 	if (c == 'C') goto l7;
-	if (c == 'D') goto l34;
+	if (c == 'D') goto l28;
 	if (c == 'E') goto l23;
 	if (c == 'G') goto l7;
-	if (c == 'H') goto l34;
+	if (c == 'H') goto l28;
 	if (c == 'K') goto l7;
-	if (c == 'N') goto l34;
-	if (c == 'Q') goto l26;
-	if (c == 'R') goto l35;
-	if (c == 'S') goto l34;
-	if (c == 'V') goto l34;
-	if (c == 'W') goto l34;
+	if (c == 'N') goto l28;
+	if (c == 'P') goto l7;
+	if (c == 'Q') goto l29;
+	if (c == 'R') goto l27;
+	if (c == 'S') goto l28;
+	if (c == 'V') goto l28;
+	if (c == 'W') goto l28;
 	if (c == 'X') goto l7;
 	if (c == 'Z') goto l13;
 	if (c == '[') goto l22;
@@ -1310,21 +1311,22 @@ l0: /* e.g. "\\" */
 	if (c == '^') goto l22;
 	if (c == 'a') goto l22;
 	if (c == 'b') goto l7;
-	if (c == 'c') goto l27;
-	if (c == 'd') goto l34;
+	if (c == 'c') goto l26;
+	if (c == 'd') goto l28;
 	if (c == 'e') goto l22;
 	if (c == 'f') goto l22;
 	if (c == 'g') goto l7;
-	if (c == 'h') goto l34;
+	if (c == 'h') goto l28;
 	if (c == 'k') goto l7;
 	if (c == 'n') goto l22;
-	if (c == 'o') goto l28;
+	if (c == 'o') goto l30;
+	if (c == 'p') goto l7;
 	if (c == 'r') goto l22;
-	if (c == 's') goto l34;
+	if (c == 's') goto l28;
 	if (c == 't') goto l22;
-	if (c == 'v') goto l34;
-	if (c == 'w') goto l34;
-	if (c == 'x') goto l31;
+	if (c == 'v') goto l28;
+	if (c == 'w') goto l28;
+	if (c == 'x') goto l33;
 	if (c == 'z') goto l24;
 	if (c == '{') goto l22;
 	if (c == '|') goto l22;
@@ -1541,15 +1543,8 @@ l25: /* e.g. "\\1" */
 	if (c <= '9') goto l25;
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_UNSUPPORTED;
 
-l26: /* e.g. "\\Q" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z0, lx->z(lx); }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z0, lx->z(lx);
-
-l27: /* e.g. "\\c" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NOESC; }
+l26: /* e.g. "\\c" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_INVALID; }
 
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_CONTROL; }
 
@@ -1557,7 +1552,28 @@ l27: /* e.g. "\\c" */
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_CONTROL;
 
-l28: /* e.g. "\\o" */
+l27: /* e.g. "\\R" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOL; }
+
+	(void) c;
+
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_EOL;
+
+l28: /* e.g. "\\D" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NAMED__CLASS; }
+
+	(void) c;
+
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NAMED__CLASS;
+
+l29: /* e.g. "\\Q" */
+	if (c = fsm_getc(getc_opaque), c == EOF) { return lx->z = z0, lx->z(lx); }
+
+	(void) c;
+
+	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return lx->z = z0, lx->z(lx);
+
+l30: /* e.g. "\\o" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NOESC; }
 
 	if (c != '{') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NOESC; }
@@ -1566,22 +1582,22 @@ l28: /* e.g. "\\o" */
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c > '7') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l29: /* e.g. "\\o{0" */
+l31: /* e.g. "\\o{0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '7') goto l29;
+	if (c <= '7') goto l31;
 	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c != '}') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l30: /* e.g. "\\000" */
+l32: /* e.g. "\\000" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT;
 
-l31: /* e.g. "\\x" */
+l33: /* e.g. "\\x" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
@@ -1595,44 +1611,30 @@ l31: /* e.g. "\\x" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '9') goto l32;
+	if (c <= '9') goto l34;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'F') goto l32;
+	if (c <= 'F') goto l34;
 	if (c <= '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c > 'f') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l32: /* e.g. "\\x{0" */
+l34: /* e.g. "\\x{0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { lx->lgetc = NULL; return TOK_UNKNOWN; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= '9') goto l32;
+	if (c <= '9') goto l34;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'F') goto l32;
+	if (c <= 'F') goto l34;
 	if (c <= '`') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
-	if (c <= 'f') goto l32;
+	if (c <= 'f') goto l34;
 	if (c <= '|') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 	if (c != '}') { lx_pcre_ungetc(lx, c); lx->lgetc = NULL; return TOK_UNKNOWN; }
 
-l33: /* e.g. "\\x00" */
+l35: /* e.g. "\\x00" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
 
 	(void) c;
 
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX;
-
-l34: /* e.g. "\\D" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_NAMED__CLASS; }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_NAMED__CLASS;
-
-l35: /* e.g. "\\R" */
-	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_EOL; }
-
-	(void) c;
-
-	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_EOL;
 
 l36: /* e.g. "\\0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
@@ -1642,18 +1644,18 @@ l36: /* e.g. "\\0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_OCT; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT; }
-	if (c <= '7') goto l30;
+	if (c <= '7') goto l32;
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_OCT;
 
 l37: /* e.g. "\\x0" */
 	if (c = fsm_getc(getc_opaque), c == EOF) { return TOK_HEX; }
 
 	if (c <= '/') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= '9') goto l33;
+	if (c <= '9') goto l35;
 	if (c <= '@') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'F') goto l33;
+	if (c <= 'F') goto l35;
 	if (c <= '`') { lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX; }
-	if (c <= 'f') goto l33;
+	if (c <= 'f') goto l35;
 	lx_pcre_ungetc(lx, c); lx_pcre_dynpop(lx->buf_opaque); return TOK_HEX;
 	}
 }
@@ -1686,12 +1688,12 @@ lx_pcre_name(enum lx_pcre_token t)
 	case TOK_SUB: return "SUB";
 	case TOK_FLAGS: return "FLAGS";
 	case TOK_INVALID__COMMENT: return "INVALID__COMMENT";
-	case TOK_INVALID: return "INVALID";
 	case TOK_NOESC: return "NOESC";
 	case TOK_HEX: return "HEX";
 	case TOK_OCT: return "OCT";
 	case TOK_EOL: return "EOL";
 	case TOK_NAMED__CLASS: return "NAMED__CLASS";
+	case TOK_INVALID: return "INVALID";
 	case TOK_CONTROL: return "CONTROL";
 	case TOK_ESC: return "ESC";
 	case TOK_ALT: return "ALT";
@@ -1744,12 +1746,12 @@ lx_pcre_example(enum lx_pcre_token (*z)(struct lx_pcre_lx *), enum lx_pcre_token
 		case TOK_SUB: return "";
 		case TOK_FLAGS: return "";
 		case TOK_INVALID__COMMENT: return "";
-		case TOK_INVALID: return "";
 		case TOK_NOESC: return "";
 		case TOK_HEX: return "";
 		case TOK_OCT: return "";
 		case TOK_EOL: return "";
 		case TOK_NAMED__CLASS: return "";
+		case TOK_INVALID: return "";
 		case TOK_CONTROL: return "";
 		case TOK_ESC: return "";
 		case TOK_ALT: return "";
@@ -1796,12 +1798,12 @@ lx_pcre_example(enum lx_pcre_token (*z)(struct lx_pcre_lx *), enum lx_pcre_token
 		case TOK_SUB: return "";
 		case TOK_FLAGS: return "";
 		case TOK_INVALID__COMMENT: return "";
-		case TOK_INVALID: return "";
 		case TOK_NOESC: return "";
 		case TOK_HEX: return "";
 		case TOK_OCT: return "";
 		case TOK_EOL: return "";
 		case TOK_NAMED__CLASS: return "";
+		case TOK_INVALID: return "";
 		case TOK_CONTROL: return "";
 		case TOK_ESC: return "";
 		case TOK_ALT: return "";
@@ -1848,12 +1850,12 @@ lx_pcre_example(enum lx_pcre_token (*z)(struct lx_pcre_lx *), enum lx_pcre_token
 		case TOK_SUB: return "";
 		case TOK_FLAGS: return "";
 		case TOK_INVALID__COMMENT: return "";
-		case TOK_INVALID: return "";
 		case TOK_NOESC: return "";
 		case TOK_HEX: return "";
 		case TOK_OCT: return "";
 		case TOK_EOL: return "";
 		case TOK_NAMED__CLASS: return "";
+		case TOK_INVALID: return "";
 		case TOK_CONTROL: return "";
 		case TOK_ESC: return "";
 		case TOK_ALT: return "";
@@ -1900,12 +1902,12 @@ lx_pcre_example(enum lx_pcre_token (*z)(struct lx_pcre_lx *), enum lx_pcre_token
 		case TOK_SUB: return "";
 		case TOK_FLAGS: return "";
 		case TOK_INVALID__COMMENT: return "";
-		case TOK_INVALID: return "";
 		case TOK_NOESC: return "";
 		case TOK_HEX: return "";
 		case TOK_OCT: return "";
 		case TOK_EOL: return "";
 		case TOK_NAMED__CLASS: return "";
+		case TOK_INVALID: return "";
 		case TOK_CONTROL: return "";
 		case TOK_ESC: return "";
 		case TOK_ALT: return "";
@@ -1952,12 +1954,12 @@ lx_pcre_example(enum lx_pcre_token (*z)(struct lx_pcre_lx *), enum lx_pcre_token
 		case TOK_SUB: return "";
 		case TOK_FLAGS: return "";
 		case TOK_INVALID__COMMENT: return "";
-		case TOK_INVALID: return "";
 		case TOK_NOESC: return "";
 		case TOK_HEX: return "";
 		case TOK_OCT: return "";
 		case TOK_EOL: return "";
 		case TOK_NAMED__CLASS: return "";
+		case TOK_INVALID: return "";
 		case TOK_CONTROL: return "";
 		case TOK_ESC: return "";
 		case TOK_ALT: return "";
@@ -2004,12 +2006,12 @@ lx_pcre_example(enum lx_pcre_token (*z)(struct lx_pcre_lx *), enum lx_pcre_token
 		case TOK_SUB: return "";
 		case TOK_FLAGS: return "";
 		case TOK_INVALID__COMMENT: return "";
-		case TOK_INVALID: return "";
 		case TOK_NOESC: return "";
 		case TOK_HEX: return "";
 		case TOK_OCT: return "";
 		case TOK_EOL: return "";
 		case TOK_NAMED__CLASS: return "";
+		case TOK_INVALID: return "";
 		case TOK_CONTROL: return "";
 		case TOK_ESC: return "";
 		case TOK_ALT: return "";
@@ -2056,12 +2058,12 @@ lx_pcre_example(enum lx_pcre_token (*z)(struct lx_pcre_lx *), enum lx_pcre_token
 		case TOK_SUB: return "";
 		case TOK_FLAGS: return "";
 		case TOK_INVALID__COMMENT: return "";
-		case TOK_INVALID: return "";
 		case TOK_NOESC: return "";
 		case TOK_HEX: return "";
 		case TOK_OCT: return "";
 		case TOK_EOL: return "";
 		case TOK_NAMED__CLASS: return "";
+		case TOK_INVALID: return "";
 		case TOK_CONTROL: return "";
 		case TOK_ESC: return "";
 		case TOK_ALT: return "";
@@ -2108,12 +2110,12 @@ lx_pcre_example(enum lx_pcre_token (*z)(struct lx_pcre_lx *), enum lx_pcre_token
 		case TOK_SUB: return "";
 		case TOK_FLAGS: return "";
 		case TOK_INVALID__COMMENT: return "";
-		case TOK_INVALID: return "";
 		case TOK_NOESC: return "";
 		case TOK_HEX: return "";
 		case TOK_OCT: return "";
 		case TOK_EOL: return "";
 		case TOK_NAMED__CLASS: return "";
+		case TOK_INVALID: return "";
 		case TOK_CONTROL: return "";
 		case TOK_ESC: return "";
 		case TOK_ALT: return "";
