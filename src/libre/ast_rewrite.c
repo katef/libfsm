@@ -345,9 +345,10 @@ rewrite_concat(struct ast_expr_pool **poolp, struct ast_expr *n)
 					break;
 				}
 
-				/* delete node */
 				ast_expr_free(*poolp, n->u.concat.n[j]);
 
+				/* TODO: walk to the end of the consecutive run first,
+				 * then memcpy just once */
 				if (j + 1 < n->u.concat.count) {
 					memmove(&n->u.concat.n[j], &n->u.concat.n[j + 1],
 					    (n->u.concat.count - j - 1) * sizeof *n->u.concat.n);
@@ -976,6 +977,8 @@ rewrite_end_nl(struct ast_expr *n, int z)
 int
 ast_rewrite(struct ast *ast, enum re_flags flags)
 {
+	/* TODO: want to merge this int rewrite()'s recursion,
+	 * rather than running it as a walk over the entire AST first */
 	(void) rewrite_end_nl(ast->expr, 0);
 
 	return rewrite(&ast->pool, ast->expr, flags);
