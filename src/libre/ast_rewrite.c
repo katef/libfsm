@@ -345,12 +345,9 @@ rewrite_concat(struct ast_expr_pool **poolp, struct ast_expr *n)
 					break;
 				}
 
-				/* $\z means just \z
-				 * we keep .is_end_nl only if every anchor has it */
-				n->u.concat.n[i]->u.anchor.is_end_nl &= child->u.anchor.is_end_nl;
-
 				/* delete node */
 				ast_expr_free(*poolp, n->u.concat.n[j]);
+
 				if (j + 1 < n->u.concat.count) {
 					memmove(&n->u.concat.n[j], &n->u.concat.n[j + 1],
 					    (n->u.concat.count - j - 1) * sizeof *n->u.concat.n);
@@ -895,9 +892,92 @@ empty:
 	return 1;
 }
 
+/*
+ * A $ anchor means the same as just \z when it's followed by a \z
+ * and nothing between them can consume input. "Followed by" can be
+ * via various constructions, with multiple alts and such, as long
+ * as every situation ends in a \z, and none can consume input.
+ */
+static int
+rewrite_end_nl(struct ast_expr *n, int z)
+{
+	switch (n->type) {
+		size_t i;
+
+	case AST_EXPR_EMPTY:
+		return z;
+
+	case AST_EXPR_ANCHOR:
+		if (n->u.anchor.type == AST_ANCHOR_START) {
+			return z;
+		}
+
+		if (z) {
+			n->u.anchor.is_end_nl = 0;
+		}
+
+		return !n->u.anchor.is_end_nl;
+
+	case AST_EXPR_CONCAT:
+		/*
+		 * Note backwards iteration!
+		 * z says if every path from the end of the current node n
+		 * reaches a \z before consuming input.
+		 * The return value says the same for the start of n.
+		 * TODO: can bail early here
+		 */
+		for (i = n->u.concat.count; i > 0; i--) {
+			z = rewrite_end_nl(n->u.concat.n[i - 1], z);
+		}
+
+		return z;
+
+	case AST_EXPR_ALT: {
+		int all = 1;
+
+		/* TODO: can bail early here */
+		for (i = 0; i < n->u.alt.count; i++) {
+			all &= rewrite_end_nl(n->u.alt.n[i], z);
+		}
+
+		return all;
+	}
+
+	case AST_EXPR_REPEAT: {
+		int e;
+
+		/* another iteration may follow, which can consume input */
+		e = rewrite_end_nl(n->u.repeat.e, z && n->u.repeat.max <= 1);
+		if (n->u.repeat.min == 0) {
+			return z && e;
+		}
+
+		return e;
+	}
+
+	case AST_EXPR_GROUP:
+		return rewrite_end_nl(n->u.group.e, z);
+
+	case AST_EXPR_TOMBSTONE:
+		return 1;
+
+	case AST_EXPR_LITERAL:
+	case AST_EXPR_CODEPOINT:
+	case AST_EXPR_RANGE:
+	case AST_EXPR_SUBTRACT:
+		return 0;
+
+	default:
+		assert(!"unreached");
+		abort();
+	}
+}
+
 int
 ast_rewrite(struct ast *ast, enum re_flags flags)
 {
+	(void) rewrite_end_nl(ast->expr, 0);
+
 	return rewrite(&ast->pool, ast->expr, flags);
 }
 
