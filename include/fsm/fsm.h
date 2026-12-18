@@ -461,6 +461,7 @@ fsm_remove_epsilons(struct fsm *fsm);
 
 /*
  * Convert an fsm to a DFA.
+ * This is equivalent to fsm_determinise_with_limit(fsm, 0);
  *
  * Returns false on error; see errno.
  */
@@ -471,18 +472,16 @@ fsm_determinise(struct fsm *fsm);
  * Determinise with a configuration for state limit.
  * The state limit is the maximum count of DFA states constructed for output.
  * The count of NFA states is not limited.
+ *
+ * Passing state_limit of 0 means no limit.
  */
-struct fsm_determinise_config {
-	size_t state_limit;	/* 0: no limit */
+enum fsm_determinise_res {
+	FSM_DETERMINISE_OK,
+	FSM_DETERMINISE_STATE_LIMIT_REACHED,
+	FSM_DETERMINISE_ERRNO,
 };
-enum fsm_determinise_with_config_res {
-	FSM_DETERMINISE_WITH_CONFIG_OK,
-	FSM_DETERMINISE_WITH_CONFIG_STATE_LIMIT_REACHED,
-	FSM_DETERMINISE_WITH_CONFIG_ERRNO,
-};
-enum fsm_determinise_with_config_res
-fsm_determinise_with_config(struct fsm *fsm,
-	const struct fsm_determinise_config *config);
+enum fsm_determinise_res
+fsm_determinise_with_limit(struct fsm *fsm, size_t state_limit);
 
 /*
  * Make a DFA complete, as per fsm_iscomplete.

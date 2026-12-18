@@ -12,7 +12,6 @@
  */
 int main(void)
 {
-	struct fsm_determinise_config config;
 	const char *re = "^(?:abc|abd|abe|abf)$";
 	size_t n;
 
@@ -23,8 +22,7 @@ int main(void)
 		fsm = re_comp(RE_PCRE, fsm_sgetc, &s, NULL, 0, NULL);
 		assert(fsm != NULL);
 
-		config.state_limit = 0;
-		if (fsm_determinise_with_config(fsm, &config) != FSM_DETERMINISE_WITH_CONFIG_OK) {
+		if (fsm_determinise_with_limit(fsm, 0) != FSM_DETERMINISE_OK) {
 			abort();
 		}
 
@@ -43,8 +41,7 @@ int main(void)
 		assert(fsm_countstates(fsm) > n);
 
 		/* again to test the limit enforcing */
-		config.state_limit = n;
-		if (fsm_determinise_with_config(fsm, &config) != FSM_DETERMINISE_WITH_CONFIG_OK) {
+		if (fsm_determinise_with_limit(fsm, n) != FSM_DETERMINISE_OK) {
 			abort();
 		}
 
