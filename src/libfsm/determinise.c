@@ -4,6 +4,8 @@
  * See LICENCE for the full copyright terms.
  */
 
+#include <assert.h>
+
 #include "determinise_internal.h"
 
 #include <fsm/print.h>
@@ -20,11 +22,10 @@ dump_labels(FILE *f, const uint64_t labels[4])
 	}
 }
 
-enum fsm_determinise_with_config_res
-fsm_determinise_with_config(struct fsm *nfa,
-	const struct fsm_determinise_config *config)
+enum fsm_determinise_res
+fsm_determinise_with_limit(struct fsm *nfa, size_t state_limit)
 {
-	enum fsm_determinise_with_config_res res = FSM_DETERMINISE_WITH_CONFIG_ERRNO;
+	enum fsm_determinise_res res = FSM_DETERMINISE_ERRNO;
 	struct fsm *dfa = NULL;
 	struct mappingstack *stack = NULL;
 
@@ -32,9 +33,6 @@ fsm_determinise_with_config(struct fsm *nfa,
 	struct map map = { NULL, 0, 0, NULL };
 	struct mapping *curr = NULL;
 	size_t dfacount = 0;
-	const size_t state_limit = config == NULL
-	    ? 0
-	    : config->state_limit;
 
 	struct analyze_closures_env ac_env = { 0 };
 
@@ -48,7 +46,7 @@ fsm_determinise_with_config(struct fsm *nfa,
 	 */
 	if (fsm_has(nfa, fsm_hasepsilons)) {
 		if (!fsm_remove_epsilons(nfa)) {
-			return FSM_DETERMINISE_WITH_CONFIG_ERRNO;
+			return FSM_DETERMINISE_ERRNO;
 		}
 	}
 
@@ -60,12 +58,7 @@ fsm_determinise_with_config(struct fsm *nfa,
 
 	issp = interned_state_set_pool_alloc(nfa->alloc);
 	if (issp == NULL) {
-		return FSM_DETERMINISE_WITH_CONFIG_ERRNO;
-	}
-
-	if (state_limit != 0 && fsm_countstates(nfa) > state_limit) {
-		res = FSM_DETERMINISE_WITH_CONFIG_STATE_LIMIT_REACHED;
-		goto cleanup;
+		return FSM_DETERMINISE_ERRNO;
 	}
 
 	{
@@ -87,7 +80,7 @@ fsm_determinise_with_config(struct fsm *nfa,
 		 */
 
 		if (!fsm_getstart(nfa, &start)) {
-			res = FSM_DETERMINISE_WITH_CONFIG_OK;
+			res = FSM_DETERMINISE_OK;
 			goto cleanup;
 		}
 
@@ -164,8 +157,8 @@ fsm_determinise_with_config(struct fsm *nfa,
 			} else {
 				/* not found -- add a new one and push it to the stack for processing */
 
-				if (state_limit != 0 && dfacount > state_limit) {
-					res = FSM_DETERMINISE_WITH_CONFIG_STATE_LIMIT_REACHED;
+				if (state_limit != 0 && dfacount >= state_limit) {
+					res = FSM_DETERMINISE_STATE_LIMIT_REACHED;
 					goto cleanup;
 				}
 				if (!map_add(&map, dfacount, iss, &m)) {
@@ -287,7 +280,7 @@ fsm_determinise_with_config(struct fsm *nfa,
 	/* This should not be carried over from the NFA. */
 	assert(nfa->linkage_info == NULL);
 
-	res = FSM_DETERMINISE_WITH_CONFIG_OK;
+	res = FSM_DETERMINISE_OK;
 
 cleanup:
 	if (dfa != NULL) {
@@ -344,14 +337,14 @@ cleanup:
 int
 fsm_determinise(struct fsm *nfa)
 {
-	enum fsm_determinise_with_config_res res = fsm_determinise_with_config(nfa, NULL);
+	enum fsm_determinise_res res = fsm_determinise_with_limit(nfa, 0);
 	switch (res) {
-	case FSM_DETERMINISE_WITH_CONFIG_OK:
+	case FSM_DETERMINISE_OK:
 		return 1;
-	case FSM_DETERMINISE_WITH_CONFIG_STATE_LIMIT_REACHED:
-		/* unreachable */
+	case FSM_DETERMINISE_STATE_LIMIT_REACHED:
+		assert(!"unreached");
 		return 0;
-	case FSM_DETERMINISE_WITH_CONFIG_ERRNO:
+	case FSM_DETERMINISE_ERRNO:
 	default:
 		return 0;
 	}

@@ -38,25 +38,21 @@ int main(void)
 	for (size_t state_limit = state_limit_base; state_limit < max_state_limit; state_limit += 10) {
 		struct fsm *cp = fsm_clone(combined_fsm);
 
-		const struct fsm_determinise_config det_config = {
-			.state_limit = state_limit,
-		};
-
 		/* Previously this would leak memory when hitting the STATE_LIMIT_REACHED
 		 * early exit, because the edge sets for the DFA being constructed were
 		 * not freed properly.
 		 *
 		 * The first time this should fail immediately because the state limit is less than the
 		 * starting size, but later on it should halt in the middle of construction. */
-		switch (fsm_determinise_with_config(cp, &det_config)) {
-		case FSM_DETERMINISE_WITH_CONFIG_OK:
+		switch (fsm_determinise_with_limit(cp, state_limit)) {
+		case FSM_DETERMINISE_OK:
 			fsm_free(cp);
 			break;
-		case FSM_DETERMINISE_WITH_CONFIG_STATE_LIMIT_REACHED:
+		case FSM_DETERMINISE_STATE_LIMIT_REACHED:
 			hit_state_limit = true;
 			fsm_free(cp);
 			break;
-		case FSM_DETERMINISE_WITH_CONFIG_ERRNO:
+		case FSM_DETERMINISE_ERRNO:
 			assert(!"internal error");
 			return EXIT_FAILURE;
 		}
