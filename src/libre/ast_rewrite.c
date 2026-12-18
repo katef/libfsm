@@ -260,16 +260,20 @@ rewrite_concat(struct ast_expr_pool **poolp, struct ast_expr *n)
 	assert(n->type == AST_EXPR_CONCAT);
 	assert(n->flags == 0x0);
 
-	/* Eliminate consecutive, redundant anchors */
+	/* Remove consecutive redundant anchors */
 	for (i = 0; i < n->u.concat.count; i++) {
 		size_t j;
+
 		if (n->u.concat.n[i]->type == AST_EXPR_ANCHOR) {
 			const enum ast_anchor_type atype = n->u.concat.n[i]->u.anchor.type;
 			j = i + 1;
 			while (j < n->u.concat.count) {
 				struct ast_expr *child = n->u.concat.n[j];
-				if (child->type != AST_EXPR_ANCHOR
-					|| child->u.anchor.type != atype) {
+				if (child->type != AST_EXPR_ANCHOR) {
+					break;
+				}
+
+				if (child->u.anchor.type != atype) {
 					break;
 				}
 
