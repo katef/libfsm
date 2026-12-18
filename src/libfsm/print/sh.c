@@ -42,7 +42,7 @@ str_operator(int cmp)
 
 	case VM_CMP_ALWAYS:
 	default:
-		assert("unreached");
+		assert(!"unreached");
 		return NULL;
 	}
 }
@@ -60,7 +60,7 @@ ord_operator(int cmp)
 
 	case VM_CMP_ALWAYS:
 	default:
-		assert("unreached");
+		assert(!"unreached");
 		return NULL;
 	}
 }
