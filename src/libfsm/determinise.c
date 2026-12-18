@@ -65,6 +65,12 @@ fsm_determinise_with_limit(struct fsm *nfa, size_t state_limit)
 		fsm_state_t start;
 		interned_state_set_id start_set;
 
+		if (!fsm_getstart(nfa, &start)) {
+			errno = EINVAL;
+			res = FSM_DETERMINISE_ERRNO;
+			goto cleanup;
+		}
+
 		/*
 		 * The starting condition is the epsilon closure of a set of states
 		 * containing just the start state.
@@ -78,11 +84,6 @@ fsm_determinise_with_limit(struct fsm *nfa, size_t state_limit)
 		 * (We take a copy of this set for sake of memory ownership only,
 		 * for freeing the epsilon closures later).
 		 */
-
-		if (!fsm_getstart(nfa, &start)) {
-			res = FSM_DETERMINISE_OK;
-			goto cleanup;
-		}
 
 #if LOG_DETERMINISE_CAPTURES
 		fprintf(stderr, "#### Adding mapping for start state %u -> 0\n", start);
