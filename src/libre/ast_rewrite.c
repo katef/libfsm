@@ -333,10 +333,15 @@ rewrite_concat(struct ast_expr_pool **poolp, struct ast_expr *n)
 		size_t j;
 
 		if (n->u.concat.n[i]->type == AST_EXPR_ANCHOR) {
-			const enum ast_anchor_type atype = n->u.concat.n[i]->u.anchor.type;
+			enum ast_anchor_type atype;
+
+			atype = n->u.concat.n[i]->u.anchor.type;
 			j = i + 1;
 			while (j < n->u.concat.count) {
-				struct ast_expr *child = n->u.concat.n[j];
+				struct ast_expr *child;
+				size_t end;
+
+				child = n->u.concat.n[j];
 				if (child->type != AST_EXPR_ANCHOR) {
 					break;
 				}
@@ -345,16 +350,24 @@ rewrite_concat(struct ast_expr_pool **poolp, struct ast_expr *n)
 					break;
 				}
 
-				ast_expr_free(*poolp, n->u.concat.n[j]);
+				for (end = i + 1; end < n->u.concat.count; end++) {
+					if (n->u.concat.n[end]->type != AST_EXPR_ANCHOR) {
+						break;
+					}
 
-				/* TODO: walk to the end of the consecutive run first,
-				 * then memcpy just once */
-				if (j + 1 < n->u.concat.count) {
-					memmove(&n->u.concat.n[j], &n->u.concat.n[j + 1],
-					    (n->u.concat.count - j - 1) * sizeof *n->u.concat.n);
+					if (n->u.concat.n[end]->u.anchor.type != atype) {
+						break;
+					}
+
+					ast_expr_free(*poolp, n->u.concat.n[end]);
 				}
 
-				n->u.concat.count--;
+				if (end > i + 1) {
+					memmove(&n->u.concat.n[i + 1], &n->u.concat.n[end],
+						(n->u.concat.count - end) * sizeof *n->u.concat.n);
+					n->u.concat.count -= end - (i + 1);
+				}
+
 				/* does not increment j, either loop iteration breaks
 				 * or the current node is deleted and the rest shift down. */
 			}
