@@ -342,7 +342,9 @@
 
 	<mark-end-id>: (s :state, id :endid) -> () = @{
 		if (!fsm_endid_set(fsm, @s, @id)) {
-			@!;
+			/* XXX: the .fsm parser is now library code, we shouldn't exit() here */
+			perror("fsm_addedge_literal");
+			exit(EXIT_FAILURE);
 		}
 	@};
 
