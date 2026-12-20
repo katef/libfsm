@@ -108,13 +108,13 @@
 
 	] = {
 		a = ident;
-		TO;
-		b = ident;
-
 		x = <add-state>(a);
-		y = <add-state>(b);
-
 		<free>(a);
+
+		TO;
+
+		b = ident;
+		y = <add-state>(b);
 		<free>(b);
 
 		{
