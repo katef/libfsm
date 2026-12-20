@@ -18,14 +18,17 @@ struct fsm_combine_info;
 
 /*
  * States in libfsm are referred to by a 0-based numeric index.
- * This is an unsigned integer type - exactly which type is
+ *
+ * This is an unsigned integer type. Exactly which type is
  * supposed to be private, and may be changed.
  */
 typedef unsigned int fsm_state_t;
 
-/* FSMs can have an opaque numeric identifier associated with
+/*
+ * FSMs can have an opaque numeric identifier associated with
  * their end states. These can be used to determine which of the
- * original FSM(s) matched when executing a combined FSM. */
+ * original FSM(s) matched when executing a combined FSM.
+ */
 typedef unsigned int fsm_end_id_t;
 
 /* Eager output ID. */
@@ -50,6 +53,7 @@ fsm_new(const struct fsm_alloc *alloc);
 
 /*
  * As fsm_new(), but with an explicit number of pre-allocated states.
+ *
  * This is intended to save on internal reallocations for situations
  * where it's known in advance exactly how many states an FSM will have.
  * You can still add more states per usual.
@@ -106,36 +110,42 @@ fsm_addstate(struct fsm *fsm, fsm_state_t *state);
 int
 fsm_addstate_bulk(struct fsm *fsm, size_t n);
 
- /*
+/*
  * Remove a state. Any edges transitioning to this state are also removed.
  */
 int
 fsm_removestate(struct fsm *fsm, fsm_state_t state);
 
-/* Use the state passed in via opaque to determine whether the state[id]
+/*
+ * Use the state passed in via opaque to determine whether the state[id]
  * will have a new ID <= the current ID or be removed (in which case,
  * the callback should return FSM_STATE_REMAP_NO_STATE).
  *
  * Whether this can be used to combine states or just compact them
- * depends on the caller. */
+ * depends on the caller.
+ */
 #define FSM_STATE_REMAP_NO_STATE ((fsm_state_t)-1)
 typedef fsm_state_t
 fsm_state_remap_fun(fsm_state_t id, const void *opaque);
 
-/* Use the state passed in via opaque to determine whether
- * to keep state[id]. */
+/*
+ * Use the state passed in via opaque to determine whether
+ * to keep state[id].
+ */
 typedef int
 fsm_state_filter_fun(fsm_state_t id, void *opaque);
 
-/* Rewrite the FSM by eliminating states that should be
+/*
+ * Rewrite the FSM by eliminating states that should be
  * removed (according to the remap callback) and then
  * compacting the rest.
  *
- * This cannot be used to combine multiple states. */
+ * This cannot be used to combine multiple states.
+ */
 int
 fsm_compact_states(struct fsm *fsm,
-    fsm_state_filter_fun *filter, void *opaque,
-    size_t *removed);
+	fsm_state_filter_fun *filter, void *opaque,
+	size_t *removed);
 
 /*
  * Add an edge from a given state to a given state, labelled with the given
@@ -192,7 +202,8 @@ fsm_findmode(const struct fsm *fsm, fsm_state_t state, unsigned int *freq);
 void
 fsm_setend(struct fsm *fsm, fsm_state_t state, int end);
 
-/* Associate a numeric ID with the end states in an fsm.
+/*
+ * Associate a numeric ID with the end states in an fsm.
  * This can be used to track which of the original fsms matched
  * input when multiple fsms are combined.
  *
@@ -203,17 +214,19 @@ fsm_setend(struct fsm *fsm, fsm_state_t state, int end);
  * - ...
  *
  * Returns 1 on success, 0 on error.
- * */
+ */
 int
 fsm_setendid(struct fsm *fsm, fsm_end_id_t id);
 
-/* Associate a numeric ID with a specific end state in an fsm.
+/*
+ * Associate a numeric ID with a specific end state in an fsm.
  * Returns 1 on success, 0 on error.
- * */
+ */
 int
 fsm_endid_set(struct fsm *fsm, fsm_state_t end_state, fsm_end_id_t id);
 
-/* Get the end IDs associated with an end state, if any.
+/*
+ * Get the end IDs associated with an end state, if any.
  * id_buf is expected to have enough cells (according to id_buf_count)
  * to store all the end IDs. You can find this with fsm_endid_count().
  *
@@ -227,21 +240,27 @@ fsm_endid_set(struct fsm *fsm, fsm_state_t end_state, fsm_end_id_t id);
  * that is not marked as an end state.
  *
  * Returns 0 if there is not enough space in id_buf for the
- * end IDs, or 1 if zero or more end IDs were returned. */
+ * end IDs, or 1 if zero or more end IDs were returned.
+ */
 int
 fsm_endid_get(const struct fsm *fsm, fsm_state_t end_state,
-    size_t id_buf_count, fsm_end_id_t *id_buf);
+	size_t id_buf_count, fsm_end_id_t *id_buf);
 
-/* Get the number of end IDs associated with an end state. */
+/*
+ * Get the number of end IDs associated with an end state.
+ */
 size_t
 fsm_endid_count(const struct fsm *fsm, fsm_state_t end_state);
 
-/* Append src_state's end ids into dst_state.
- * The end ids are left in src_state unchanged */
+/*
+ * Append src_state's end ids into dst_state.
+ * The end ids are left in src_state unchanged.
+ */
 int
 fsm_endid_copy(struct fsm *fsm, fsm_state_t dst_state, fsm_state_t src_state);
 
-/* Callback function to remap the end ids of a state.  This function can
+/*
+ * Callback function to remap the end ids of a state.  This function can
  * remap to fewer end ids, but cannot add additional end ids, and cannot
  * remove all end ids from a state.
  *
@@ -262,7 +281,8 @@ typedef int
 fsm_endid_remap_fun(fsm_state_t state, size_t num_ids,
 	fsm_end_id_t *endids, size_t *num_written, void *opaque);
 
-/* Remaps all end states with endids.  remap function is called for any
+/*
+ * Remaps all end states with endids.  remap function is called for any
  * state with endids.  See the fsm_endid_remap_fun typedef for the
  * requirements of this function.
  *
@@ -278,16 +298,18 @@ fsm_endid_remap_fun(fsm_state_t state, size_t num_ids,
 int
 fsm_mapendids(struct fsm * fsm, fsm_endid_remap_fun remap, void *opaque);
 
-/* Remaps endids by adding a constant delta to them.  Note that this will wrap around as an unsigned integer,
+/*
+ * Remaps endids by adding a constant delta to them.
+ * Note that this will wrap around as an unsigned integer,
  * with the max value given by FSM_END_ID_MAX.
  */
 void
 fsm_increndids(struct fsm * fsm, int delta);
 
-/* Set an eager output ID to emit every time the state is entered.
+/*
+ * Set an eager output ID to emit every time the state is entered.
  * This is similar to fsm_setendid, but has different performance
- * trade-offs for determinisation, and can be applied to
- * non-end states.
+ * trade-offs for determinisation, and can be applied to non-end states.
  *
  * During DFA execution, states with eager outputs will output their
  * ID when output reaches them. With fsm_exec, this happens via a
@@ -303,7 +325,8 @@ fsm_increndids(struct fsm * fsm, int delta);
  * prohibitively expensive. With eager outputs, the graph no longer
  * needs a separate subgraph copy for each combination of IDs, so it is
  * possible to combine several dozen or even hundreds of FSMs into a
- * single DFA. See fsm_union_repeated_pattern_group for more details. */
+ * single DFA. See fsm_union_repeated_pattern_group for more details.
+ */
 int
 fsm_eager_output_set(struct fsm *fsm, fsm_state_t state, fsm_output_id_t id);
 
@@ -311,29 +334,39 @@ fsm_eager_output_set(struct fsm *fsm, fsm_state_t state, fsm_output_id_t id);
 int
 fsm_eager_output_set_on_ends(struct fsm *fsm, fsm_output_id_t id);
 
-/* Callback for eager output processing.
- * If set (using fsm_eager_output_set_cb), this may be called while fsm_exec runs. */
+/*
+ * Callback for eager output processing.
+ *
+ * When set (using fsm_eager_output_set_cb), this may be called while fsm_exec runs.
+ */
 typedef void
 fsm_eager_output_cb(fsm_output_id_t id, void *opaque);
 
-/* Set a callback and opaque argument on an FSM for eager outputs encountered
+/*
+ * Set a callback and opaque argument on an FSM for eager outputs encountered
  * while fsm_exec is running. Rather than adding another pair of arguments to
  * fsm_exec, this is called as a separate step -- most DFAs will not use eager
  * outputs, or use them with code generation rather than fsm_exec.
  *
- * See fsm_eager_output_set for more details about eager output functionality. */
+ * See fsm_eager_output_set for more details about eager output functionality.
+ */
 void
 fsm_eager_output_set_cb(struct fsm *fsm, fsm_eager_output_cb *cb, void *opaque);
 
-/* Get the eager output callback set on a FSM and its opaque pointer, if any. */
+/*
+ * Get the eager output callback set on a FSM and its opaque pointer, if any.
+ */
 void
 fsm_eager_output_get_cb(const struct fsm *fsm, fsm_eager_output_cb **cb, void **opaque);
 
-/* Get the number of eager output IDs associated with a state. */
+/*
+ * Get the number of eager output IDs associated with a state.
+ */
 size_t
 fsm_eager_output_count(const struct fsm *fsm, fsm_state_t state);
 
-/* Get eager output IDs associated with a state, if any.
+/*
+ * Get eager output IDs associated with a state, if any.
  * id_buf is expected to have enough cells (according to id_buf_count)
  * to store all the end IDs. You can find this with fsm_eager_output_count().
  *
@@ -343,10 +376,11 @@ fsm_eager_output_count(const struct fsm *fsm, fsm_state_t state);
  * not marked as end states.
  *
  * Returns 0 if there is not enough space in id_buf for the
- * eager output IDs, or 1 if zero more IDs were returned. */
+ * eager output IDs, or 1 if zero more IDs were returned.
+ */
 int
 fsm_eager_output_get(const struct fsm *fsm, fsm_state_t state,
-    size_t buf_count, fsm_output_id_t *id_buf);
+	size_t buf_count, fsm_output_id_t *id_buf);
 
 /*
  * Find the state (if there is just one), or add epsilon edges from all states,
@@ -358,9 +392,6 @@ int
 fsm_collate(struct fsm *fsm, fsm_state_t *state,
 	int (*predicate)(const struct fsm *, fsm_state_t));
 
-void
-fsm_clearstart(struct fsm *fsm);
-
 /*
  * Register a given state as the start state for an FSM. There may only be one
  * start state; this assignment displaces a previous start-state, if a previous
@@ -370,6 +401,12 @@ void
 fsm_setstart(struct fsm *fsm, fsm_state_t state);
 
 /*
+ * Unassign the start state, if any.
+ */
+void
+fsm_clearstart(struct fsm *fsm);
+
+/*
  * Find the start state for an FSM.
  * Returns 1 on success, or 0 if no start state is set.
  */
@@ -377,13 +414,13 @@ int
 fsm_getstart(const struct fsm *fsm, fsm_state_t *start);
 
 /*
- * Returns the number of states in the FSM
+ * Returns the number of states in the FSM.
  */
 unsigned int
 fsm_countstates(const struct fsm *fsm);
 
 /*
- * Returns the number of edges in the FSM
+ * Returns the number of edges in the FSM.
  */
 unsigned int
 fsm_countedges(const struct fsm *fsm);
@@ -595,9 +632,12 @@ int fsm_fgetc(void *opaque); /* expects opaque to be FILE *  */
 int
 fsm_shuffle(struct fsm *fsm, unsigned seed);
 
-/* Attempt to reclaim memory if an FSM has significantly reduced its
- * state count. Returns true if the vacuuming attempt succeeded (including
- * deciding not to do anything), false if realloc failed. */
+/*
+ * Reclaim memory when an FSM has significantly reduced its state count.
+ *
+ * Returns true if the vacuuming attempt succeeded (including deciding
+ * to not do anything), false if realloc failed.
+ */
 bool
 fsm_vacuum(struct fsm *fsm);
 
