@@ -7,6 +7,8 @@
 #ifndef FSM_EAGER_H
 #define FSM_EAGER_H
 
+struct fsm;
+
 /* Eager output ID. */
 typedef unsigned int fsm_output_id_t;
 

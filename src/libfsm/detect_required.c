@@ -4,17 +4,20 @@
  * See LICENCE for the full copyright terms.
  */
 
+#include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
-#include <assert.h>
+#include <limits.h>
 #include <ctype.h>
 
 #include <fsm/fsm.h>
 #include <fsm/walk.h>
 #include <fsm/pred.h>
+
+#include <print/esc.h>
 
 #include <adt/bitmap.h>
 #include <adt/edgeset.h>

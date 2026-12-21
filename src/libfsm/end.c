@@ -6,10 +6,12 @@
 
 #include <assert.h>
 #include <stdlib.h>
+#include <limits.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
 
+#include <adt/common.h>
 #include <adt/set.h>
 
 #include "internal.h"

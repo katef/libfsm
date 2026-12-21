@@ -5,21 +5,13 @@
  */
 
 #include <assert.h>
-#include <limits.h>
-#include <stdlib.h>
 #include <stdint.h>
+#include <stdlib.h>
+#include <limits.h>
 #include <errno.h>
 #include <stdio.h>
 
-#include "libfsm/internal.h" /* XXX: up here for bitmap.h */
-
 #include <print/esc.h>
-
-#include <adt/alloc.h>
-#include <adt/bitmap.h>
-#include <adt/set.h>
-#include <adt/stateset.h>
-#include <adt/edgeset.h>
 
 #include <fsm/fsm.h>
 #include <fsm/eager.h>
@@ -28,6 +20,14 @@
 #include <fsm/walk.h>
 #include <fsm/print.h>
 #include <fsm/options.h>
+
+#include <adt/alloc.h>
+#include <adt/bitmap.h>
+#include <adt/set.h>
+#include <adt/stateset.h>
+#include <adt/edgeset.h>
+
+#include "libfsm/internal.h"
 
 int
 fsm_print_api(FILE *f,

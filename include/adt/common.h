@@ -1,5 +1,5 @@
-#ifndef LIBFSM_COMMON_H
-#define LIBFSM_COMMON_H
+#ifndef ADT_COMMON_H
+#define ADT_COMMON_H
 
 /* Internal definitions shared between adt, libfsm, and libre */
 

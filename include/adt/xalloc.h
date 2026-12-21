@@ -4,8 +4,8 @@
  * See LICENCE for the full copyright terms.
  */
 
-#ifndef XALLOC_H
-#define XALLOC_H
+#ifndef ADT_XALLOC_H
+#define ADT_XALLOC_H
 
 /*
  * These functions are for CLI use only; they abort on error

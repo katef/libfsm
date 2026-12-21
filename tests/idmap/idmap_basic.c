@@ -7,6 +7,9 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdint.h>
+
+#include <fsm/fsm.h>
 
 #include <adt/idmap.h>
 

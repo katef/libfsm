@@ -14,8 +14,6 @@ struct ir;
 struct dfavm_op_ir;
 struct ret_list;
 
-#include <fsm/print.h>
-
 int
 print_hook_args(FILE *f,
 	const struct fsm_options *opt,

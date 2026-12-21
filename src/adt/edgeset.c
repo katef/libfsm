@@ -9,6 +9,10 @@
 #include <string.h>
 #include <stdio.h>
 #include <inttypes.h>
+#include <limits.h>
+#include <stdlib.h>
+
+#include <fsm/fsm.h>
 
 #define LOG_BITSET 0
 #define LOG_BSEARCH 0

@@ -7,13 +7,6 @@
 #ifndef FSM_INTERNAL_H
 #define FSM_INTERNAL_H
 
-#include <limits.h>
-#include <stdlib.h>
-
-#include <fsm/fsm.h>
-
-#include <adt/common.h>
-
 struct bm;
 struct edge_set;
 struct state_set;

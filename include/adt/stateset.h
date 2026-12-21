@@ -7,7 +7,7 @@
 #ifndef ADT_STATESET_H
 #define ADT_STATESET_H
 
-struct set;
+struct fsm;
 struct fsm_alloc;
 struct state_set;
 

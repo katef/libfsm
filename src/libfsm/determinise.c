@@ -8,6 +8,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
@@ -22,6 +23,7 @@
 #include <fsm/transform.h>
 #include <fsm/walk.h>
 
+#include <adt/common.h>
 #include <adt/alloc.h>
 #include <adt/set.h>
 #include <adt/edgeset.h>

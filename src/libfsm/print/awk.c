@@ -8,14 +8,13 @@
 #include <stdbool.h>
 #include <string.h>
 #include <stdint.h>
+#include <stdlib.h>
+#include <limits.h>
 #include <errno.h>
 #include <stdio.h>
 #include <inttypes.h>
 
 #include <print/esc.h>
-
-#include <adt/bitmap.h>
-#include <adt/set.h>
 
 #include <fsm/fsm.h>
 #include <fsm/eager.h>

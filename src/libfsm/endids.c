@@ -4,14 +4,30 @@
  * See LICENCE for the full copyright terms.
  */
 
+#include <assert.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include <stdlib.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <inttypes.h>
 
 #include <fsm/fsm.h>
 #include <fsm/endid.h>
+#include <fsm/alloc.h>
+#include <fsm/capture.h>
+#include <fsm/pred.h>
 
+#include <adt/common.h>
+#include <adt/hash.h>
+#include <adt/stateset.h>
+
+#include <string.h>
+#include <assert.h>
+#include <errno.h>
+
+#include "internal.h"
+#include "endids.h"
 #include "endids_internal.h"
 
 #define LOG_ENDIDS 0

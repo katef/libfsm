@@ -13,6 +13,7 @@
 #include <errno.h>
 #include <ctype.h>
 #include <inttypes.h>
+#include <limits.h>
 
 #include <fsm/fsm.h>
 #include <fsm/eager.h>

@@ -15,10 +15,10 @@
 #include <stdint.h>
 #include <string.h>
 
+#include <print/esc.h>
+
 #include <adt/bitmap.h>
 #include <adt/u64bitset.h>
-
-#include <print/esc.h>
 
 int
 bm_get(const struct bm *bm, size_t i)

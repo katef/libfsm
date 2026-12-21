@@ -14,6 +14,7 @@
 
 #include <fsm/fsm.h>
 
+#include <adt/common.h>
 #include <adt/alloc.h>
 #include <adt/hash.h>
 #include <adt/stateset.h>

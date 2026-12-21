@@ -4,10 +4,8 @@
  * See LICENCE for the full copyright terms.
  */
 
-#ifndef QUEUE_H
-#define QUEUE_H
-
-#include <stdlib.h>
+#ifndef ADT_QUEUE_H
+#define ADT_QUEUE_H
 
 struct fsm_alloc;
 

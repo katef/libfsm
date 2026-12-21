@@ -12,10 +12,12 @@
 #include <limits.h>
 #include <ctype.h>
 
-#include <re/re.h>
-#include <re/literal.h>
+#include <print/esc.h>
 
 #include <adt/bitmap.h>
+
+#include <re/re.h>
+#include <re/literal.h>
 
 #include "class.h"
 #include "ast.h"

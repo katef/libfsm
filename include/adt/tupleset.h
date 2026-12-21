@@ -7,7 +7,6 @@
 #ifndef ADT_TUPLESET_H
 #define ADT_TUPLESET_H
 
-struct set;
 struct fsm_alloc;
 struct fsm_state;
 struct fsm_walk2_tuple;

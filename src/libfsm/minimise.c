@@ -5,11 +5,13 @@
  */
 
 #include <assert.h>
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <limits.h>
 
 #include <fsm/fsm.h>
 #include <fsm/eager.h>
@@ -19,6 +21,8 @@
 #include <fsm/walk.h>
 #include <fsm/alloc.h>
 
+#include <adt/common.h>
+#include <adt/alloc.h>
 #include <adt/edgeset.h>
 #include <adt/pv.h>
 #include <adt/set.h>
