@@ -1,19 +1,22 @@
+#include <assert.h>
 #include <stddef.h>
-#include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
+#include <stdio.h>
 #include <string.h>
-
 #include <errno.h>
 
-#include <assert.h>
-
-#include <re/re.h>
-
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
 #include <fsm/print.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
+
+#include <re/re.h>
 
 #include "endids_utils.h"
 

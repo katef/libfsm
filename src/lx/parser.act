@@ -37,7 +37,11 @@
 
 	#include <fsm/fsm.h>
 	#include <fsm/bool.h>
+	#include <fsm/eager.h>
+	#include <fsm/endid.h>
+	#include <fsm/ops.h>
 	#include <fsm/pred.h>
+	#include <fsm/transform.h>
 
 	#include <re/re.h>
 

@@ -7,11 +7,13 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <string.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
 #include <adt/edgeset.h>

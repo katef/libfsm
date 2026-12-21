@@ -5,15 +5,21 @@
  */
 
 #include <assert.h>
+#include <stdbool.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <errno.h>
+#include <limits.h>
 
 #include <adt/set.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 #include <fsm/print.h>
+#include <fsm/query.h>
 #include <fsm/options.h>
 
 #include <print/esc.h>

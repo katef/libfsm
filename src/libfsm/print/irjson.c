@@ -6,6 +6,7 @@
 
 #include <assert.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <limits.h>
 #include <errno.h>
 #include <stdio.h>
@@ -16,6 +17,8 @@
 #include <adt/set.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 #include <fsm/print.h>
 #include <fsm/walk.h>

@@ -5,11 +5,14 @@
  */
 
 #include <assert.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 #include <fsm/print.h>
 #include <fsm/options.h>

@@ -1,5 +1,6 @@
 #include "type_info_capture_string_set.h"
 
+#include <fsm/endid.h>
 #include <fsm/capture.h>
 #include <fsm/print.h>
 

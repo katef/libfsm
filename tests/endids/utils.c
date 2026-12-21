@@ -1,7 +1,11 @@
-#include "endids_utils.h"
-
 #include <stdlib.h>
 #include <errno.h>
+
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
+
+#include "endids_utils.h"
 
 int
 match_string(const struct fsm *fsm, const char *s, fsm_state_t *end_ptr, fsm_end_id_t **ids_ptr, size_t *count_ptr)

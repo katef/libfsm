@@ -11,6 +11,7 @@
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
+#include <fsm/transform.h>
 
 #include <adt/set.h>
 #include <adt/edgeset.h>

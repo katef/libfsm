@@ -1,31 +1,7 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdbool.h>
-#include <string.h>
-
-#include <errno.h>
-
-#include <assert.h>
-
-#include <re/re.h>
-
-#include <fsm/fsm.h>
-#include <fsm/bool.h>
-#include <fsm/pred.h>
-#include <fsm/options.h>
-#include <fsm/print.h>
-#include <fsm/walk.h>
-
 #define MAX_IDS 32
-
-#include <assert.h>
-
-#include <fsm/fsm.h>
-
 #define MAX_PATTERNS 150
 #define MAX_INPUTS 64
 #define MAX_ENDIDS 32

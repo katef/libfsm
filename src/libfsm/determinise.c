@@ -5,11 +5,37 @@
  */
 
 #include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <errno.h>
+#include <ctype.h>
+
+#include <fsm/fsm.h>
+#include <fsm/capture.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
+#include <fsm/pred.h>
+#include <fsm/query.h>
+#include <fsm/transform.h>
+#include <fsm/walk.h>
+
+#include <adt/alloc.h>
+#include <adt/set.h>
+#include <adt/edgeset.h>
+#include <adt/hash.h>
+#include <adt/stateset.h>
+#include <adt/internedstateset.h>
+#include <adt/u64bitset.h>
+
+#include "internal.h"
+#include "capture.h"
+#include "endids.h"
+#include "eager_output.h"
 
 #include "determinise_internal.h"
-
-#include <fsm/print.h>
-#include <fsm/options.h>
 
 static void
 dump_labels(FILE *f, const uint64_t labels[4])

@@ -13,6 +13,7 @@
 #include <fsm/capture.h>
 
 #include "captest.h"
+
 /* (a(b(c))) */
 
 int main(void) {

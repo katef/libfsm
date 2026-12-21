@@ -1,3 +1,14 @@
+#include <assert.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#include <re/re.h>
+
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+
 #include "utils.h"
 
 int main(void)

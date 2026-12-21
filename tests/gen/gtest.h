@@ -1,14 +1,6 @@
 #ifndef GTEST_H
 #define GTEST_H
 
-#include <stdlib.h>
-#include <stddef.h>
-#include <stdbool.h>
-#include <stdio.h>
-
-#include <fsm/fsm.h>
-#include <fsm/walk.h>
-
 struct exp_match {
 	const char *s;
 	size_t length;

@@ -6,6 +6,9 @@
 
 #include <stdio.h>
 
+#include <fsm/fsm.h>
+#include <fsm/capture.h>
+
 #include "capture_internal.h"
 
 int

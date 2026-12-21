@@ -1,3 +1,13 @@
+#include <assert.h>
+#include <stdbool.h>
+#include <stdio.h>
+
+#include <re/re.h>
+
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+
 #include "utils.h"
 
 /* Regression: This is a case that requires an anchored_start state set

@@ -11,6 +11,8 @@
 #include <errno.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
 
 #include <adt/alloc.h>
 #include <adt/set.h>

@@ -13,6 +13,7 @@
 #include <string.h>
 
 #include <fsm/fsm.h>
+#include <fsm/exec.h>
 #include <fsm/options.h>
 
 #include <re/re.h>

@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 
+#include <fsm/endid.h>
 #include <fsm/alloc.h>
 #include <fsm/capture.h>
 #include <fsm/fsm.h>

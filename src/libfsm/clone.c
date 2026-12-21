@@ -10,6 +10,8 @@
 #include <stdbool.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 
 #include <adt/set.h>

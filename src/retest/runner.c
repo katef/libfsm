@@ -1,7 +1,14 @@
+/*
+ * Copyright 2019 Shannon F. Stewman
+ *
+ * See LICENCE for the full copyright terms.
+ */
+
 #define _GNU_SOURCE /* for vasprintf */
 
 #include <stdint.h>
 #include <stdarg.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,6 +20,9 @@
 #include <dlfcn.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/options.h>
 #include <fsm/print.h>
 

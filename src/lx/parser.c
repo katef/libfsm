@@ -9,7 +9,7 @@
 
 /* BEGINNING OF HEADER */
 
-#line 129 "src/lx/parser.act"
+#line 133 "src/lx/parser.act"
 
 
 	#include <assert.h>
@@ -23,7 +23,11 @@
 
 	#include <fsm/fsm.h>
 	#include <fsm/bool.h>
+	#include <fsm/eager.h>
+	#include <fsm/endid.h>
+	#include <fsm/ops.h>
 	#include <fsm/pred.h>
+	#include <fsm/transform.h>
 
 	#include <re/re.h>
 
@@ -112,7 +116,7 @@
 		return a->len--, (unsigned char) *a->p++;
 	}
 
-#line 116 "src/lx/parser.c"
+#line 120 "src/lx/parser.c"
 
 
 #ifndef ERROR_TERMINAL
@@ -185,11 +189,11 @@ p_255(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 				{
 					/* BEGINNING OF ACTION: err-expected-bind */
 					{
-#line 831 "src/lx/parser.act"
+#line 835 "src/lx/parser.act"
 
 		err_expected(lex_state, "'='");
 	
-#line 193 "src/lx/parser.c"
+#line 197 "src/lx/parser.c"
 					}
 					/* END OF ACTION: err-expected-bind */
 				}
@@ -204,7 +208,7 @@ p_255(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			}
 			/* BEGINNING OF ACTION: add-binding */
 			{
-#line 524 "src/lx/parser.act"
+#line 528 "src/lx/parser.act"
 
 		struct var *v;
 
@@ -221,7 +225,7 @@ p_255(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			goto ZL1;
 		}
 	
-#line 225 "src/lx/parser.c"
+#line 229 "src/lx/parser.c"
 			}
 			/* END OF ACTION: add-binding */
 		}
@@ -247,7 +251,7 @@ p_255(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 
 			/* BEGINNING OF ACTION: deref-var */
 			{
-#line 282 "src/lx/parser.act"
+#line 286 "src/lx/parser.act"
 
 		struct ast_zone *z;
 
@@ -274,7 +278,7 @@ p_255(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			goto ZL1;
 		}
 	
-#line 278 "src/lx/parser.c"
+#line 282 "src/lx/parser.c"
 			}
 			/* END OF ACTION: deref-var */
 			p_200 (lex_state, act_state, ZI276, &ZI213);
@@ -290,7 +294,7 @@ p_255(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			}
 			/* BEGINNING OF ACTION: subtract-exit */
 			{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZI281) != NULL);
 
@@ -310,7 +314,7 @@ p_255(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			}
 		}
 	
-#line 314 "src/lx/parser.c"
+#line 318 "src/lx/parser.c"
 			}
 			/* END OF ACTION: subtract-exit */
 			p_245 (lex_state, act_state, ZIa, ZIz, ZIexit, &ZI282, &ZI283);
@@ -354,11 +358,11 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: err-expected-list */
 		{
-#line 859 "src/lx/parser.act"
+#line 863 "src/lx/parser.act"
 
 		err_expected(lex_state, "list of mappings, bindings or zones");
 	
-#line 362 "src/lx/parser.c"
+#line 366 "src/lx/parser.c"
 		}
 		/* END OF ACTION: err-expected-list */
 	}
@@ -376,17 +380,17 @@ p_pattern(lex_state lex_state, act_state act_state, zone ZIz, fsm *ZOr)
 
 			/* BEGINNING OF EXTRACT: IDENT */
 			{
-#line 230 "src/lx/parser.act"
+#line 234 "src/lx/parser.act"
 
 		ZIn = xstrdup(lex_state->buf.a);
 	
-#line 384 "src/lx/parser.c"
+#line 388 "src/lx/parser.c"
 			}
 			/* END OF EXTRACT: IDENT */
 			ADVANCE_LEXER;
 			/* BEGINNING OF ACTION: deref-var */
 			{
-#line 282 "src/lx/parser.act"
+#line 286 "src/lx/parser.act"
 
 		struct ast_zone *z;
 
@@ -413,7 +417,7 @@ p_pattern(lex_state lex_state, act_state act_state, zone ZIz, fsm *ZOr)
 			goto ZL1;
 		}
 	
-#line 417 "src/lx/parser.c"
+#line 421 "src/lx/parser.c"
 			}
 			/* END OF ACTION: deref-var */
 		}
@@ -424,18 +428,18 @@ p_pattern(lex_state lex_state, act_state act_state, zone ZIz, fsm *ZOr)
 
 			/* BEGINNING OF EXTRACT: TOKEN */
 			{
-#line 226 "src/lx/parser.act"
+#line 230 "src/lx/parser.act"
 
 		/* TODO: submatch addressing */
 		ZIt = xstrdup(lex_state->buf.a + 1); /* +1 for '$' prefix */
 	
-#line 433 "src/lx/parser.c"
+#line 437 "src/lx/parser.c"
 			}
 			/* END OF EXTRACT: TOKEN */
 			ADVANCE_LEXER;
 			/* BEGINNING OF ACTION: deref-token */
 			{
-#line 310 "src/lx/parser.act"
+#line 314 "src/lx/parser.act"
 
 		const struct ast_mapping *m;
 		fsm_state_t start;
@@ -492,7 +496,7 @@ p_pattern(lex_state lex_state, act_state act_state, zone ZIz, fsm *ZOr)
 
 		fsm_setstart((ZIr), start);
 	
-#line 496 "src/lx/parser.c"
+#line 500 "src/lx/parser.c"
 			}
 			/* END OF ACTION: deref-token */
 		}
@@ -546,7 +550,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: op-reverse */
 			{
-#line 720 "src/lx/parser.act"
+#line 724 "src/lx/parser.act"
 
 		assert((ZI213) != NULL);
 
@@ -555,7 +559,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			goto ZL1;
 		}
 	
-#line 559 "src/lx/parser.c"
+#line 563 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-reverse */
 			p_215 (lex_state, act_state, &ZIz, &ZI213, &ZI209);
@@ -570,7 +574,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: subtract-exit */
 			{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZI234) != NULL);
 
@@ -590,7 +594,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 		}
 	
-#line 594 "src/lx/parser.c"
+#line 598 "src/lx/parser.c"
 			}
 			/* END OF ACTION: subtract-exit */
 			p_245 (lex_state, act_state, &ZIa, &ZIz, &ZIexit, &ZI235, &ZI236);
@@ -621,7 +625,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: op-complete */
 			{
-#line 711 "src/lx/parser.act"
+#line 715 "src/lx/parser.act"
 
 		assert((ZI213) != NULL);
 
@@ -630,7 +634,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			goto ZL1;
 		}
 	
-#line 634 "src/lx/parser.c"
+#line 638 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-complete */
 			p_215 (lex_state, act_state, &ZIz, &ZI213, &ZI209);
@@ -645,7 +649,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: subtract-exit */
 			{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZI242) != NULL);
 
@@ -665,7 +669,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 		}
 	
-#line 669 "src/lx/parser.c"
+#line 673 "src/lx/parser.c"
 			}
 			/* END OF ACTION: subtract-exit */
 			p_245 (lex_state, act_state, &ZIa, &ZIz, &ZIexit, &ZI243, &ZI244);
@@ -681,11 +685,11 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 
 			/* BEGINNING OF EXTRACT: IDENT */
 			{
-#line 230 "src/lx/parser.act"
+#line 234 "src/lx/parser.act"
 
 		ZIn = xstrdup(lex_state->buf.a);
 	
-#line 689 "src/lx/parser.c"
+#line 693 "src/lx/parser.c"
 			}
 			/* END OF EXTRACT: IDENT */
 			ADVANCE_LEXER;
@@ -735,7 +739,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: subtract-exit */
 			{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZI251) != NULL);
 
@@ -755,7 +759,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 		}
 	
-#line 759 "src/lx/parser.c"
+#line 763 "src/lx/parser.c"
 			}
 			/* END OF ACTION: subtract-exit */
 			p_245 (lex_state, act_state, &ZIa, &ZIz, &ZIexit, &ZI252, &ZI253);
@@ -786,7 +790,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: op-complement */
 			{
-#line 702 "src/lx/parser.act"
+#line 706 "src/lx/parser.act"
 
 		assert((ZI213) != NULL);
 
@@ -795,7 +799,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			goto ZL1;
 		}
 	
-#line 799 "src/lx/parser.c"
+#line 803 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-complement */
 			p_215 (lex_state, act_state, &ZIz, &ZI213, &ZI209);
@@ -810,7 +814,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: subtract-exit */
 			{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZI226) != NULL);
 
@@ -830,7 +834,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 		}
 	
-#line 834 "src/lx/parser.c"
+#line 838 "src/lx/parser.c"
 			}
 			/* END OF ACTION: subtract-exit */
 			p_245 (lex_state, act_state, &ZIa, &ZIz, &ZIexit, &ZI227, &ZI228);
@@ -857,18 +861,18 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 
 			/* BEGINNING OF EXTRACT: TOKEN */
 			{
-#line 226 "src/lx/parser.act"
+#line 230 "src/lx/parser.act"
 
 		/* TODO: submatch addressing */
 		ZI256 = xstrdup(lex_state->buf.a + 1); /* +1 for '$' prefix */
 	
-#line 866 "src/lx/parser.c"
+#line 870 "src/lx/parser.c"
 			}
 			/* END OF EXTRACT: TOKEN */
 			ADVANCE_LEXER;
 			/* BEGINNING OF ACTION: deref-token */
 			{
-#line 310 "src/lx/parser.act"
+#line 314 "src/lx/parser.act"
 
 		const struct ast_mapping *m;
 		fsm_state_t start;
@@ -925,7 +929,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 
 		fsm_setstart((ZI257), start);
 	
-#line 929 "src/lx/parser.c"
+#line 933 "src/lx/parser.c"
 			}
 			/* END OF ACTION: deref-token */
 			p_200 (lex_state, act_state, ZI257, &ZI213);
@@ -941,7 +945,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: subtract-exit */
 			{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZI262) != NULL);
 
@@ -961,7 +965,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 		}
 	
-#line 965 "src/lx/parser.c"
+#line 969 "src/lx/parser.c"
 			}
 			/* END OF ACTION: subtract-exit */
 			p_245 (lex_state, act_state, &ZIa, &ZIz, &ZIexit, &ZI263, &ZI264);
@@ -1001,7 +1005,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 			/* BEGINNING OF ACTION: subtract-exit */
 			{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZI271) != NULL);
 
@@ -1021,7 +1025,7 @@ p_list_Hof_Hthings_C_Cthing(lex_state lex_state, act_state act_state, ast ZIa, z
 			}
 		}
 	
-#line 1025 "src/lx/parser.c"
+#line 1029 "src/lx/parser.c"
 			}
 			/* END OF ACTION: subtract-exit */
 			p_245 (lex_state, act_state, &ZIa, &ZIz, &ZIexit, &ZI272, &ZI273);
@@ -1041,11 +1045,11 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: err-expected-thing */
 		{
-#line 855 "src/lx/parser.act"
+#line 859 "src/lx/parser.act"
 
 		err_expected(lex_state, "mapping, binding or zone");
 	
-#line 1049 "src/lx/parser.c"
+#line 1053 "src/lx/parser.c"
 		}
 		/* END OF ACTION: err-expected-thing */
 	}
@@ -1071,11 +1075,11 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: err-expected-open */
 		{
-#line 843 "src/lx/parser.act"
+#line 847 "src/lx/parser.act"
 
 		err_expected(lex_state, "'{'");
 	
-#line 1079 "src/lx/parser.c"
+#line 1083 "src/lx/parser.c"
 		}
 		/* END OF ACTION: err-expected-open */
 	}
@@ -1101,11 +1105,11 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: err-expected-close */
 		{
-#line 847 "src/lx/parser.act"
+#line 851 "src/lx/parser.act"
 
 		err_expected(lex_state, "'}'");
 	
-#line 1109 "src/lx/parser.c"
+#line 1113 "src/lx/parser.c"
 		}
 		/* END OF ACTION: err-expected-close */
 	}
@@ -1127,14 +1131,14 @@ ZL2_pattern_C_Cbody:;
 					{
 						/* BEGINNING OF EXTRACT: CHAR */
 						{
-#line 221 "src/lx/parser.act"
+#line 225 "src/lx/parser.act"
 
 		assert(lex_state->buf.a[0] != '\0');
 		assert(lex_state->buf.a[1] == '\0');
 
 		ZIc = lex_state->buf.a[0];
 	
-#line 1138 "src/lx/parser.c"
+#line 1142 "src/lx/parser.c"
 						}
 						/* END OF EXTRACT: CHAR */
 						ADVANCE_LEXER;
@@ -1144,7 +1148,7 @@ ZL2_pattern_C_Cbody:;
 					{
 						/* BEGINNING OF EXTRACT: ESC */
 						{
-#line 151 "src/lx/parser.act"
+#line 155 "src/lx/parser.act"
 
 		assert(lex_state->buf.a[0] == '\\');
 		assert(lex_state->buf.a[1] != '\0');
@@ -1162,7 +1166,7 @@ ZL2_pattern_C_Cbody:;
 		default:   ZIc = '\0'; break; /* TODO: handle error */
 		}
 	
-#line 1166 "src/lx/parser.c"
+#line 1170 "src/lx/parser.c"
 						}
 						/* END OF EXTRACT: ESC */
 						ADVANCE_LEXER;
@@ -1172,7 +1176,7 @@ ZL2_pattern_C_Cbody:;
 					{
 						/* BEGINNING OF EXTRACT: HEX */
 						{
-#line 214 "src/lx/parser.act"
+#line 218 "src/lx/parser.act"
 
 		unsigned long u;
 		char *e;
@@ -1199,7 +1203,7 @@ ZL2_pattern_C_Cbody:;
 
 		ZIc = (char) (unsigned char) u;
 	
-#line 1203 "src/lx/parser.c"
+#line 1207 "src/lx/parser.c"
 						}
 						/* END OF EXTRACT: HEX */
 						ADVANCE_LEXER;
@@ -1209,7 +1213,7 @@ ZL2_pattern_C_Cbody:;
 					{
 						/* BEGINNING OF EXTRACT: OCT */
 						{
-#line 187 "src/lx/parser.act"
+#line 191 "src/lx/parser.act"
 
 		unsigned long u;
 		char *e;
@@ -1236,7 +1240,7 @@ ZL2_pattern_C_Cbody:;
 
 		ZIc = (char) (unsigned char) u;
 	
-#line 1240 "src/lx/parser.c"
+#line 1244 "src/lx/parser.c"
 						}
 						/* END OF EXTRACT: OCT */
 						ADVANCE_LEXER;
@@ -1249,12 +1253,12 @@ ZL2_pattern_C_Cbody:;
 			/* END OF INLINE: 86 */
 			/* BEGINNING OF ACTION: pattern-char */
 			{
-#line 251 "src/lx/parser.act"
+#line 255 "src/lx/parser.act"
 
 		/* TODO */
 		*lex_state->p++ = (ZIc);
 	
-#line 1258 "src/lx/parser.c"
+#line 1262 "src/lx/parser.c"
 			}
 			/* END OF ACTION: pattern-char */
 			/* BEGINNING OF INLINE: pattern::body */
@@ -1383,7 +1387,7 @@ ZL2_183:;
 			}
 			/* BEGINNING OF ACTION: op-alt */
 			{
-#line 768 "src/lx/parser.act"
+#line 772 "src/lx/parser.act"
 
 		assert((ZI180) != NULL);
 		assert((ZIb) != NULL);
@@ -1394,7 +1398,7 @@ ZL2_183:;
 			goto ZL1;
 		}
 	
-#line 1398 "src/lx/parser.c"
+#line 1402 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-alt */
 			/* BEGINNING OF INLINE: 183 */
@@ -1463,7 +1467,7 @@ p_expr_C_Cprefix_Hexpr(lex_state lex_state, act_state act_state, zone ZIz, fsm *
 			}
 			/* BEGINNING OF ACTION: op-reverse */
 			{
-#line 720 "src/lx/parser.act"
+#line 724 "src/lx/parser.act"
 
 		assert((ZIq) != NULL);
 
@@ -1472,7 +1476,7 @@ p_expr_C_Cprefix_Hexpr(lex_state lex_state, act_state act_state, zone ZIz, fsm *
 			goto ZL1;
 		}
 	
-#line 1476 "src/lx/parser.c"
+#line 1480 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-reverse */
 		}
@@ -1487,7 +1491,7 @@ p_expr_C_Cprefix_Hexpr(lex_state lex_state, act_state act_state, zone ZIz, fsm *
 			}
 			/* BEGINNING OF ACTION: op-complete */
 			{
-#line 711 "src/lx/parser.act"
+#line 715 "src/lx/parser.act"
 
 		assert((ZIq) != NULL);
 
@@ -1496,7 +1500,7 @@ p_expr_C_Cprefix_Hexpr(lex_state lex_state, act_state act_state, zone ZIz, fsm *
 			goto ZL1;
 		}
 	
-#line 1500 "src/lx/parser.c"
+#line 1504 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-complete */
 		}
@@ -1511,7 +1515,7 @@ p_expr_C_Cprefix_Hexpr(lex_state lex_state, act_state act_state, zone ZIz, fsm *
 			}
 			/* BEGINNING OF ACTION: op-complement */
 			{
-#line 702 "src/lx/parser.act"
+#line 706 "src/lx/parser.act"
 
 		assert((ZIq) != NULL);
 
@@ -1520,7 +1524,7 @@ p_expr_C_Cprefix_Hexpr(lex_state lex_state, act_state act_state, zone ZIz, fsm *
 			goto ZL1;
 		}
 	
-#line 1524 "src/lx/parser.c"
+#line 1528 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-complement */
 		}
@@ -1570,7 +1574,7 @@ ZL2_189:;
 			}
 			/* BEGINNING OF ACTION: op-intersect */
 			{
-#line 757 "src/lx/parser.act"
+#line 761 "src/lx/parser.act"
 
 		assert((ZI186) != NULL);
 		assert((ZIb) != NULL);
@@ -1581,7 +1585,7 @@ ZL2_189:;
 			goto ZL1;
 		}
 	
-#line 1585 "src/lx/parser.c"
+#line 1589 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-intersect */
 			/* BEGINNING OF INLINE: 189 */
@@ -1627,7 +1631,7 @@ ZL2_list_Hof_Hthings_C_Czone_Hthing_C_Clist_Hof_Hzone_Hto_Hmappings_C_Clist_Hof_
 			}
 			/* BEGINNING OF ACTION: op-alt */
 			{
-#line 768 "src/lx/parser.act"
+#line 772 "src/lx/parser.act"
 
 		assert((ZIold_Hexit) != NULL);
 		assert((ZInew_Hexit) != NULL);
@@ -1638,7 +1642,7 @@ ZL2_list_Hof_Hthings_C_Czone_Hthing_C_Clist_Hof_Hzone_Hto_Hmappings_C_Clist_Hof_
 			goto ZL1;
 		}
 	
-#line 1642 "src/lx/parser.c"
+#line 1646 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-alt */
 			/* BEGINNING OF INLINE: list-of-things::zone-thing::list-of-zone-to-mappings::list-of-zone-to-mappings-x */
@@ -1726,7 +1730,7 @@ ZL2_200:;
 						ADVANCE_LEXER;
 						/* BEGINNING OF ACTION: op-cross */
 						{
-#line 618 "src/lx/parser.act"
+#line 622 "src/lx/parser.act"
 
 		fsm_state_t start, end;
 		fsm_state_t old;
@@ -1771,7 +1775,7 @@ ZL2_200:;
 
 		fsm_setstart((ZIq), start);
 	
-#line 1775 "src/lx/parser.c"
+#line 1779 "src/lx/parser.c"
 						}
 						/* END OF ACTION: op-cross */
 						/* BEGINNING OF INLINE: 200 */
@@ -1785,7 +1789,7 @@ ZL2_200:;
 						ADVANCE_LEXER;
 						/* BEGINNING OF ACTION: op-qmark */
 						{
-#line 663 "src/lx/parser.act"
+#line 667 "src/lx/parser.act"
 
 		fsm_state_t start, end;
 		fsm_state_t old;
@@ -1830,7 +1834,7 @@ ZL2_200:;
 
 		fsm_setstart((ZIq), start);
 	
-#line 1834 "src/lx/parser.c"
+#line 1838 "src/lx/parser.c"
 						}
 						/* END OF ACTION: op-qmark */
 						/* BEGINNING OF INLINE: 200 */
@@ -1844,7 +1848,7 @@ ZL2_200:;
 						ADVANCE_LEXER;
 						/* BEGINNING OF ACTION: op-star */
 						{
-#line 568 "src/lx/parser.act"
+#line 572 "src/lx/parser.act"
 
 		fsm_state_t start, end;
 		fsm_state_t old;
@@ -1894,7 +1898,7 @@ ZL2_200:;
 
 		fsm_setstart((ZIq), start);
 	
-#line 1898 "src/lx/parser.c"
+#line 1902 "src/lx/parser.c"
 						}
 						/* END OF ACTION: op-star */
 						/* BEGINNING OF INLINE: 200 */
@@ -1991,7 +1995,7 @@ p_207(lex_state lex_state, act_state act_state, zone *ZIz, fsm *ZI205, fsm *ZOq)
 			}
 			/* BEGINNING OF ACTION: op-subtract */
 			{
-#line 746 "src/lx/parser.act"
+#line 750 "src/lx/parser.act"
 
 		assert((*ZI205) != NULL);
 		assert((ZIb) != NULL);
@@ -2002,7 +2006,7 @@ p_207(lex_state lex_state, act_state act_state, zone *ZIz, fsm *ZI205, fsm *ZOq)
 			goto ZL1;
 		}
 	
-#line 2006 "src/lx/parser.c"
+#line 2010 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-subtract */
 		}
@@ -2042,7 +2046,7 @@ p_211(lex_state lex_state, act_state act_state, zone *ZIz, fsm *ZI209, fsm *ZOq)
 			}
 			/* BEGINNING OF ACTION: op-concat */
 			{
-#line 729 "src/lx/parser.act"
+#line 733 "src/lx/parser.act"
 
 		assert((*ZI209) != NULL);
 		assert((ZIb) != NULL);
@@ -2053,7 +2057,7 @@ p_211(lex_state lex_state, act_state act_state, zone *ZIz, fsm *ZI209, fsm *ZOq)
 			goto ZL1;
 		}
 	
-#line 2057 "src/lx/parser.c"
+#line 2061 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-concat */
 		}
@@ -2092,13 +2096,13 @@ p_215(lex_state lex_state, act_state act_state, zone *ZIz, fsm *ZI213, fsm *ZOq)
 			}
 			/* BEGINNING OF ACTION: op-product */
 			{
-#line 741 "src/lx/parser.act"
+#line 745 "src/lx/parser.act"
 
 		fprintf(stderr, "unimplemented\n");
 		(ZIq) = NULL;
 		goto ZL1;
 	
-#line 2102 "src/lx/parser.c"
+#line 2106 "src/lx/parser.c"
 			}
 			/* END OF ACTION: op-product */
 		}
@@ -2132,7 +2136,7 @@ p_218(lex_state lex_state, act_state act_state, fsm *ZOr)
 
 			/* BEGINNING OF EXTRACT: RE */
 			{
-#line 238 "src/lx/parser.act"
+#line 242 "src/lx/parser.act"
 
 		assert(lex_state->buf.a[0] == '/');
 
@@ -2146,13 +2150,13 @@ p_218(lex_state lex_state, act_state act_state, fsm *ZOr)
 		ZIf |= RE_ANCHORED; /* regexps in lx are implicitly anchored */
 		ZIf |= RE_SINGLE;   /* we can't assume we're lexing text */
 	
-#line 2150 "src/lx/parser.c"
+#line 2154 "src/lx/parser.c"
 			}
 			/* END OF EXTRACT: RE */
 			ADVANCE_LEXER;
 			/* BEGINNING OF ACTION: pattern-buffer */
 			{
-#line 265 "src/lx/parser.act"
+#line 269 "src/lx/parser.act"
 
 		size_t len;
 
@@ -2177,12 +2181,12 @@ p_218(lex_state lex_state, act_state act_state, fsm *ZOr)
 
 		lex_state->p = lex_state->a;
 	
-#line 2181 "src/lx/parser.c"
+#line 2185 "src/lx/parser.c"
 			}
 			/* END OF ACTION: pattern-buffer */
 			/* BEGINNING OF ACTION: compile-regex */
 			{
-#line 381 "src/lx/parser.act"
+#line 385 "src/lx/parser.act"
 
 		struct re_err err;
 
@@ -2197,16 +2201,16 @@ p_218(lex_state lex_state, act_state act_state, fsm *ZOr)
 			exit(EXIT_FAILURE);
 		}
 	
-#line 2201 "src/lx/parser.c"
+#line 2205 "src/lx/parser.c"
 			}
 			/* END OF ACTION: compile-regex */
 			/* BEGINNING OF ACTION: free-arr */
 			{
-#line 809 "src/lx/parser.act"
+#line 813 "src/lx/parser.act"
 
 		free((ZIa));
 	
-#line 2210 "src/lx/parser.c"
+#line 2214 "src/lx/parser.c"
 			}
 			/* END OF ACTION: free-arr */
 		}
@@ -2218,7 +2222,7 @@ p_218(lex_state lex_state, act_state act_state, fsm *ZOr)
 			ADVANCE_LEXER;
 			/* BEGINNING OF ACTION: pattern-buffer */
 			{
-#line 265 "src/lx/parser.act"
+#line 269 "src/lx/parser.act"
 
 		size_t len;
 
@@ -2243,12 +2247,12 @@ p_218(lex_state lex_state, act_state act_state, fsm *ZOr)
 
 		lex_state->p = lex_state->a;
 	
-#line 2247 "src/lx/parser.c"
+#line 2251 "src/lx/parser.c"
 			}
 			/* END OF ACTION: pattern-buffer */
 			/* BEGINNING OF ACTION: compile-literal */
 			{
-#line 366 "src/lx/parser.act"
+#line 370 "src/lx/parser.act"
 
 		struct re_err err;
 
@@ -2263,16 +2267,16 @@ p_218(lex_state lex_state, act_state act_state, fsm *ZOr)
 			exit(EXIT_FAILURE);
 		}
 	
-#line 2267 "src/lx/parser.c"
+#line 2271 "src/lx/parser.c"
 			}
 			/* END OF ACTION: compile-literal */
 			/* BEGINNING OF ACTION: free-arr */
 			{
-#line 809 "src/lx/parser.act"
+#line 813 "src/lx/parser.act"
 
 		free((ZIa));
 	
-#line 2276 "src/lx/parser.c"
+#line 2280 "src/lx/parser.c"
 			}
 			/* END OF ACTION: free-arr */
 		}
@@ -2336,7 +2340,7 @@ ZL2_list_Hof_Hthings_C_Czone_Hthing_C_Clist_Hof_Hzone_Hfrom_Hmappings_C_Clist_Ho
 			}
 			/* BEGINNING OF ACTION: subtract-exit */
 			{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZIr) != NULL);
 
@@ -2356,12 +2360,12 @@ ZL2_list_Hof_Hthings_C_Czone_Hthing_C_Clist_Hof_Hzone_Hfrom_Hmappings_C_Clist_Ho
 			}
 		}
 	
-#line 2360 "src/lx/parser.c"
+#line 2364 "src/lx/parser.c"
 			}
 			/* END OF ACTION: subtract-exit */
 			/* BEGINNING OF ACTION: add-mapping */
 			{
-#line 487 "src/lx/parser.act"
+#line 491 "src/lx/parser.act"
 
 		struct ast_token *t;
 		struct ast_mapping *m;
@@ -2399,7 +2403,7 @@ ZL2_list_Hof_Hthings_C_Czone_Hthing_C_Clist_Hof_Hzone_Hfrom_Hmappings_C_Clist_Ho
 			(ZIa)->eof_mapping = m;
 		}
 	
-#line 2403 "src/lx/parser.c"
+#line 2407 "src/lx/parser.c"
 			}
 			/* END OF ACTION: add-mapping */
 			/* BEGINNING OF INLINE: list-of-things::zone-thing::list-of-zone-from-mappings::list-of-zone-from-mappings-x */
@@ -2435,16 +2439,16 @@ p_lx(lex_state lex_state, act_state act_state, ast *ZOa)
 
 		/* BEGINNING OF ACTION: no-zone */
 		{
-#line 558 "src/lx/parser.act"
+#line 562 "src/lx/parser.act"
 
 		(ZIparent) = NULL;
 	
-#line 2443 "src/lx/parser.c"
+#line 2447 "src/lx/parser.c"
 		}
 		/* END OF ACTION: no-zone */
 		/* BEGINNING OF ACTION: make-ast */
 		{
-#line 450 "src/lx/parser.act"
+#line 454 "src/lx/parser.act"
 
 		const char *builtins[] = { "EOF", "UNKNOWN", "ERROR" };
 		struct ast_token *t;
@@ -2464,12 +2468,12 @@ p_lx(lex_state lex_state, act_state act_state, ast *ZOa)
 			}
 		}
 	
-#line 2468 "src/lx/parser.c"
+#line 2472 "src/lx/parser.c"
 		}
 		/* END OF ACTION: make-ast */
 		/* BEGINNING OF ACTION: make-zone */
 		{
-#line 466 "src/lx/parser.act"
+#line 470 "src/lx/parser.act"
 
 		assert((ZIa) != NULL);
 
@@ -2487,28 +2491,28 @@ p_lx(lex_state lex_state, act_state act_state, ast *ZOa)
 			goto ZL1;
 		}
 	
-#line 2491 "src/lx/parser.c"
+#line 2495 "src/lx/parser.c"
 		}
 		/* END OF ACTION: make-zone */
 		/* BEGINNING OF ACTION: no-exit */
 		{
-#line 554 "src/lx/parser.act"
+#line 558 "src/lx/parser.act"
 
 		(ZIexit) = NULL;
 	
-#line 2500 "src/lx/parser.c"
+#line 2504 "src/lx/parser.c"
 		}
 		/* END OF ACTION: no-exit */
 		/* BEGINNING OF ACTION: set-globalzone */
 		{
-#line 539 "src/lx/parser.act"
+#line 543 "src/lx/parser.act"
 
 		assert((ZIa) != NULL);
 		assert((ZIz) != NULL);
 
 		(ZIa)->global = (ZIz);
 	
-#line 2512 "src/lx/parser.c"
+#line 2516 "src/lx/parser.c"
 		}
 		/* END OF ACTION: set-globalzone */
 		p_list_Hof_Hthings (lex_state, act_state, ZIa, ZIz, ZIexit);
@@ -2532,11 +2536,11 @@ p_lx(lex_state lex_state, act_state act_state, ast *ZOa)
 			{
 				/* BEGINNING OF ACTION: err-expected-eof */
 				{
-#line 851 "src/lx/parser.act"
+#line 855 "src/lx/parser.act"
 
 		err_expected(lex_state, "EOF");
 	
-#line 2540 "src/lx/parser.c"
+#line 2544 "src/lx/parser.c"
 				}
 				/* END OF ACTION: err-expected-eof */
 			}
@@ -2545,16 +2549,16 @@ p_lx(lex_state lex_state, act_state act_state, ast *ZOa)
 		/* END OF INLINE: 167 */
 		/* BEGINNING OF ACTION: eof-token */
 		{
-#line 546 "src/lx/parser.act"
+#line 550 "src/lx/parser.act"
 
 		(ZIeof) = eof_token;
 	
-#line 2553 "src/lx/parser.c"
+#line 2557 "src/lx/parser.c"
 		}
 		/* END OF ACTION: eof-token */
 		/* BEGINNING OF ACTION: regex-empty */
 		{
-#line 429 "src/lx/parser.act"
+#line 433 "src/lx/parser.act"
 
 		fsm_state_t state;
 
@@ -2573,12 +2577,12 @@ p_lx(lex_state lex_state, act_state act_state, ast *ZOa)
 		fsm_setstart((ZIr), state);
 		fsm_setend((ZIr), state, 1);
 	
-#line 2577 "src/lx/parser.c"
+#line 2581 "src/lx/parser.c"
 		}
 		/* END OF ACTION: regex-empty */
 		/* BEGINNING OF ACTION: add-mapping */
 		{
-#line 487 "src/lx/parser.act"
+#line 491 "src/lx/parser.act"
 
 		struct ast_token *t;
 		struct ast_mapping *m;
@@ -2616,7 +2620,7 @@ p_lx(lex_state lex_state, act_state act_state, ast *ZOa)
 			(ZIa)->eof_mapping = m;
 		}
 	
-#line 2620 "src/lx/parser.c"
+#line 2624 "src/lx/parser.c"
 		}
 		/* END OF ACTION: add-mapping */
 	}
@@ -2625,7 +2629,7 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: make-ast */
 		{
-#line 450 "src/lx/parser.act"
+#line 454 "src/lx/parser.act"
 
 		const char *builtins[] = { "EOF", "UNKNOWN", "ERROR" };
 		struct ast_token *t;
@@ -2645,17 +2649,17 @@ ZL1:;
 			}
 		}
 	
-#line 2649 "src/lx/parser.c"
+#line 2653 "src/lx/parser.c"
 		}
 		/* END OF ACTION: make-ast */
 		/* BEGINNING OF ACTION: err-syntax */
 		{
-#line 819 "src/lx/parser.act"
+#line 823 "src/lx/parser.act"
 
 		err(lex_state, "Syntax error");
 		exit(EXIT_FAILURE);
 	
-#line 2659 "src/lx/parser.c"
+#line 2663 "src/lx/parser.c"
 		}
 		/* END OF ACTION: err-syntax */
 	}
@@ -2712,7 +2716,7 @@ p_list_Hof_Hthings_C_Czone_Hthing_C_Czone_Hto_Hmapping(lex_state lex_state, act_
 		}
 		/* BEGINNING OF ACTION: add-mapping */
 		{
-#line 487 "src/lx/parser.act"
+#line 491 "src/lx/parser.act"
 
 		struct ast_token *t;
 		struct ast_mapping *m;
@@ -2750,12 +2754,12 @@ p_list_Hof_Hthings_C_Czone_Hthing_C_Czone_Hto_Hmapping(lex_state lex_state, act_
 			(ZIa)->eof_mapping = m;
 		}
 	
-#line 2754 "src/lx/parser.c"
+#line 2758 "src/lx/parser.c"
 		}
 		/* END OF ACTION: add-mapping */
 		/* BEGINNING OF ACTION: clone */
 		{
-#line 799 "src/lx/parser.act"
+#line 803 "src/lx/parser.act"
 
 		assert((ZIr) != NULL);
 
@@ -2765,7 +2769,7 @@ p_list_Hof_Hthings_C_Czone_Hthing_C_Czone_Hto_Hmapping(lex_state lex_state, act_
 			goto ZL1;
 		}
 	
-#line 2769 "src/lx/parser.c"
+#line 2773 "src/lx/parser.c"
 		}
 		/* END OF ACTION: clone */
 	}
@@ -2828,11 +2832,11 @@ p_114(lex_state lex_state, act_state act_state, string *ZOt)
 				{
 					/* BEGINNING OF ACTION: err-expected-map */
 					{
-#line 827 "src/lx/parser.act"
+#line 831 "src/lx/parser.act"
 
 		err_expected(lex_state, "'->'");
 	
-#line 2836 "src/lx/parser.c"
+#line 2840 "src/lx/parser.c"
 					}
 					/* END OF ACTION: err-expected-map */
 				}
@@ -2843,12 +2847,12 @@ p_114(lex_state lex_state, act_state act_state, string *ZOt)
 			case (TOK_TOKEN):
 				/* BEGINNING OF EXTRACT: TOKEN */
 				{
-#line 226 "src/lx/parser.act"
+#line 230 "src/lx/parser.act"
 
 		/* TODO: submatch addressing */
 		ZIt = xstrdup(lex_state->buf.a + 1); /* +1 for '$' prefix */
 	
-#line 2852 "src/lx/parser.c"
+#line 2856 "src/lx/parser.c"
 				}
 				/* END OF EXTRACT: TOKEN */
 				break;
@@ -2862,11 +2866,11 @@ p_114(lex_state lex_state, act_state act_state, string *ZOt)
 		{
 			/* BEGINNING OF ACTION: no-token */
 			{
-#line 550 "src/lx/parser.act"
+#line 554 "src/lx/parser.act"
 
 		(ZIt) = NULL;
 	
-#line 2870 "src/lx/parser.c"
+#line 2874 "src/lx/parser.c"
 			}
 			/* END OF ACTION: no-token */
 		}
@@ -2897,16 +2901,16 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			}
 			/* BEGINNING OF ACTION: no-zone */
 			{
-#line 558 "src/lx/parser.act"
+#line 562 "src/lx/parser.act"
 
 		(ZIto) = NULL;
 	
-#line 2905 "src/lx/parser.c"
+#line 2909 "src/lx/parser.c"
 			}
 			/* END OF ACTION: no-zone */
 			/* BEGINNING OF ACTION: add-mapping */
 			{
-#line 487 "src/lx/parser.act"
+#line 491 "src/lx/parser.act"
 
 		struct ast_token *t;
 		struct ast_mapping *m;
@@ -2944,7 +2948,7 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			(*ZIa)->eof_mapping = m;
 		}
 	
-#line 2948 "src/lx/parser.c"
+#line 2952 "src/lx/parser.c"
 			}
 			/* END OF ACTION: add-mapping */
 		}
@@ -2956,7 +2960,7 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 
 			/* BEGINNING OF ACTION: make-zone */
 			{
-#line 466 "src/lx/parser.act"
+#line 470 "src/lx/parser.act"
 
 		assert((*ZIa) != NULL);
 
@@ -2974,12 +2978,12 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			goto ZL1;
 		}
 	
-#line 2978 "src/lx/parser.c"
+#line 2982 "src/lx/parser.c"
 			}
 			/* END OF ACTION: make-zone */
 			/* BEGINNING OF ACTION: add-mapping */
 			{
-#line 487 "src/lx/parser.act"
+#line 491 "src/lx/parser.act"
 
 		struct ast_token *t;
 		struct ast_mapping *m;
@@ -3017,7 +3021,7 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			(*ZIa)->eof_mapping = m;
 		}
 	
-#line 3021 "src/lx/parser.c"
+#line 3025 "src/lx/parser.c"
 			}
 			/* END OF ACTION: add-mapping */
 			p_list_Hof_Hthings_C_Czone_Hthing_C_Clist_Hof_Hzone_Hfrom_Hmappings_C_Clist_Hof_Hzone_Hfrom_Hmappings_Hx (lex_state, act_state, *ZIa, *ZIz, ZIchild, *ZIexit);
@@ -3041,11 +3045,11 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 				{
 					/* BEGINNING OF ACTION: err-expected-to */
 					{
-#line 839 "src/lx/parser.act"
+#line 843 "src/lx/parser.act"
 
 		err_expected(lex_state, "'..'");
 	
-#line 3049 "src/lx/parser.c"
+#line 3053 "src/lx/parser.c"
 					}
 					/* END OF ACTION: err-expected-to */
 				}
@@ -3070,25 +3074,25 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 						}
 						/* BEGINNING OF ACTION: no-zone */
 						{
-#line 558 "src/lx/parser.act"
+#line 562 "src/lx/parser.act"
 
 		(ZIx) = NULL;
 	
-#line 3078 "src/lx/parser.c"
+#line 3082 "src/lx/parser.c"
 						}
 						/* END OF ACTION: no-zone */
 						/* BEGINNING OF ACTION: no-token */
 						{
-#line 550 "src/lx/parser.act"
+#line 554 "src/lx/parser.act"
 
 		(ZIy) = NULL;
 	
-#line 3087 "src/lx/parser.c"
+#line 3091 "src/lx/parser.c"
 						}
 						/* END OF ACTION: no-token */
 						/* BEGINNING OF ACTION: regex-any */
 						{
-#line 397 "src/lx/parser.act"
+#line 401 "src/lx/parser.act"
 
 		fsm_state_t start, end;
 
@@ -3119,12 +3123,12 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 		fsm_setstart((ZIw), start);
 		fsm_setend((ZIw), end, 1);
 	
-#line 3123 "src/lx/parser.c"
+#line 3127 "src/lx/parser.c"
 						}
 						/* END OF ACTION: regex-any */
 						/* BEGINNING OF ACTION: subtract-exit */
 						{
-#line 779 "src/lx/parser.act"
+#line 783 "src/lx/parser.act"
 
 		assert((ZIw) != NULL);
 
@@ -3144,12 +3148,12 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			}
 		}
 	
-#line 3148 "src/lx/parser.c"
+#line 3152 "src/lx/parser.c"
 						}
 						/* END OF ACTION: subtract-exit */
 						/* BEGINNING OF ACTION: add-mapping */
 						{
-#line 487 "src/lx/parser.act"
+#line 491 "src/lx/parser.act"
 
 		struct ast_token *t;
 		struct ast_mapping *m;
@@ -3187,7 +3191,7 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			(*ZIa)->eof_mapping = m;
 		}
 	
-#line 3191 "src/lx/parser.c"
+#line 3195 "src/lx/parser.c"
 						}
 						/* END OF ACTION: add-mapping */
 					}
@@ -3214,11 +3218,11 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 				{
 					/* BEGINNING OF ACTION: err-expected-list */
 					{
-#line 859 "src/lx/parser.act"
+#line 863 "src/lx/parser.act"
 
 		err_expected(lex_state, "list of mappings, bindings or zones");
 	
-#line 3222 "src/lx/parser.c"
+#line 3226 "src/lx/parser.c"
 					}
 					/* END OF ACTION: err-expected-list */
 				}
@@ -3234,16 +3238,16 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 
 			/* BEGINNING OF ACTION: no-exit */
 			{
-#line 554 "src/lx/parser.act"
+#line 558 "src/lx/parser.act"
 
 		(ZIr2) = NULL;
 	
-#line 3242 "src/lx/parser.c"
+#line 3246 "src/lx/parser.c"
 			}
 			/* END OF ACTION: no-exit */
 			/* BEGINNING OF ACTION: make-zone */
 			{
-#line 466 "src/lx/parser.act"
+#line 470 "src/lx/parser.act"
 
 		assert((*ZIa) != NULL);
 
@@ -3261,12 +3265,12 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			goto ZL1;
 		}
 	
-#line 3265 "src/lx/parser.c"
+#line 3269 "src/lx/parser.c"
 			}
 			/* END OF ACTION: make-zone */
 			/* BEGINNING OF ACTION: add-mapping */
 			{
-#line 487 "src/lx/parser.act"
+#line 491 "src/lx/parser.act"
 
 		struct ast_token *t;
 		struct ast_mapping *m;
@@ -3304,7 +3308,7 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 			(*ZIa)->eof_mapping = m;
 		}
 	
-#line 3308 "src/lx/parser.c"
+#line 3312 "src/lx/parser.c"
 			}
 			/* END OF ACTION: add-mapping */
 			/* BEGINNING OF INLINE: 133 */
@@ -3323,11 +3327,11 @@ p_245(lex_state lex_state, act_state act_state, ast *ZIa, zone *ZIz, fsm *ZIexit
 				{
 					/* BEGINNING OF ACTION: err-expected-list */
 					{
-#line 859 "src/lx/parser.act"
+#line 863 "src/lx/parser.act"
 
 		err_expected(lex_state, "list of mappings, bindings or zones");
 	
-#line 3331 "src/lx/parser.c"
+#line 3335 "src/lx/parser.c"
 					}
 					/* END OF ACTION: err-expected-list */
 				}
@@ -3419,11 +3423,11 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: err-expected-semi */
 		{
-#line 835 "src/lx/parser.act"
+#line 839 "src/lx/parser.act"
 
 		err_expected(lex_state, "';'");
 	
-#line 3427 "src/lx/parser.c"
+#line 3431 "src/lx/parser.c"
 		}
 		/* END OF ACTION: err-expected-semi */
 	}
@@ -3431,7 +3435,7 @@ ZL1:;
 
 /* BEGINNING OF TRAILER */
 
-#line 923 "src/lx/parser.act"
+#line 927 "src/lx/parser.act"
 
 
 	struct ast *lx_parse(FILE *f, const struct fsm_alloc *alloc) {
@@ -3494,6 +3498,6 @@ ZL1:;
 		return ast;
 	}
 
-#line 3498 "src/lx/parser.c"
+#line 3502 "src/lx/parser.c"
 
 /* END OF FILE */

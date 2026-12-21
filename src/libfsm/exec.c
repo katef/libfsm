@@ -7,9 +7,12 @@
 #include <assert.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/capture.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>

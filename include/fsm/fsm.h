@@ -7,13 +7,23 @@
 #ifndef FSM_H
 #define FSM_H
 
-#include <stdlib.h>
-#include <stdbool.h>
+/*
+ * This header is mostly concerned with the mechanics of constricting FSM,
+ * rather than with automata theory kind of things. These are "low level"
+ * graph datastructure functions, rather than being about the language
+ * that the graph represents.
+ *
+ * During construction an FSM in libfsm need not be "well formed", that is
+ * it may not meet the formal definition of an FSM. In particular, setting
+ * a start state is done explicitly, and since states are created explicitly,
+ * it is possible to have an FSM with no states. The functions here are
+ * generally fine with this, unlike language-orientated operations elsewhere.
+TODO: confirm well-formedness expectations case-by-case
+TODO: explain what other headers exist, see also...
+ */
 
 struct fsm;
 struct fsm_alloc;
-struct path; /* XXX */
-struct fsm_capture;
 struct fsm_combine_info;
 
 /*
@@ -25,21 +35,27 @@ struct fsm_combine_info;
 typedef unsigned int fsm_state_t;
 
 /*
- * FSMs can have an opaque numeric identifier associated with
- * their end states. These can be used to determine which of the
- * original FSM(s) matched when executing a combined FSM.
+ * When combining two FSMs, it can sometimes be useful to know the
+ * offsets to their original start states and captures.
+ * If passed in, this struct will be updated with those details.
  */
-typedef unsigned int fsm_end_id_t;
+struct fsm_combine_info {
+	fsm_state_t base_a;
+	fsm_state_t base_b;
+	unsigned capture_base_a;
+	unsigned capture_base_b;
+};
 
-/* Eager output ID. */
-typedef unsigned int fsm_output_id_t;
-
-#define FSM_END_ID_MAX UINT_MAX
+struct fsm_combined_base_pair {
+	fsm_state_t state;
+	unsigned capture;
+};
 
 /*
- * Create a new FSM. This is to be freed with fsm_free(). A structure allocated
- * from fsm_new() is expected to be passed as the "fsm" argument to the
- * functions in this API.
+ * Create a new FSM.
+ *
+ * This is to be freed with fsm_free(). A structure allocated from fsm_new()
+ * is expected to be passed as the "fsm" argument to the functions in this API.
  *
  * An fsm_alloc pointer may be passed for callbacks on memory allocation.
  * This may be NULL, in which case the default libc functions are used.
@@ -76,16 +92,16 @@ fsm_clone(const struct fsm *fsm);
 
 /*
  * Copy the contents of src over dst, and free src.
- *
- * TODO: I don't really like this sort of interface. Reconsider?
  */
 void
 fsm_move(struct fsm *dst, struct fsm *src);
 
 /*
- * Merge states from a and b. This is a memory-management operation only;
- * the storage for the two sets of states is combined, but no edges are added.
- * a and b can appear in the merged FSM in either order.
+ * Merge states from a and b.
+ *
+ * This is a memory-management operation only; the storage for the two sets
+ * of states is combined, but no edges are added. a and b can appear in the
+ * merged FSM in either order.
  *
  * The resulting FSM has two disjoint sets, and no start state.
  *
@@ -123,6 +139,7 @@ fsm_removestate(struct fsm *fsm, fsm_state_t state);
  *
  * Whether this can be used to combine states or just compact them
  * depends on the caller.
+XXX: internal to ADTs
  */
 #define FSM_STATE_REMAP_NO_STATE ((fsm_state_t)-1)
 typedef fsm_state_t
@@ -165,6 +182,7 @@ fsm_compact_states(struct fsm *fsm,
  *
  * Returns 1 on success, or 0 on error; see errno.
  */
+
 int
 fsm_addedge_epsilon(struct fsm *fsm, fsm_state_t from, fsm_state_t to);
 
@@ -201,186 +219,6 @@ fsm_findmode(const struct fsm *fsm, fsm_state_t state, unsigned int *freq);
  */
 void
 fsm_setend(struct fsm *fsm, fsm_state_t state, int end);
-
-/*
- * Associate a numeric ID with the end states in an fsm.
- * This can be used to track which of the original fsms matched
- * input when multiple fsms are combined.
- *
- * These will be preserved through the following operations:
- * - determinise
- * - union
- * - concat
- * - ...
- *
- * Returns 1 on success, 0 on error.
- */
-int
-fsm_setendid(struct fsm *fsm, fsm_end_id_t id);
-
-/*
- * Associate a numeric ID with a specific end state in an fsm.
- * Returns 1 on success, 0 on error.
- */
-int
-fsm_endid_set(struct fsm *fsm, fsm_state_t end_state, fsm_end_id_t id);
-
-/*
- * Get the end IDs associated with an end state, if any.
- * id_buf is expected to have enough cells (according to id_buf_count)
- * to store all the end IDs. You can find this with fsm_endid_count().
- *
- * The end IDs in the buffer are sorted and do not have duplicates.
- *
- * A state with no end IDs set is considered equivalent to a state
- * that has the empty set, this API does not distinguish these cases.
- * This is not an error.
- *
- * It is an error to attempt to get end IDs associated with a state
- * that is not marked as an end state.
- *
- * Returns 0 if there is not enough space in id_buf for the
- * end IDs, or 1 if zero or more end IDs were returned.
- */
-int
-fsm_endid_get(const struct fsm *fsm, fsm_state_t end_state,
-	size_t id_buf_count, fsm_end_id_t *id_buf);
-
-/*
- * Get the number of end IDs associated with an end state.
- */
-size_t
-fsm_endid_count(const struct fsm *fsm, fsm_state_t end_state);
-
-/*
- * Append src_state's end ids into dst_state.
- * The end ids are left in src_state unchanged.
- */
-int
-fsm_endid_copy(struct fsm *fsm, fsm_state_t dst_state, fsm_state_t src_state);
-
-/*
- * Callback function to remap the end ids of a state.  This function can
- * remap to fewer end ids, but cannot add additional end ids, and cannot
- * remove all end ids from a state.
- *
- * Arguments:
- *   state         The fsm state.  This will be an end state, and will have
- *                 at least one endid.
- *   num_ids       The number of end ids.
- *   endids        An array of end ids
- *   num_written   The number of end ids after remap() returns.  This must
- *                 be in the range: 0 < *num_written <= num_ids.
- *   opaque        opaque user-defined data passed to remap()
- *
- * Return value
- *   0             indicates that the remapping should stop
- *   non-zero      remapping should continue
- */
-typedef int
-fsm_endid_remap_fun(fsm_state_t state, size_t num_ids,
-	fsm_end_id_t *endids, size_t *num_written, void *opaque);
-
-/*
- * Remaps all end states with endids.  remap function is called for any
- * state with endids.  See the fsm_endid_remap_fun typedef for the
- * requirements of this function.
- *
- * Arguments
- *   fsm          The fsm being remapped
- *   remap        The function called to remap end ids
- *   opaque       The opaque user defined data passed to the remap function
- *
- * Return value
- *   0            remapping stopped by the remap function returning 0
- *   1            remapping finished without stopping
- */
-int
-fsm_mapendids(struct fsm * fsm, fsm_endid_remap_fun remap, void *opaque);
-
-/*
- * Remaps endids by adding a constant delta to them.
- * Note that this will wrap around as an unsigned integer,
- * with the max value given by FSM_END_ID_MAX.
- */
-void
-fsm_increndids(struct fsm * fsm, int delta);
-
-/*
- * Set an eager output ID to emit every time the state is entered.
- * This is similar to fsm_setendid, but has different performance
- * trade-offs for determinisation, and can be applied to non-end states.
- *
- * During DFA execution, states with eager outputs will output their
- * ID when output reaches them. With fsm_exec, this happens via a
- * callback (see fsm_eager_output_set_cb). Some print languages
- * will eventually support eager outputs.
- *
- * One use case for eager outputs is combining multiple unanchored
- * regexes into a single DFA and detecting when input matches more than
- * one of them. With endids, determinisation has to represent every
- * possible reachable combination of endids as a distinct copy of the
- * DFA subgraph, leading to a combinatorial explosion that makes
- * combining more than a 8 or so regexes (even very simple ones)
- * prohibitively expensive. With eager outputs, the graph no longer
- * needs a separate subgraph copy for each combination of IDs, so it is
- * possible to combine several dozen or even hundreds of FSMs into a
- * single DFA. See fsm_union_repeated_pattern_group for more details.
- */
-int
-fsm_eager_output_set(struct fsm *fsm, fsm_state_t state, fsm_output_id_t id);
-
-/* Set an eager output ID on all current end states. */
-int
-fsm_eager_output_set_on_ends(struct fsm *fsm, fsm_output_id_t id);
-
-/*
- * Callback for eager output processing.
- *
- * When set (using fsm_eager_output_set_cb), this may be called while fsm_exec runs.
- */
-typedef void
-fsm_eager_output_cb(fsm_output_id_t id, void *opaque);
-
-/*
- * Set a callback and opaque argument on an FSM for eager outputs encountered
- * while fsm_exec is running. Rather than adding another pair of arguments to
- * fsm_exec, this is called as a separate step -- most DFAs will not use eager
- * outputs, or use them with code generation rather than fsm_exec.
- *
- * See fsm_eager_output_set for more details about eager output functionality.
- */
-void
-fsm_eager_output_set_cb(struct fsm *fsm, fsm_eager_output_cb *cb, void *opaque);
-
-/*
- * Get the eager output callback set on a FSM and its opaque pointer, if any.
- */
-void
-fsm_eager_output_get_cb(const struct fsm *fsm, fsm_eager_output_cb **cb, void **opaque);
-
-/*
- * Get the number of eager output IDs associated with a state.
- */
-size_t
-fsm_eager_output_count(const struct fsm *fsm, fsm_state_t state);
-
-/*
- * Get eager output IDs associated with a state, if any.
- * id_buf is expected to have enough cells (according to id_buf_count)
- * to store all the end IDs. You can find this with fsm_eager_output_count().
- *
- * The IDs in the buffer are sorted and do not have duplicates.
- *
- * Unlike end IDs, eager outputs can appear on states that are
- * not marked as end states.
- *
- * Returns 0 if there is not enough space in id_buf for the
- * eager output IDs, or 1 if zero more IDs were returned.
- */
-int
-fsm_eager_output_get(const struct fsm *fsm, fsm_state_t state,
-	size_t buf_count, fsm_output_id_t *id_buf);
 
 /*
  * Find the state (if there is just one), or add epsilon edges from all states,
@@ -444,191 +282,8 @@ fsm_mergestates(struct fsm *fsm, fsm_state_t a, fsm_state_t b,
 	fsm_state_t *q);
 
 /*
- * Trim away "dead" states. More formally, this recursively removes
- * unreachable states (i.e. those in a subgraph which is disjoint from
- * the state state's connected component), and optionally non-end
- * states that do not have a path to an end state.
- *
- * If mode == FSM_TRIM_START_AND_END_REACHABLE and shortest_end_depth is
- * non-NULL, then allocate and write an array with the length of the
- * shortest distance to an end state for each state (post-trim) into
- * *shortest_end_distance. Since checking for paths to an end state
- * already does most of the work, this can be calculated at the same
- * time with little overhead, and some operations (such as minimising)
- * can make use of that information. On error, this array will
- * automatically be freed.
- *
- * Returns how many states were removed, or -1 on error.
+ * Shuffle the state IDs in the FSM. This is mainly useful for testing.
  */
-enum fsm_trim_mode {
-	/* Remove states unreachable from the start state. */
-	FSM_TRIM_START_REACHABLE,
-	/* Also remove states without a path to an end state. */
-	FSM_TRIM_START_AND_END_REACHABLE
-};
-long
-fsm_trim(struct fsm *fsm, enum fsm_trim_mode mode,
-	unsigned **shortest_end_distance);
-
-/*
- * Produce a short legible string that matches up to a goal state.
- *
- * The given FSM is expected to be an epsilon-free NFA.
- */
-int
-fsm_example(const struct fsm *fsm, fsm_state_t goal,
-	char *buf, size_t bufsz);
-
-/*
- * Reverse the given fsm. This may result in an NFA.
- *
- * Returns 1 on success, or 0 on error.
- */
-int
-fsm_reverse(struct fsm *fsm);
-
-/*
- * Convert an NFA with epsilon transitions to an NFA without
- * epsilon transitions.
- *
- * Returns false on error; see errno.
- */
-int
-fsm_remove_epsilons(struct fsm *fsm);
-
-/*
- * Convert an fsm to a DFA.
- * This is equivalent to fsm_determinise_with_limit(fsm, 0);
- *
- * Returns false on error; see errno.
- */
-int
-fsm_determinise(struct fsm *fsm);
-
-/*
- * Determinise with a configuration for state limit.
- * The state limit is the maximum count of DFA states constructed for output.
- * The count of NFA states is not limited.
- *
- * Passing state_limit of 0 means no limit.
- */
-enum fsm_determinise_res {
-	FSM_DETERMINISE_OK,
-	FSM_DETERMINISE_STATE_LIMIT_REACHED,
-	FSM_DETERMINISE_ERRNO,
-};
-enum fsm_determinise_res
-fsm_determinise_with_limit(struct fsm *fsm, size_t state_limit);
-
-/*
- * Make a DFA complete, as per fsm_iscomplete.
- */
-int
-fsm_complete(struct fsm *fsm,
-	int (*predicate)(const struct fsm *, fsm_state_t));
-
-/*
- * Minimize a DFA to its canonical form.
- *
- * Returns false on error; see errno.
- */
-int
-fsm_minimise(struct fsm *fsm);
-
-/*
- * Concatenate b after a. This is not commutative.
- */
-struct fsm *
-fsm_concat(struct fsm *a, struct fsm *b,
-	struct fsm_combine_info *combine_info);
-
-/*
- * Return 1 if the fsm does not match anything;
- * 0 if anything matches (including the empty string),
- * or -1 on error.
- */
-int
-fsm_empty(const struct fsm *fsm);
-
-/*
- * Return 1 if two fsm are equal, 0 if they're not,
- * or -1 on error.
- *
- * FSM are considered equal if they are language-equivalent
- * (see fsm_equivalent), and also that each string in the language
- * keys to matching sets of endids.
- */
-int
-fsm_equal(const struct fsm *a, const struct fsm *b);
-
-/*
- * Return 1 if two fsm are language-equivalent.
- *
- * Formally this means the set of strings in L(a) matches
- * the set of strings in L(b). This ignores endids.
- *
- * This is not an isomorphism; FSM with language-equivalence may have
- * different physical structures for their states and edges.
- */
-int
-fsm_equivalent(const struct fsm *a, const struct fsm *b);
-
-/*
- * Find the least-cost ("shortest") path between two states.
- *
- * A discovered path is returned, or NULL on error. If the goal is not
- * reachable, then the path returned will be non-NULL but will not contain
- * the goal state.
- *
- * The given FSM is expected to be an epsilon-free NFA.
- */
-struct path *
-fsm_shortest(const struct fsm *fsm,
-	fsm_state_t start, fsm_state_t goal,
-	unsigned (*cost)(fsm_state_t from, fsm_state_t to, char c));
-
-/*
- * Execute an FSM reading input from the user-specified callback fsm_getc().
- * fsm_getc() is passed the opaque pointer given, and is expected to return
- * either an unsigned character cast to int, or EOF to indicate the end of
- * input.
- *
- * Returns 1 on success, or 0 for unexpected input, premature EOF, or ending
- * in a state not marked as an end state.
- * Returns -1 on error; see errno.
- *
- * On success, outputs the accepting state on a successful parse (i.e. where
- * execution ends in an state set by fsm_setend).
- *
- * The returned accepting state is intended to facillitate lookup of
- * its state opaque value previously set by fsm_setopaque() (not to be
- * confused with the opaque pointer passed for the fsm_getc callback function).
- *
- * The given FSM is expected to be a DFA.
- */
-int
-fsm_exec(const struct fsm *fsm, int (*fsm_getc)(void *opaque), void *opaque,
-	fsm_state_t *end, struct fsm_capture *captures);
-
-/*
- * Callbacks which may be passed to fsm_exec(). These are conveniences for
- * common situations; they could equally well be user-defined.
- *
- *  fsm_sgetc - To read from a string. Pass the address of a pointer to the
- *              first element of a string:
- *
- *                const char *s = "abc";
- *                fsm_exec(fsm, fsm_sgetc, &s);
- *
- *              Where s will be incremented to point to each character in turn.
- *
- *  fsm_fgetc - To read from a file. Pass a FILE *:
- *                fsm_exec(fsm, fsm_fgetc, stdin);
- */
-int fsm_sgetc(void *opaque); /* expects opaque to be char ** */
-int fsm_fgetc(void *opaque); /* expects opaque to be FILE *  */
-
-/* Shuffle the state IDs in the FSM. This is mainly useful for testing. */
 int
 fsm_shuffle(struct fsm *fsm, unsigned seed);
 
@@ -638,7 +293,7 @@ fsm_shuffle(struct fsm *fsm, unsigned seed);
  * Returns true if the vacuuming attempt succeeded (including deciding
  * to not do anything), false if realloc failed.
  */
-bool
+int
 fsm_vacuum(struct fsm *fsm);
 
 #endif

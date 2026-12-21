@@ -9,6 +9,9 @@
 #include <stdio.h>
 #include <inttypes.h>
 
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+
 #include "endids_internal.h"
 
 #define LOG_ENDIDS 0

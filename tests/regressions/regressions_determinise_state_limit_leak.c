@@ -1,13 +1,15 @@
+#include <assert.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <string.h>
 
-#include <assert.h>
+#include <fsm/fsm.h>
+#include <fsm/exec.h>
+#include <fsm/bool.h>
+#include <fsm/transform.h>
 
 #include <re/re.h>
-#include <fsm/fsm.h>
-#include <fsm/bool.h>
 
 static const char *strings[] = {
 	[0] = "apple",

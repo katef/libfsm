@@ -5,6 +5,7 @@
  */
 
 #include <stdlib.h>
+
 #include <fsm/fsm.h>
 #include <fsm/alloc.h>
 
@@ -12,7 +13,7 @@
 
 #include "internal.h"
 
-bool
+int
 fsm_vacuum(struct fsm *fsm)
 {
 	assert(fsm != NULL);
@@ -24,17 +25,17 @@ fsm_vacuum(struct fsm *fsm)
 	}
 
 	if (nceil == fsm->statealloc) {
-		return true;
+		return 1;
 	}
 
 	struct fsm_state *nstates = f_realloc(fsm->alloc,
 	    fsm->states, nceil * sizeof(nstates[0]));
 	if (nstates == NULL) {
-		return false;
+		return 0;
 	}
 
 	fsm->states = nstates;
 	fsm->statealloc = nceil;
 
-	return true;
+	return 1;
 }

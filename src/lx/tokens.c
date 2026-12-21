@@ -11,6 +11,7 @@
 #include <adt/set.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 
 #include "libfsm/internal.h" /* XXX */

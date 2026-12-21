@@ -7,8 +7,6 @@
 #ifndef FSM_WALK_H
 #define FSM_WALK_H
 
-#include <adt/bitmap.h>
-
 struct fsm;
 struct fsm_state;
 

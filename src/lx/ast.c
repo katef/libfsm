@@ -12,6 +12,7 @@
 #include <errno.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 
 #include <re/re.h>

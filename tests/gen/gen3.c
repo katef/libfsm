@@ -5,13 +5,19 @@
  */
 
 #include <assert.h>
+#include <stdbool.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+#include <fsm/bool.h>
 #include <fsm/print.h>
 #include <fsm/options.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
 #include "gtest.h"

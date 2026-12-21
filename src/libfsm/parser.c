@@ -9,7 +9,7 @@
 
 /* BEGINNING OF HEADER */
 
-#line 153 "src/libfsm/parser.act"
+#line 154 "src/libfsm/parser.act"
 
 
 	#include <assert.h>
@@ -20,6 +20,7 @@
 	#include <errno.h>
 
 	#include <fsm/fsm.h>
+	#include <fsm/endid.h>
 
 	#include <adt/xalloc.h>
 
@@ -136,7 +137,7 @@
 		htab->longest_chain_length = max_chain_length;
 	}
 
-#line 140 "src/libfsm/parser.c"
+#line 141 "src/libfsm/parser.c"
 
 
 #ifndef ERROR_TERMINAL
@@ -181,14 +182,14 @@ p_label(fsm fsm, lex_state lex_state, act_state act_state, char *ZOc)
 				{
 					/* BEGINNING OF EXTRACT: CHAR */
 					{
-#line 247 "src/libfsm/parser.act"
+#line 248 "src/libfsm/parser.act"
 
 		assert(lex_state->buf.a[0] != '\0');
 		assert(lex_state->buf.a[1] == '\0');
 
 		ZIc = lex_state->buf.a[0];
 	
-#line 192 "src/libfsm/parser.c"
+#line 193 "src/libfsm/parser.c"
 					}
 					/* END OF EXTRACT: CHAR */
 					ADVANCE_LEXER;
@@ -198,7 +199,7 @@ p_label(fsm fsm, lex_state lex_state, act_state act_state, char *ZOc)
 				{
 					/* BEGINNING OF EXTRACT: ESC */
 					{
-#line 171 "src/libfsm/parser.act"
+#line 172 "src/libfsm/parser.act"
 
 		assert(0 == strncmp(lex_state->buf.a, "\\", 1));
 		assert(2 == strlen(lex_state->buf.a));
@@ -216,7 +217,7 @@ p_label(fsm fsm, lex_state lex_state, act_state act_state, char *ZOc)
 		default:              break;
 		}
 	
-#line 220 "src/libfsm/parser.c"
+#line 221 "src/libfsm/parser.c"
 					}
 					/* END OF EXTRACT: ESC */
 					ADVANCE_LEXER;
@@ -226,7 +227,7 @@ p_label(fsm fsm, lex_state lex_state, act_state act_state, char *ZOc)
 				{
 					/* BEGINNING OF EXTRACT: HEX */
 					{
-#line 240 "src/libfsm/parser.act"
+#line 241 "src/libfsm/parser.act"
 
 		unsigned long u;
 		char *e;
@@ -255,7 +256,7 @@ p_label(fsm fsm, lex_state lex_state, act_state act_state, char *ZOc)
 
 		ZIc = (char) (unsigned char) u;
 	
-#line 259 "src/libfsm/parser.c"
+#line 260 "src/libfsm/parser.c"
 					}
 					/* END OF EXTRACT: HEX */
 					ADVANCE_LEXER;
@@ -265,7 +266,7 @@ p_label(fsm fsm, lex_state lex_state, act_state act_state, char *ZOc)
 				{
 					/* BEGINNING OF EXTRACT: OCT */
 					{
-#line 211 "src/libfsm/parser.act"
+#line 212 "src/libfsm/parser.act"
 
 		unsigned long u;
 		char *e;
@@ -294,7 +295,7 @@ p_label(fsm fsm, lex_state lex_state, act_state act_state, char *ZOc)
 
 		ZIc = (char) (unsigned char) u;
 	
-#line 298 "src/libfsm/parser.c"
+#line 299 "src/libfsm/parser.c"
 					}
 					/* END OF EXTRACT: OCT */
 					ADVANCE_LEXER;
@@ -341,12 +342,12 @@ ZL2_item_Hlist:;
 							case (TOK_IDENT):
 								/* BEGINNING OF EXTRACT: IDENT */
 								{
-#line 252 "src/libfsm/parser.act"
+#line 253 "src/libfsm/parser.act"
 
 		/* XXX: don't exit in library code */
 		ZIa = xstrdup(lex_state->buf.a);
 	
-#line 350 "src/libfsm/parser.c"
+#line 351 "src/libfsm/parser.c"
 								}
 								/* END OF EXTRACT: IDENT */
 								break;
@@ -359,7 +360,7 @@ ZL2_item_Hlist:;
 					/* END OF INLINE: ident */
 					/* BEGINNING OF ACTION: add-state */
 					{
-#line 284 "src/libfsm/parser.act"
+#line 285 "src/libfsm/parser.act"
 
 		struct act_statelist *p;
 		const unsigned hash = hash_of_id((ZIa));
@@ -412,16 +413,16 @@ ZL2_item_Hlist:;
 			act_state->states.buckets[bucket_id] = new;
 		}
 	
-#line 416 "src/libfsm/parser.c"
+#line 417 "src/libfsm/parser.c"
 					}
 					/* END OF ACTION: add-state */
 					/* BEGINNING OF ACTION: free */
 					{
-#line 352 "src/libfsm/parser.act"
+#line 353 "src/libfsm/parser.act"
 
 		free((ZIa));
 	
-#line 425 "src/libfsm/parser.c"
+#line 426 "src/libfsm/parser.c"
 					}
 					/* END OF ACTION: free */
 					p_87 (fsm, lex_state, act_state, &ZI86);
@@ -464,14 +465,14 @@ ZL2_edge_C_Ctrans_Hlist:;
 					ADVANCE_LEXER;
 					/* BEGINNING OF ACTION: add-edge-any */
 					{
-#line 391 "src/libfsm/parser.act"
+#line 392 "src/libfsm/parser.act"
 
 		if (!fsm_addedge_any(fsm, (ZIx), (ZIy))) {
 			perror("fsm_addedge_any");
 			exit(EXIT_FAILURE);
 		}
 	
-#line 475 "src/libfsm/parser.c"
+#line 476 "src/libfsm/parser.c"
 					}
 					/* END OF ACTION: add-edge-any */
 				}
@@ -632,11 +633,11 @@ p_xstart(fsm fsm, lex_state lex_state, act_state act_state)
 				{
 					/* BEGINNING OF ACTION: err-expected-start */
 					{
-#line 419 "src/libfsm/parser.act"
+#line 420 "src/libfsm/parser.act"
 
 		err_expected(lex_state, "'start:'");
 	
-#line 640 "src/libfsm/parser.c"
+#line 641 "src/libfsm/parser.c"
 					}
 					/* END OF ACTION: err-expected-start */
 				}
@@ -650,12 +651,12 @@ p_xstart(fsm fsm, lex_state lex_state, act_state act_state)
 					case (TOK_IDENT):
 						/* BEGINNING OF EXTRACT: IDENT */
 						{
-#line 252 "src/libfsm/parser.act"
+#line 253 "src/libfsm/parser.act"
 
 		/* XXX: don't exit in library code */
 		ZIn = xstrdup(lex_state->buf.a);
 	
-#line 659 "src/libfsm/parser.c"
+#line 660 "src/libfsm/parser.c"
 						}
 						/* END OF EXTRACT: IDENT */
 						break;
@@ -673,7 +674,7 @@ p_xstart(fsm fsm, lex_state lex_state, act_state act_state)
 			}
 			/* BEGINNING OF ACTION: add-state */
 			{
-#line 284 "src/libfsm/parser.act"
+#line 285 "src/libfsm/parser.act"
 
 		struct act_statelist *p;
 		const unsigned hash = hash_of_id((ZIn));
@@ -726,25 +727,25 @@ p_xstart(fsm fsm, lex_state lex_state, act_state act_state)
 			act_state->states.buckets[bucket_id] = new;
 		}
 	
-#line 730 "src/libfsm/parser.c"
+#line 731 "src/libfsm/parser.c"
 			}
 			/* END OF ACTION: add-state */
 			/* BEGINNING OF ACTION: mark-start */
 			{
-#line 336 "src/libfsm/parser.act"
+#line 337 "src/libfsm/parser.act"
 
 		fsm_setstart(fsm, (ZIs));
 	
-#line 739 "src/libfsm/parser.c"
+#line 740 "src/libfsm/parser.c"
 			}
 			/* END OF ACTION: mark-start */
 			/* BEGINNING OF ACTION: free */
 			{
-#line 352 "src/libfsm/parser.act"
+#line 353 "src/libfsm/parser.act"
 
 		free((ZIn));
 	
-#line 748 "src/libfsm/parser.c"
+#line 749 "src/libfsm/parser.c"
 			}
 			/* END OF ACTION: free */
 		}
@@ -782,11 +783,11 @@ p_xend(fsm fsm, lex_state lex_state, act_state act_state)
 				{
 					/* BEGINNING OF ACTION: err-expected-end */
 					{
-#line 423 "src/libfsm/parser.act"
+#line 424 "src/libfsm/parser.act"
 
 		err_expected(lex_state, "'end:'");
 	
-#line 790 "src/libfsm/parser.c"
+#line 791 "src/libfsm/parser.c"
 					}
 					/* END OF ACTION: err-expected-end */
 				}
@@ -830,12 +831,12 @@ p_xend_C_Cend_Hstate(fsm fsm, lex_state lex_state, act_state act_state, state *Z
 				case (TOK_IDENT):
 					/* BEGINNING OF EXTRACT: IDENT */
 					{
-#line 252 "src/libfsm/parser.act"
+#line 253 "src/libfsm/parser.act"
 
 		/* XXX: don't exit in library code */
 		ZIn = xstrdup(lex_state->buf.a);
 	
-#line 839 "src/libfsm/parser.c"
+#line 840 "src/libfsm/parser.c"
 					}
 					/* END OF EXTRACT: IDENT */
 					break;
@@ -848,7 +849,7 @@ p_xend_C_Cend_Hstate(fsm fsm, lex_state lex_state, act_state act_state, state *Z
 		/* END OF INLINE: ident */
 		/* BEGINNING OF ACTION: add-state */
 		{
-#line 284 "src/libfsm/parser.act"
+#line 285 "src/libfsm/parser.act"
 
 		struct act_statelist *p;
 		const unsigned hash = hash_of_id((ZIn));
@@ -901,25 +902,25 @@ p_xend_C_Cend_Hstate(fsm fsm, lex_state lex_state, act_state act_state, state *Z
 			act_state->states.buckets[bucket_id] = new;
 		}
 	
-#line 905 "src/libfsm/parser.c"
+#line 906 "src/libfsm/parser.c"
 		}
 		/* END OF ACTION: add-state */
 		/* BEGINNING OF ACTION: mark-end */
 		{
-#line 340 "src/libfsm/parser.act"
+#line 341 "src/libfsm/parser.act"
 
 		fsm_setend(fsm, (ZIs), 1);
 	
-#line 914 "src/libfsm/parser.c"
+#line 915 "src/libfsm/parser.c"
 		}
 		/* END OF ACTION: mark-end */
 		/* BEGINNING OF ACTION: free */
 		{
-#line 352 "src/libfsm/parser.act"
+#line 353 "src/libfsm/parser.act"
 
 		free((ZIn));
 	
-#line 923 "src/libfsm/parser.c"
+#line 924 "src/libfsm/parser.c"
 		}
 		/* END OF ACTION: free */
 	}
@@ -953,7 +954,7 @@ p_fsm(fsm fsm, lex_state lex_state, act_state act_state)
 		ADVANCE_LEXER;
 		/* BEGINNING OF ACTION: free-statelist */
 		{
-#line 368 "src/libfsm/parser.act"
+#line 369 "src/libfsm/parser.act"
 
 		struct act_statelist *p;
 		struct act_statelist *next;
@@ -968,7 +969,7 @@ p_fsm(fsm fsm, lex_state lex_state, act_state act_state)
 			}
 		}
 	
-#line 972 "src/libfsm/parser.c"
+#line 973 "src/libfsm/parser.c"
 		}
 		/* END OF ACTION: free-statelist */
 	}
@@ -977,12 +978,12 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: err-syntax */
 		{
-#line 428 "src/libfsm/parser.act"
+#line 429 "src/libfsm/parser.act"
 
 		err(lex_state, "Syntax error");
 		exit(EXIT_FAILURE);
 	
-#line 986 "src/libfsm/parser.c"
+#line 987 "src/libfsm/parser.c"
 		}
 		/* END OF ACTION: err-syntax */
 	}
@@ -1048,11 +1049,11 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: err-expected-comma */
 		{
-#line 415 "src/libfsm/parser.act"
+#line 416 "src/libfsm/parser.act"
 
 		err_expected(lex_state, "','");
 	
-#line 1056 "src/libfsm/parser.c"
+#line 1057 "src/libfsm/parser.c"
 		}
 		/* END OF ACTION: err-expected-comma */
 	}
@@ -1078,11 +1079,11 @@ ZL1:;
 	{
 		/* BEGINNING OF ACTION: err-expected-sep */
 		{
-#line 407 "src/libfsm/parser.act"
+#line 408 "src/libfsm/parser.act"
 
 		err_expected(lex_state, "';'");
 	
-#line 1086 "src/libfsm/parser.c"
+#line 1087 "src/libfsm/parser.c"
 		}
 		/* END OF ACTION: err-expected-sep */
 	}
@@ -1105,12 +1106,12 @@ p_87(fsm fsm, lex_state lex_state, act_state act_state, state *ZI86)
 					case (TOK_IDENT):
 						/* BEGINNING OF EXTRACT: IDENT */
 						{
-#line 252 "src/libfsm/parser.act"
+#line 253 "src/libfsm/parser.act"
 
 		/* XXX: don't exit in library code */
 		ZIb = xstrdup(lex_state->buf.a);
 	
-#line 1114 "src/libfsm/parser.c"
+#line 1115 "src/libfsm/parser.c"
 						}
 						/* END OF EXTRACT: IDENT */
 						break;
@@ -1123,7 +1124,7 @@ p_87(fsm fsm, lex_state lex_state, act_state act_state, state *ZI86)
 			/* END OF INLINE: ident */
 			/* BEGINNING OF ACTION: add-state */
 			{
-#line 284 "src/libfsm/parser.act"
+#line 285 "src/libfsm/parser.act"
 
 		struct act_statelist *p;
 		const unsigned hash = hash_of_id((ZIb));
@@ -1176,16 +1177,16 @@ p_87(fsm fsm, lex_state lex_state, act_state act_state, state *ZI86)
 			act_state->states.buckets[bucket_id] = new;
 		}
 	
-#line 1180 "src/libfsm/parser.c"
+#line 1181 "src/libfsm/parser.c"
 			}
 			/* END OF ACTION: add-state */
 			/* BEGINNING OF ACTION: free */
 			{
-#line 352 "src/libfsm/parser.act"
+#line 353 "src/libfsm/parser.act"
 
 		free((ZIb));
 	
-#line 1189 "src/libfsm/parser.c"
+#line 1190 "src/libfsm/parser.c"
 			}
 			/* END OF ACTION: free */
 			/* BEGINNING OF INLINE: 56 */
@@ -1205,14 +1206,14 @@ p_87(fsm fsm, lex_state lex_state, act_state act_state, state *ZI86)
 					{
 						/* BEGINNING OF ACTION: add-edge-epsilon */
 						{
-#line 398 "src/libfsm/parser.act"
+#line 399 "src/libfsm/parser.act"
 
 		if (!fsm_addedge_epsilon(fsm, (*ZI86), (ZIy))) {
 			perror("fsm_addedge_epsilon");
 			exit(EXIT_FAILURE);
 		}
 	
-#line 1216 "src/libfsm/parser.c"
+#line 1217 "src/libfsm/parser.c"
 						}
 						/* END OF ACTION: add-edge-epsilon */
 					}
@@ -1223,11 +1224,11 @@ p_87(fsm fsm, lex_state lex_state, act_state act_state, state *ZI86)
 				{
 					/* BEGINNING OF ACTION: err-expected-trans */
 					{
-#line 411 "src/libfsm/parser.act"
+#line 412 "src/libfsm/parser.act"
 
 		err_expected(lex_state, "transition");
 	
-#line 1231 "src/libfsm/parser.c"
+#line 1232 "src/libfsm/parser.c"
 					}
 					/* END OF ACTION: err-expected-trans */
 				}
@@ -1277,7 +1278,7 @@ p_88(fsm fsm, lex_state lex_state, act_state act_state, state *ZIx, state *ZIy, 
 			}
 			/* BEGINNING OF ACTION: add-edge-range */
 			{
-#line 379 "src/libfsm/parser.act"
+#line 380 "src/libfsm/parser.act"
 
 		if ((unsigned char) (*ZIc) > (unsigned char) (ZId)) {
 			err(lex_state, "Syntax error: range out of order");
@@ -1289,7 +1290,7 @@ p_88(fsm fsm, lex_state lex_state, act_state act_state, state *ZIx, state *ZIy, 
 			exit(EXIT_FAILURE);
 		}
 	
-#line 1293 "src/libfsm/parser.c"
+#line 1294 "src/libfsm/parser.c"
 			}
 			/* END OF ACTION: add-edge-range */
 		}
@@ -1298,7 +1299,7 @@ p_88(fsm fsm, lex_state lex_state, act_state act_state, state *ZIx, state *ZIy, 
 		{
 			/* BEGINNING OF ACTION: add-edge-literal */
 			{
-#line 371 "src/libfsm/parser.act"
+#line 372 "src/libfsm/parser.act"
 
 		if (!fsm_addedge_literal(fsm, (*ZIx), (*ZIy), (*ZIc))) {
 			/* XXX: the .fsm parser is now library code, we shouldn't exit() here */
@@ -1306,7 +1307,7 @@ p_88(fsm fsm, lex_state lex_state, act_state act_state, state *ZIx, state *ZIy, 
 			exit(EXIT_FAILURE);
 		}
 	
-#line 1310 "src/libfsm/parser.c"
+#line 1311 "src/libfsm/parser.c"
 			}
 			/* END OF ACTION: add-edge-literal */
 		}
@@ -1333,7 +1334,7 @@ p_xend_C_Cend_Hid(fsm fsm, lex_state lex_state, act_state act_state, state ZIs)
 		case (TOK_ENDID):
 			/* BEGINNING OF EXTRACT: ENDID */
 			{
-#line 277 "src/libfsm/parser.act"
+#line 278 "src/libfsm/parser.act"
 
 		unsigned long u;
 		char *e;
@@ -1358,7 +1359,7 @@ p_xend_C_Cend_Hid(fsm fsm, lex_state lex_state, act_state act_state, state ZIs)
 
 		ZIid = (fsm_end_id_t) u;
 	
-#line 1362 "src/libfsm/parser.c"
+#line 1363 "src/libfsm/parser.c"
 			}
 			/* END OF EXTRACT: ENDID */
 			break;
@@ -1368,7 +1369,7 @@ p_xend_C_Cend_Hid(fsm fsm, lex_state lex_state, act_state act_state, state ZIs)
 		ADVANCE_LEXER;
 		/* BEGINNING OF ACTION: mark-end-id */
 		{
-#line 344 "src/libfsm/parser.act"
+#line 345 "src/libfsm/parser.act"
 
 		if (!fsm_endid_set(fsm, (ZIs), (ZIid))) {
 			/* XXX: the .fsm parser is now library code, we shouldn't exit() here */
@@ -1376,7 +1377,7 @@ p_xend_C_Cend_Hid(fsm fsm, lex_state lex_state, act_state act_state, state ZIs)
 			exit(EXIT_FAILURE);
 		}
 	
-#line 1380 "src/libfsm/parser.c"
+#line 1381 "src/libfsm/parser.c"
 		}
 		/* END OF ACTION: mark-end-id */
 	}
@@ -1388,7 +1389,7 @@ ZL1:;
 
 /* BEGINNING OF TRAILER */
 
-#line 494 "src/libfsm/parser.act"
+#line 495 "src/libfsm/parser.act"
 
 
 	struct fsm *fsm_parse(FILE *f, const struct fsm_alloc *alloc) {
@@ -1453,6 +1454,6 @@ ZL1:;
 		return new;
 	}
 
-#line 1457 "src/libfsm/parser.c"
+#line 1458 "src/libfsm/parser.c"
 
 /* END OF FILE */

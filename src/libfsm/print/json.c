@@ -10,6 +10,13 @@
 #include <stdlib.h>
 #include <limits.h>
 
+#include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
+#include <fsm/pred.h>
+#include <fsm/print.h>
+#include <fsm/options.h>
+
 #include "libfsm/internal.h" /* XXX: up here for bitmap.h */
 #include "libfsm/print.h"
 
@@ -19,11 +26,6 @@
 #include <adt/bitmap.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
-
-#include <fsm/fsm.h>
-#include <fsm/pred.h>
-#include <fsm/print.h>
-#include <fsm/options.h>
 
 static void
 print_edge_epsilon(FILE *f, int *notfirst,

@@ -16,6 +16,7 @@
 #include <fsm/walk.h>
 #include <fsm/pred.h>
 
+#include <adt/bitmap.h>
 #include <adt/edgeset.h>
 #include <adt/u64bitset.h>
 

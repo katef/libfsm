@@ -1,10 +1,21 @@
-#include "testutil.h"
+#include <stdlib.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <assert.h>
+#include <stdio.h>
 
-#include <re/re.h>
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+#include <fsm/exec.h>
 #include <fsm/options.h>
 #include <fsm/walk.h>
 #include <fsm/print.h>
+#include <fsm/transform.h>
+
+#include <re/re.h>
+
+#include "testutil.h"
 
 int main(void)
 {

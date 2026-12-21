@@ -8,6 +8,8 @@
 #include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/print.h>
 #include <fsm/options.h>
 

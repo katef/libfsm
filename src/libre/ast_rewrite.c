@@ -13,6 +13,7 @@
 
 #include <fsm/fsm.h>
 #include <fsm/bool.h>
+#include <fsm/query.h>
 
 #include <re/re.h>
 

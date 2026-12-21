@@ -11,18 +11,27 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <stdlib.h>
 #include <errno.h>
 #include <time.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
 #include <fsm/bool.h>
-#include <fsm/pred.h>
-#include <fsm/walk.h>
+#include <fsm/exec.h>
+#include <fsm/ops.h>
 #include <fsm/print.h>
+#include <fsm/pred.h>
+#include <fsm/query.h>
 #include <fsm/options.h>
 #include <fsm/parser.h>
+#include <fsm/transform.h>
+#include <fsm/walk.h>
+
+#include <print/esc.h>
 
 #include <adt/stateset.h> /* XXX */
 #include <adt/u64bitset.h>

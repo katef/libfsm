@@ -9,6 +9,8 @@
 
 #include "internal.h"
 
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 #include <fsm/print.h>
 

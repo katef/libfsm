@@ -12,6 +12,8 @@
 #include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/transform.h>
 
 #include <re/re.h>
 #include <re/strings.h>

@@ -15,7 +15,10 @@
 
 #include <fsm/fsm.h>
 #include <fsm/bool.h>
+#include <fsm/ops.h>
 #include <fsm/pred.h>
+#include <fsm/query.h>
+#include <fsm/transform.h>
 #include <fsm/subgraph.h>
 
 #include <re/re.h>

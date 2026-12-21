@@ -6,6 +6,7 @@
 
 #include <assert.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <limits.h>
 #include <errno.h>
 
@@ -20,11 +21,11 @@ struct fsm *
 fsm_concat(struct fsm *a, struct fsm *b,
 	struct fsm_combine_info *combine_info)
 {
+	struct fsm_combine_info combine_info_internal;
 	struct fsm *q;
 	fsm_state_t ea, sb;
 	fsm_state_t sq;
 	fsm_state_t i;
-	struct fsm_combine_info combine_info_internal;
 
 	if (combine_info == NULL) {
 		combine_info = &combine_info_internal;

@@ -2,6 +2,9 @@
 #include <stdlib.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+#include <fsm/exec.h>
 
 static void
 eager_cb(fsm_output_id_t id, void *opaque)

@@ -14,6 +14,7 @@
 #include <re/literal.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
 
 #include "ac.h"
 #include "class.h"
