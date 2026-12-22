@@ -32,11 +32,11 @@ int main(void)
 	ret = fsm_setendid(fsm, (fsm_end_id_t) 12345);
 	assert(ret == 1);
 
-        ret = fsm_determinise(fsm);
-        assert(ret == 1);
+	ret = fsm_determinise(fsm);
+	assert(ret == 1);
 
-        ret = fsm_minimise(fsm);
-        assert(ret == 1);
+	ret = fsm_minimise(fsm);
+	assert(ret == 1);
 
 	fsm_state_t end;
 	ret = fsm_exec(fsm, fsm_sgetc, &input, &end, NULL);

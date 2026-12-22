@@ -28,6 +28,7 @@
 #include <adt/edgeset.h>
 
 #include "libfsm/internal.h"
+#include "libfsm/print.h"
 
 int
 fsm_print_api(FILE *f,

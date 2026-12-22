@@ -29,6 +29,7 @@
 
 #include "internal.h"
 #include "capture.h"
+#include "minimise_test_oracle.h"
 
 #define LOG_NAIVE_MIN 0
 

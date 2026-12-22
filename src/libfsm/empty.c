@@ -12,6 +12,7 @@
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
+#include <fsm/query.h>
 #include <fsm/walk.h>
 
 #include <adt/set.h>

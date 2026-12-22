@@ -17,6 +17,7 @@
 #include <fsm/endid.h>
 #include <fsm/pred.h>
 #include <fsm/print.h>
+#include <fsm/transform.h>
 
 #include <adt/common.h>
 #include <adt/alloc.h>

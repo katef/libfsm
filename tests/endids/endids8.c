@@ -95,9 +95,9 @@ int main(void)
 	 * right endids
 	 */
 
-        fsm_free(comb);
+	fsm_free(comb);
 
-        printf("ok\n");
+	printf("ok\n");
 
 	return EXIT_SUCCESS;
 }

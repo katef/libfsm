@@ -12,6 +12,7 @@
 
 #include <fsm/fsm.h>
 #include <fsm/bool.h>
+#include <fsm/ops.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 

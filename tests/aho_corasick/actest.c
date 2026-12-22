@@ -37,7 +37,8 @@ struct word_list {
 	size_t cap;
 };
 
-void wordlist_init(struct word_list *words, size_t cap)
+static void
+wordlist_init(struct word_list *words, size_t cap)
 {
 	static const struct word_list zero;
 
@@ -51,7 +52,9 @@ void wordlist_init(struct word_list *words, size_t cap)
 	}
 }
 
-void wordlist_add(struct word_list *words, const char *w0) {
+static void
+wordlist_add(struct word_list *words, const char *w0)
+{
 	size_t wlen;
 	char *w;
 
@@ -89,7 +92,8 @@ void wordlist_add(struct word_list *words, const char *w0) {
 	words->list[words->len++] = w;
 }
 
-void wordlist_finalize(struct word_list *words)
+static void
+wordlist_finalize(struct word_list *words)
 {
 	static const struct word_list zero;
 	size_t i;

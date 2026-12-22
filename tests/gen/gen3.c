@@ -109,7 +109,7 @@ all_found(void)
 	return true;
 }
 
-enum fsm_generate_matches_cb_res
+static enum fsm_generate_matches_cb_res
 matches_cb(const struct fsm *fsm,
     size_t depth, size_t match_count, size_t steps,
     const char *input, size_t input_length,

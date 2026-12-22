@@ -11,7 +11,9 @@
 
 #include <adt/stateset.h>
 
-fsm_state_t next_state(void) {
+static fsm_state_t
+next_state(void)
+{
 	static fsm_state_t n = 0;
 	return n++;
 }

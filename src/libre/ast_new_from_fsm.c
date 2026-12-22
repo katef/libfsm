@@ -13,6 +13,7 @@
 
 #include "ast.h"
 #include "ast_analysis.h"
+#include "ast_new_from_fsm.h"
 
 struct restates_opaque {
 	struct ast_expr_pool **poolp;

@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 #include <fsm/fsm.h>
+#include <fsm/ops.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 

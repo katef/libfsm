@@ -10,6 +10,7 @@
 #include <errno.h>
 
 #include <fsm/fsm.h>
+#include <fsm/exec.h>
 
 #include <adt/set.h>
 

@@ -2130,6 +2130,9 @@ combine_pair(struct analyze_closures_env *env, fsm_state_t pa, fsm_state_t pb,
 	pa &=~ RESULT_BIT;
 	pb &=~ RESULT_BIT;
 
+	(void) pair_cache_hit;
+	(void) pair_cache_miss;
+
 	if (!combine_result_pair_and_commit(env, pa, pb, result_id)) {
 		return 0;
 	}

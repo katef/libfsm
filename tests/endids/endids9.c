@@ -102,10 +102,10 @@ int main(void)
 
 	assert( ninfo == nend );
 
-        fsm_free(fsm);
-        free(info);
+	fsm_free(fsm);
+	free(info);
 
-        printf("ok\n");
+	printf("ok\n");
 
 	return EXIT_SUCCESS;
 }
