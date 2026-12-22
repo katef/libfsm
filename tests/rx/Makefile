@@ -12,12 +12,17 @@ TEST_OUTDIR.tests/rx = ${BUILD}/tests/rx
 
 TEST.tests/rx/in${n} != ls -1 tests/rx/in${n}[a-z].*
 
+.if ${CC:T:Mgcc*} || ${CC:T:Mclang*}
+CFLAGS.${TEST_OUTDIR.tests/rx}/run${n}.c += -Wno-missing-prototypes
+CFLAGS.${TEST_OUTDIR.tests/rx}/run${n}.c += -Wno-missing-declarations
+.endif
+
 ${TEST_OUTDIR.tests/rx}/run${n}.c: ${RX} ${TEST.tests/rx/in${n}}
 	( echo '#include <stddef.h>'; ${RX} ${RXFLAGS} ${TEST.tests/rx/in${n}} ) \
 	> $@
 
 ${TEST_OUTDIR.tests/rx}/run${n}: ${TEST_SRCDIR.tests/rx}/main.c ${TEST_OUTDIR.tests/rx}/run${n}.c
-	${CC} ${CFLAGS} -o $@ ${.ALLSRC:M*.c}
+	${CC} ${CFLAGS} ${CFLAGS.${TEST_OUTDIR.tests/rx}/run${n}.c} -o $@ ${.ALLSRC:M*.c}
 
 # every literal is a matching text verbatim by definition
 ${TEST_OUTDIR.tests/rx}/got-literal${n}.txt: ${TEST_OUTDIR.tests/rx}/run${n} ${TEST.tests/rx/in${n}:M*.literal}
