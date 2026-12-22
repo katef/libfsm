@@ -15,7 +15,7 @@
 
 #include <print/esc.h>
 
-int
+static int
 awk_escputc_char(FILE *f, const struct fsm_options *opt, char c)
 {
 	assert(f != NULL);

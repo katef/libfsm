@@ -439,7 +439,7 @@ print_endstates(FILE *f,
 	return 0;
 }
 
-int
+static int
 fsm_print_cfrag(FILE *f, const struct ir *ir,
 	const struct fsm_options *opt,
 	const struct fsm_hooks *hooks,

@@ -39,6 +39,10 @@
 //
 // Note: currently the address buffer and string buffer are currently not used
 
+// TODO: these are to be made public sometime
+enum dfavm_io_result fsm_dfavm_save(FILE *f, const struct fsm_dfavm *vm);
+enum dfavm_io_result fsm_dfavm_load(FILE *f, struct fsm_dfavm *vm);
+
 enum dfavm_io_result
 fsm_dfavm_save(FILE *f, const struct fsm_dfavm *vm)
 {

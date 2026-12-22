@@ -30,7 +30,7 @@
 /* guess for default state allocation */
 #define FSM_DEFAULT_STATEALLOC 128
 
-void
+static void
 free_contents(struct fsm *fsm)
 {
 	size_t i;

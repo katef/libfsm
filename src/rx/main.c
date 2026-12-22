@@ -14,8 +14,6 @@
 #include <sys/stat.h>
 
 #include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <unistd.h>
 
 #include <assert.h>
@@ -251,7 +249,7 @@ intersect_charset(bool show_stats, const char *charset, struct fsm *fsm)
 	return q;
 }
 
-const char *
+static const char *
 category_reason(enum category r)
 {
 	switch (r) {

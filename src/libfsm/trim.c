@@ -428,7 +428,7 @@ marks_filter_cb(fsm_state_t id, void *opaque)
 	return fsm->states[id].visited;
 }
 
-long
+static long
 sweep_states(struct fsm *fsm)
 {
 	size_t swept;
