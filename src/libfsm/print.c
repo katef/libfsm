@@ -18,6 +18,8 @@
 #include <fsm/options.h>
 #include <fsm/vm.h>
 
+#include <adt/alloc.h>
+
 #include "print.h"
 #include "internal.h"
 

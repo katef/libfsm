@@ -4,12 +4,13 @@
  * See LICENCE for the full copyright terms.
  */
 
+#include <assert.h>
 #include <stdlib.h>
 
 #include <fsm/fsm.h>
 #include <fsm/alloc.h>
 
-#include <assert.h>
+#include <adt/alloc.h>
 
 #include "internal.h"
 

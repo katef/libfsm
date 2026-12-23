@@ -66,6 +66,13 @@ CFLAGS.${src} += -Wno-unused-parameter
 .endfor
 .endif
 
+# SID generates prototypes in the .c file that match the header
+.if ${CC:T:Mgcc*} || ${CC:T:Mclang*}
+.for src in ${SRC:Msrc/libre/dialect/${dialect}/parser.c}
+CFLAGS.${src} += -Wno-redundant-decls
+.endfor
+.endif
+
 # SID generates intermediates which are unused in some alts
 .if ${CC:T:Mgcc*}
 .for src in ${SRC:Msrc/libre/dialect/${dialect}/parser.c}

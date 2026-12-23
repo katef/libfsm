@@ -51,9 +51,11 @@ UBSAN ?= 1
 .if ${CC:T:Mgcc*} || ${CC:T:Mclang*}
 CFLAGS += -Wmissing-prototypes
 CFLAGS += -Wmissing-declarations
-# -Wextra -Wshadow -Wmissing-prototypes -Wstrict-prototypes -Wold-style-definition
-# -Wwrite-strings -Wundef -Wformat=2 -Wconversion -Wpointer-arith
-# -Wcast-qual -Wvla -Wredundant-decls -Wimplicit-fallthrough
+CFLAGS += -Wstrict-prototypes -Wold-style-definition
+CFLAGS += -Wvla
+CFLAGS += -Wredundant-decls
+CFLAGS += -Wpointer-arith
+# TODO: -Wconversion -Wimplicit-fallthrough -Wwrite-strings -Wformat=2 -Wextra -Wshadow -Wundef
 .endif
 .if ${CC:T:Mclang*}
 #CFLAGS += -Wcomma -Wunreachable-code -Wconditional-uninitialized

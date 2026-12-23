@@ -18,6 +18,7 @@
 #include <fsm/capture.h>
 #include <fsm/pred.h>
 
+#include <adt/alloc.h>
 #include <adt/common.h>
 #include <adt/hash.h>
 #include <adt/stateset.h>

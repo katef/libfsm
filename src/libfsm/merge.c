@@ -19,6 +19,7 @@
 #include <fsm/bool.h>
 #include <fsm/capture.h>
 
+#include <adt/alloc.h>
 #include <adt/set.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>

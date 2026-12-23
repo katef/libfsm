@@ -16,6 +16,7 @@
 #include <fsm/transform.h>
 #include <fsm/walk.h>
 
+#include <adt/alloc.h>
 #include <adt/common.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>

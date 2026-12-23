@@ -16,6 +16,7 @@
 #include <fsm/alloc.h>
 #include <fsm/capture.h>
 
+#include <adt/alloc.h>
 #include <adt/common.h>
 #include <adt/edgeset.h>
 #include <adt/hash.h>

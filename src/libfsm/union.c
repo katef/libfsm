@@ -24,6 +24,7 @@
 
 #include "internal.h"
 
+#include <adt/alloc.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>
 

@@ -18,6 +18,7 @@
 #include <fsm/pred.h>
 #include <fsm/print.h>
 
+#include <adt/alloc.h>
 #include <adt/common.h>
 #include <adt/edgeset.h>
 #include <adt/hash.h>

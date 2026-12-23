@@ -18,7 +18,6 @@ CFLAGS.${src} += -D LX_HEADER='"lexer.h"'
 DFLAGS.${src} += -D LX_HEADER='"lexer.h"'
 .endfor
 
-
 .if ${CC:T:Mgcc*} || ${CC:T:Mclang*}
 .for src in ${SRC:Msrc/lx/*.c}
 CFLAGS.${src} += -pthread
@@ -37,6 +36,11 @@ PROG += lx
 .for src in ${SRC:Msrc/lx/parser.c}
 ${src}: src/lx/lexer.h
 .endfor
+
+# SID generates prototypes in the .c file that match the header
+.if ${CC:T:Mgcc*} || ${CC:T:Mclang*}
+CFLAGS.src/lx/parser.c += -Wno-redundant-decls
+.endif
 
 .for lib in ${LIB:Mlibre} ${LIB:Mlibfsm}
 ${BUILD}/bin/lx: ${BUILD}/lib/${lib:R}.a

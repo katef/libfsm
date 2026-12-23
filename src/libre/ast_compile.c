@@ -23,6 +23,7 @@
 
 #include <re/re.h>
 
+#include <adt/alloc.h>
 #include <adt/stateset.h>
 
 #include "class.h"

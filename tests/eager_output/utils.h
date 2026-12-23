@@ -35,7 +35,4 @@ struct cb_info {
 void
 dump(const struct fsm *fsm);
 
-void
-append_eager_output_cb(fsm_end_id_t id, void *opaque);
-
 #endif

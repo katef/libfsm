@@ -26,11 +26,6 @@ struct state_info {
 	fsm_end_id_t ids[2];
 };
 
-/* use fsm_increndids to change the endids before a union/intersection */
-
-void
-fsm_increndids(struct fsm * fsm, int delta);
-
 /* test that we can increment endids */
 int main(void)
 {
@@ -56,6 +51,7 @@ int main(void)
 		assert(fsm != NULL);
 	}
 
+	/* use fsm_increndids to change the endids before a union/intersection */
 	fsm_increndids(fsm, 10); // now endids are 11 and 12
 
 	ret = fsm_determinise(fsm);

@@ -23,6 +23,7 @@
 
 #include <print/esc.h>
 
+#include <adt/alloc.h>
 #include <adt/set.h>
 #include <adt/bitmap.h>
 #include <adt/stateset.h>

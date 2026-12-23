@@ -15,6 +15,7 @@
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 
+#include <adt/alloc.h>
 #include <adt/queue.h>
 #include <adt/set.h>
 #include <adt/stateset.h>
