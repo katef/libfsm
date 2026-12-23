@@ -32,6 +32,7 @@ CFLAGS.${src} += -Wno-unused-function
 .for src in ${SRC:Msrc/adt/siphash.c}
 CFLAGS.${src} += -Wno-missing-prototypes
 CFLAGS.${src} += -Wno-missing-declarations
+CFLAGS.${src} += -Wno-implicit-fallthrough
 .endfor
 .endif
 
