@@ -117,7 +117,7 @@ print_asm_amd64(FILE *f,
 
 	const struct dfavm_op_ir *op;
 
-	char *comment;
+	const char *comment;
 	const char *sigil;
 
 #if defined(__MACH__)
