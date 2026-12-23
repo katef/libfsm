@@ -67,9 +67,6 @@ static int clock_gettime(int clk_id, struct timespec *ts)
 }
 #endif /* defined(__APPLE__) && defined(__MACH__) && !defined(MACOS_HAS_CLOCK_GETITME) */
 
-extern int optind;
-extern char *optarg;
-
 #define OP_ARITY 0x1
 
 enum op {
