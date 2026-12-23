@@ -7,17 +7,13 @@
 #include <assert.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <limits.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
-#include <fsm/bool.h>
 #include <fsm/pred.h>
 #include <fsm/query.h>
 #include <fsm/transform.h>
 #include <fsm/walk.h>
-
-#include <adt/set.h>
 
 #include "internal.h"
 #include "walk2.h"

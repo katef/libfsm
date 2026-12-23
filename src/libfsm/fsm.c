@@ -8,17 +8,14 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdint.h>
-#include <stdlib.h>
 #include <errno.h>
 
 #include <fsm/alloc.h>
 #include <fsm/fsm.h>
 #include <fsm/endid.h>
 #include <fsm/eager.h>
-#include <fsm/pred.h>
 
 #include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 

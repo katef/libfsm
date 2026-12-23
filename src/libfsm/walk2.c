@@ -6,22 +6,18 @@
 
 #include <assert.h>
 #include <stddef.h>
-#include <stdlib.h>
 #include <stdint.h>
-#include <string.h>
 #include <limits.h>
 #include <stdio.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
-#include <fsm/bool.h>
 #include <fsm/endid.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 
 #include <adt/alloc.h>
 #include <adt/set.h>
-#include <adt/stateset.h>
 #include <adt/edgeset.h>
 #include <adt/tupleset.h>
 

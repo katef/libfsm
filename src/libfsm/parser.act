@@ -40,8 +40,6 @@
 	#include <adt/common.h>
 	#include <adt/xalloc.h>
 
-	#include "internal.h"
-
 	#include "lexer.h"
 	#include "parser.h"
 

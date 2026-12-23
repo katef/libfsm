@@ -7,10 +7,8 @@
 #include <ctype.h>
 #include <assert.h>
 #include <limits.h>
-#include <stdlib.h>
 #include <stdio.h>
 
-#include <fsm/fsm.h>
 #include <fsm/options.h>
 
 #include <print/esc.h>

@@ -6,20 +6,12 @@
 
 #include <assert.h>
 #include <stdlib.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
 
-#include <fsm/alloc.h>
 #include <fsm/fsm.h>
-#include <fsm/pred.h>
-#include <fsm/walk.h>
 
 #include <adt/alloc.h>
 #include <adt/queue.h>
-#include <adt/set.h>
 #include <adt/stateset.h>
-#include <adt/edgeset.h>
 
 #include "internal.h"
 

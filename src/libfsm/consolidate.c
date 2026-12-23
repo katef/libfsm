@@ -7,7 +7,6 @@
 /* fsm consolidate -> take an FSM and a mapping, produce a new FSM with combined states */
 
 #include <assert.h>
-#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -15,12 +14,9 @@
 #include <fsm/fsm.h>
 #include <fsm/eager.h>
 #include <fsm/endid.h>
-#include <fsm/capture.h>
 #include <fsm/pred.h>
-#include <fsm/walk.h>
 
 #include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>
 

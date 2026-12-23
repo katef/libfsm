@@ -5,10 +5,8 @@
  */
 
 #include <assert.h>
-#include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
-#include <stdlib.h>
 #include <limits.h>
 
 #include <fsm/fsm.h>
@@ -24,7 +22,6 @@
 #include <print/esc.h>
 
 #include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/bitmap.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>

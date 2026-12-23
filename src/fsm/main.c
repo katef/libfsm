@@ -38,8 +38,6 @@
 
 #include "libfsm/internal.h" /* XXX */
 
-#include "wordgen.h"
-
 #if defined(__APPLE__) && defined(__MACH__) && defined(MACOS_HAS_NO_CLOCK_GETITME)
 #include <mach/clock.h>
 #include <mach/mach.h>

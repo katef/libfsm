@@ -6,17 +6,14 @@
 
 #include <assert.h>
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-#include <limits.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
 #include <fsm/endid.h>
 #include <fsm/eager.h>
-#include <fsm/capture.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
 #include <fsm/options.h>

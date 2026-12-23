@@ -7,8 +7,6 @@
 #include <assert.h>
 #include <stdlib.h>
 
-#include <adt/set.h>
-
 typedef int item_t;
 
 #include "set.inc"

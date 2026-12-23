@@ -6,7 +6,6 @@
 
 #include <assert.h>
 #include <stdint.h>
-#include <stdlib.h>
 #include <limits.h>
 #include <errno.h>
 #include <stdio.h>
@@ -23,7 +22,6 @@
 
 #include <adt/alloc.h>
 #include <adt/bitmap.h>
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 

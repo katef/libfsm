@@ -6,7 +6,6 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <string.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <limits.h>
@@ -17,7 +16,6 @@
 #include <adt/bitmap.h>
 
 #include <re/re.h>
-#include <re/literal.h>
 
 #include "class.h"
 #include "ast.h"

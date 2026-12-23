@@ -6,8 +6,6 @@
 
 #include <ctype.h>
 #include <assert.h>
-#include <limits.h>
-#include <stdlib.h>
 #include <stdio.h>
 
 #include <print/esc.h>

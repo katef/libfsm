@@ -14,7 +14,6 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <ctype.h>
 
 #include <fsm/fsm.h>
 #include <fsm/endid.h>
@@ -39,7 +38,6 @@
 #include <adt/xalloc.h>
 
 #include "libfsm/internal.h" /* XXX */
-#include "libre/class.h" /* XXX */
 #include "libre/ast.h" /* XXX */
 #include "libre/ast_new_from_fsm.h" /* XXX */
 #include "libre/print.h" /* XXX */

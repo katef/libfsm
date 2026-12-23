@@ -16,7 +16,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
-#include <time.h>
 
 #include <fsm/fsm.h>
 #include <fsm/eager.h>
@@ -25,18 +24,14 @@
 #include <fsm/pred.h>
 #include <fsm/print.h>
 #include <fsm/query.h>
-#include <fsm/cost.h>
 #include <fsm/options.h>
 #include <fsm/transform.h>
-
-#include <re/re.h>
 
 #include "parser.h"
 
 #include "libfsm/internal.h" /* XXX */
 
 #include "print.h"
-#include "ast.h"
 #include "tokens.h"
 
 enum api_tokbuf  api_tokbuf;

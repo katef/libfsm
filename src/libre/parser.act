@@ -24,18 +24,15 @@
 	#include <assert.h>
 	#include <limits.h>
 	#include <string.h>
-	#include <stdint.h>
 	#include <stdlib.h>
 	#include <stdio.h>
 	#include <errno.h>
 	#include <ctype.h>
 
 	#include <re/re.h>
-	#include <adt/common.h>
 
 	#include "libre/class.h"
 	#include "libre/class_lookup.h"
-	#include "libre/ast.h"
 
 	#ifndef DIALECT
 	#error DIALECT required
@@ -81,7 +78,6 @@
 	#include "lexer.h"
 
 	#include "../comp.h"
-	#include "../../class.h"
 
 	typedef char     t_char;
 	typedef unsigned t_unsigned;

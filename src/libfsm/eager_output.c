@@ -7,22 +7,17 @@
 #include <assert.h>
 #include <stdbool.h>
 #include <stdio.h>
-#include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <inttypes.h>
 
 #include <fsm/fsm.h>
 #include <fsm/eager.h>
 #include <fsm/endid.h>
 #include <fsm/pred.h>
-#include <fsm/print.h>
 
 #include <adt/alloc.h>
 #include <adt/common.h>
-#include <adt/edgeset.h>
 #include <adt/hash.h>
-#include <adt/stateset.h>
 
 #include "internal.h"
 

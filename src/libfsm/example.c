@@ -7,7 +7,6 @@
 #include <assert.h>
 #include <ctype.h>
 #include <limits.h>
-#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <errno.h>

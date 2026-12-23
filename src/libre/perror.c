@@ -6,8 +6,6 @@
 
 #include <assert.h>
 #include <limits.h>
-#include <string.h>
-#include <stdlib.h>
 #include <stdio.h>
 
 #include <re/re.h>

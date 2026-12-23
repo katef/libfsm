@@ -6,14 +6,11 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <stdint.h>
 #include <limits.h>
 #include <string.h>
-#include <errno.h>
 
 #include <fsm/fsm.h>
-#include <fsm/alloc.h>
 #include <fsm/capture.h>
 
 #include <adt/alloc.h>

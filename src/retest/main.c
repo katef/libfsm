@@ -26,21 +26,13 @@
 
 #include <fsm/alloc.h>
 #include <fsm/fsm.h>
-#include <fsm/eager.h>
-#include <fsm/endid.h>
 #include <fsm/exec.h>
-#include <fsm/bool.h>
-#include <fsm/pred.h>
-#include <fsm/print.h>
 #include <fsm/options.h>
 #include <fsm/transform.h>
-#include <fsm/vm.h>
 
 #include <re/re.h>
 
-#include "libfsm/internal.h" /* XXX */
 #include "libre/class.h" /* XXX */
-#include "libre/ast.h" /* XXX */
 
 #include "runner.h"
 

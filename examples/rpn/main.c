@@ -16,7 +16,6 @@
 int stack[20];
 unsigned int n;
 
-
 static int
 pop(void)
 {

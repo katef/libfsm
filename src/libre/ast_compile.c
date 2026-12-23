@@ -5,12 +5,9 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
 #include <string.h>
 #include <stdint.h>
-#include <stdlib.h>
 #include <stdio.h>
-#include <errno.h>
 #include <ctype.h>
 
 #include <fsm/fsm.h>
@@ -26,7 +23,6 @@
 #include <adt/alloc.h>
 #include <adt/stateset.h>
 
-#include "class.h"
 #include "ast.h"
 #include "ast_compile.h"
 

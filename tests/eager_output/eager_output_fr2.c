@@ -1,8 +1,5 @@
-#include <assert.h>
 #include <stdbool.h>
 #include <stdio.h>
-
-#include <re/re.h>
 
 #include <fsm/fsm.h>
 #include <fsm/endid.h>

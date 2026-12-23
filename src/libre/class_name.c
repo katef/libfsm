@@ -1,7 +1,6 @@
 /* generated */
 
 #include <assert.h>
-#include <stddef.h>
 
 #include "class.h"
 

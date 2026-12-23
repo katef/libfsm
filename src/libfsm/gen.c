@@ -5,10 +5,8 @@
  */
 
 #include <stdlib.h>
-#include <stddef.h>
 #include <stdbool.h>
 #include <stdint.h>
-#include <string.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
@@ -19,7 +17,6 @@
 #include <adt/alloc.h>
 #include <adt/common.h>
 #include <adt/edgeset.h>
-#include <adt/stateset.h>
 
 #include <stdio.h>
 #include <print/esc.h>

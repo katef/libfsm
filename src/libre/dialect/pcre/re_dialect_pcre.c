@@ -6,7 +6,6 @@
 
 #include <assert.h>
 #include <string.h>
-#include <stddef.h>
 
 #include "../../class.h"
 #include "../../class_lookup.h"

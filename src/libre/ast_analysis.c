@@ -5,18 +5,14 @@
  */
 
 #include <assert.h>
-#include <string.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 
 #include <re/re.h>
 
-#include "class.h"
 #include "ast.h"
 #include "ast_analysis.h"
-
-#include <adt/common.h>
 
 #define LOG_ANALYSIS 0
 #define LOG_FIRST_ANALYSIS (0 + LOG_ANALYSIS)

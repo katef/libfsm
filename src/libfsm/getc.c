@@ -5,14 +5,10 @@
  */
 
 #include <assert.h>
-#include <string.h>
 #include <stdio.h>
-#include <errno.h>
 
 #include <fsm/fsm.h>
 #include <fsm/exec.h>
-
-#include <adt/set.h>
 
 int
 fsm_sgetc(void *opaque)

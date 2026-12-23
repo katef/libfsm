@@ -8,8 +8,6 @@
 #include <string.h>
 #include <stdio.h>
 
-#include <adt/set.h>
-
 #include <fsm/fsm.h>
 #include <fsm/endid.h>
 #include <fsm/pred.h>

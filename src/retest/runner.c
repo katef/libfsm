@@ -12,7 +12,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/param.h>
 
 #include <assert.h>
 
@@ -22,7 +21,6 @@
 #include <fsm/fsm.h>
 #include <fsm/eager.h>
 #include <fsm/endid.h>
-#include <fsm/exec.h>
 #include <fsm/options.h>
 #include <fsm/print.h>
 

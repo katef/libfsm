@@ -13,10 +13,7 @@
 
 #include <fsm/fsm.h>
 #include <fsm/endid.h>
-#include <fsm/eager.h>
 #include <fsm/bool.h>
-#include <fsm/print.h>
-#include <fsm/options.h>
 #include <fsm/transform.h>
 #include <fsm/walk.h>
 

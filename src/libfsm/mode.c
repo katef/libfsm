@@ -10,8 +10,6 @@
 
 #include <fsm/fsm.h>
 
-#include <adt/set.h>
-#include <adt/stateset.h>
 #include <adt/edgeset.h>
 #include <adt/u64bitset.h>
 

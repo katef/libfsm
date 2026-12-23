@@ -6,8 +6,6 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <stdint.h>
-#include <string.h>
 #include <stdlib.h>
 #include <inttypes.h>
 #include <limits.h>
@@ -19,8 +17,6 @@
 
 #include <re/re.h>
 
-#include "../class.h"
-#include "../class_lookup.h"
 #include "../ast.h"
 #include "../print.h"
 

@@ -4,7 +4,6 @@
  * See LICENCE for the full copyright terms.
  */
 
-#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
@@ -15,14 +14,9 @@
 #include <fsm/fsm.h>
 #include <fsm/eager.h>
 #include <fsm/endid.h>
-#include <fsm/capture.h>
 #include <fsm/pred.h>
-#include <fsm/walk.h>
 
-#include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/edgeset.h>
-#include <adt/stateset.h>
 #include <adt/u64bitset.h>
 
 #include <assert.h>

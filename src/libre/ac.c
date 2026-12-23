@@ -5,12 +5,9 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-#include <limits.h>
 #include <stdio.h>
-#include <ctype.h>
 
 #include <print/esc.h>
 #include <fsm/options.h>

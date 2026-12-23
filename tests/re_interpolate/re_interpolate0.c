@@ -9,7 +9,6 @@
 #include <string.h>
 #include <stdio.h>
 
-#include <re/re.h>
 #include <re/groups.h>
 
 static unsigned failed;

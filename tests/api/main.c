@@ -1,9 +1,7 @@
 #include <assert.h>
 #include <stddef.h>
-#include <string.h>
 
 #include <fsm/fsm.h>
-#include <fsm/bool.h>
 #include <fsm/exec.h>
 
 int fsm(struct fsm *fsm, fsm_state_t *x, fsm_state_t *y);

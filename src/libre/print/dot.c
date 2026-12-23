@@ -6,15 +6,12 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <stdint.h>
-#include <ctype.h>
 #include <inttypes.h>
 
 #include <re/re.h>
 
 #include <print/esc.h>
 
-#include "../class.h"
 #include "../ast.h"
 #include "../print.h"
 

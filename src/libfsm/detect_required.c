@@ -5,13 +5,11 @@
  */
 
 #include <assert.h>
-#include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
 #include <limits.h>
-#include <ctype.h>
 
 #include <fsm/fsm.h>
 #include <fsm/walk.h>
@@ -22,7 +20,6 @@
 #include <adt/alloc.h>
 #include <adt/bitmap.h>
 #include <adt/edgeset.h>
-#include <adt/u64bitset.h>
 
 #include "internal.h"
 

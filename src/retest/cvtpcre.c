@@ -6,7 +6,6 @@
 #include <assert.h>
 #include <ctype.h>
 #include <errno.h>
-#include <getopt.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,7 +13,6 @@
 
 #include <fsm/fsm.h>
 #include <fsm/exec.h>
-#include <fsm/options.h>
 
 #include <re/re.h>
 

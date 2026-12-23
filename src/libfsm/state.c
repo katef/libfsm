@@ -6,7 +6,6 @@
 
 #include <assert.h>
 #include <stdbool.h>
-#include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -17,7 +16,6 @@
 #include <fsm/eager.h>
 
 #include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 

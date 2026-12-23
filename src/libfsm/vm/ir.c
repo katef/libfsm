@@ -6,11 +6,8 @@
 
 #include <assert.h>
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdlib.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <errno.h>
 #include <ctype.h>
 #include <inttypes.h>
 #include <limits.h>

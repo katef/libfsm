@@ -9,12 +9,8 @@
 #include <limits.h>
 #include <ctype.h>
 
-#include <adt/set.h>
-
 #include <fsm/fsm.h>
 #include <fsm/cost.h>
-
-#include "../internal.h"
 
 static int
 isother(int c)

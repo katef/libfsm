@@ -16,10 +16,8 @@
 #include <fsm/query.h>
 #include <fsm/walk.h>
 
-#include <adt/set.h>
 #include <adt/priq.h>
 #include <adt/path.h>
-#include <adt/stateset.h>
 #include <adt/edgeset.h>
 #include <adt/u64bitset.h>
 

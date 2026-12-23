@@ -8,14 +8,12 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <errno.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
 #include <fsm/transform.h>
 
 #include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>
 #include <adt/queue.h>

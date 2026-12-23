@@ -4,12 +4,9 @@
  * See LICENCE for the full copyright terms.
  */
 
-#include <assert.h>
 #include <string.h>
-#include <stdio.h>
 #include <stdint.h>
 
-#include <adt/alloc.h>
 #include <adt/hashrec.h>
 
 /* XXX: cheesing around uint8_t here */

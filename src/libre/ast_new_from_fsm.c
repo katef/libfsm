@@ -1,11 +1,9 @@
 #include <stdlib.h>
-#include <string.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <assert.h>
 
 #include <fsm/fsm.h>
-#include <fsm/options.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 

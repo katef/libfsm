@@ -5,15 +5,12 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <inttypes.h>
 
 #include <re/re.h>
 
-#include "../class.h"
 #include "../ast.h"
 #include "../print.h"
 

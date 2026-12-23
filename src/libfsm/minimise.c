@@ -6,7 +6,6 @@
 
 #include <assert.h>
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -19,20 +18,17 @@
 #include <fsm/pred.h>
 #include <fsm/transform.h>
 #include <fsm/walk.h>
-#include <fsm/alloc.h>
 
 #include <adt/common.h>
 #include <adt/alloc.h>
 #include <adt/edgeset.h>
 #include <adt/pv.h>
-#include <adt/set.h>
 #include <adt/u64bitset.h>
 #include <adt/hash.h>
 
 #include "internal.h"
 #include "capture.h"
 #include "eager_output.h"
-#include "endids.h"
 
 #define LOG_MAPPINGS 0
 #define LOG_STEPS 0
@@ -41,10 +37,11 @@
 #define LOG_PARTITIONS 0
 
 #include "minimise_internal.h"
-#include "minimise_test_oracle.h"
 
 #if EXPENSIVE_CHECKS
 #include <fsm/print.h>
+
+#include "minimise_test_oracle.h"
 
 static void
 check_done_ec_offset(const struct min_env *env);

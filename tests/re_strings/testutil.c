@@ -1,15 +1,11 @@
 #include <assert.h>
 #include <stdbool.h>
 #include <stdlib.h>
-#include <stdint.h>
-#include <stdio.h>
 
 #include <fsm/fsm.h>
 #include <fsm/endid.h>
 #include <fsm/exec.h>
-#include <fsm/options.h>
 
-#include <re/re.h>
 #include <re/strings.h>
 
 #include "testutil.h"

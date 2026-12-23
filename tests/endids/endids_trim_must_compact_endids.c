@@ -1,14 +1,10 @@
 #include <stdlib.h>
-#include <stdio.h>
 
 #include <assert.h>
 
 #include <fsm/fsm.h>
-#include <fsm/eager.h>
 #include <fsm/endid.h>
 #include <fsm/exec.h>
-#include <fsm/print.h>
-#include <fsm/query.h>
 #include <fsm/transform.h>
 
 /* Regression: When fsm_trim called fsm_compact_states it previously

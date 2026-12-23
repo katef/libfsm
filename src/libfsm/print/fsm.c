@@ -25,7 +25,6 @@
 
 #include <adt/alloc.h>
 #include <adt/bitmap.h>
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 #include <adt/u64bitset.h>

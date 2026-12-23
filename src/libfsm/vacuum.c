@@ -8,7 +8,6 @@
 #include <stdlib.h>
 
 #include <fsm/fsm.h>
-#include <fsm/alloc.h>
 
 #include <adt/alloc.h>
 

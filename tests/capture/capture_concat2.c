@@ -6,13 +6,9 @@
 
 #include <assert.h>
 #include <stdlib.h>
-#include <string.h>
 #include <stdio.h>
 
 #include <fsm/fsm.h>
-#include <fsm/eager.h>
-#include <fsm/endid.h>
-#include <fsm/bool.h>
 #include <fsm/capture.h>
 #include <fsm/exec.h>
 #include <fsm/ops.h>

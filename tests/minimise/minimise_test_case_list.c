@@ -7,7 +7,6 @@
 #include <fsm/fsm.h>
 #include <fsm/eager.h>
 #include <fsm/endid.h>
-#include <fsm/options.h>
 #include <fsm/print.h>
 #include <fsm/transform.h>
 

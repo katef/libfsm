@@ -6,7 +6,6 @@
 
 #include <assert.h>
 #include <stdbool.h>
-#include <string.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <errno.h>
@@ -19,8 +18,6 @@
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 
-#include <adt/set.h>
-#include <adt/stateset.h>
 #include <adt/edgeset.h>
 
 #include "internal.h"
