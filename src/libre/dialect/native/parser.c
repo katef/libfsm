@@ -275,7 +275,7 @@
 /* BEGINNING OF FUNCTION DECLARATIONS */
 
 static void p_expr_C_Ccharacter_Hclass_C_Crange_Hendpoint_C_Crange_Hendpoint_Hliteral(flags, lex_state, act_state, err, t_endpoint *, t_pos *, t_pos *);
-static void p_265(flags, lex_state, act_state, err, t_pos *, t_unsigned *, t_ast__count *);
+static void p_267(flags, lex_state, act_state, err, t_pos *, t_unsigned *, t_ast__count *);
 static void p_expr_C_Ccharacter_Hclass_C_Clist_Hof_Hclass_Hterms(flags, lex_state, act_state, err, t_ast__expr);
 static void p_154(flags, lex_state, act_state, err);
 static void p_expr_C_Clist_Hof_Hpieces(flags, lex_state, act_state, err, t_ast__expr);
@@ -293,9 +293,9 @@ static void p_expr_C_Ccharacter_Hclass_C_Crange_Hendpoint(flags, lex_state, act_
 static void p_expr_C_Clist_Hof_Halts(flags, lex_state, act_state, err, t_ast__expr);
 static void p_expr_C_Cpiece_C_Ccount(flags, lex_state, act_state, err, t_ast__count *);
 static void p_expr_C_Cpiece_C_Catom(flags, lex_state, act_state, err, t_ast__expr *);
-static void p_246(flags, lex_state, act_state, err, t_ast__class__id *, t_pos *, t_ast__expr *);
+static void p_248(flags, lex_state, act_state, err, t_ast__class__id *, t_pos *, t_ast__expr *);
 static void p_expr_C_Calt(flags, lex_state, act_state, err, t_ast__expr *);
-static void p_250(flags, lex_state, act_state, err, t_char *, t_pos *, t_ast__expr *);
+static void p_252(flags, lex_state, act_state, err, t_char *, t_pos *, t_ast__expr *);
 
 /* BEGINNING OF STATIC VARIABLES */
 
@@ -515,7 +515,7 @@ ZL0:;
 }
 
 static void
-p_265(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZI263, t_unsigned *ZIm, t_ast__count *ZOc)
+p_267(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZI265, t_unsigned *ZIm, t_ast__count *ZOc)
 {
 	t_ast__count ZIc;
 
@@ -543,7 +543,7 @@ p_265(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZI2
 			{
 #line 774 "src/libre/parser.act"
 
-		mark(&act_state->countstart, &(*ZI263));
+		mark(&act_state->countstart, &(*ZI265));
 		mark(&act_state->countend,   &(ZIend));
 	
 #line 550 "src/libre/dialect/native/parser.c"
@@ -558,7 +558,7 @@ p_265(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZI2
 			err->m = (*ZIm);
 			err->n = (*ZIm);
 
-			mark(&act_state->countstart, &(*ZI263));
+			mark(&act_state->countstart, &(*ZI265));
 			mark(&act_state->countend,   &(ZIend));
 
 			goto ZL1;
@@ -634,7 +634,7 @@ p_265(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZI2
 			{
 #line 774 "src/libre/parser.act"
 
-		mark(&act_state->countstart, &(*ZI263));
+		mark(&act_state->countstart, &(*ZI265));
 		mark(&act_state->countend,   &(ZIend));
 	
 #line 641 "src/libre/dialect/native/parser.c"
@@ -649,7 +649,7 @@ p_265(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZI2
 			err->m = (*ZIm);
 			err->n = (ZIn);
 
-			mark(&act_state->countstart, &(*ZI263));
+			mark(&act_state->countstart, &(*ZI265));
 			mark(&act_state->countend,   &(ZIend));
 
 			goto ZL1;
@@ -692,7 +692,7 @@ ZL2_expr_C_Ccharacter_Hclass_C_Clist_Hof_Hclass_Hterms:;
 			}
 			/* BEGINNING OF ACTION: ast-add-alt */
 			{
-#line 1043 "src/libre/parser.act"
+#line 1051 "src/libre/parser.act"
 
 		if (!ast_add_expr_alt((ZIclass), (ZInode))) {
 			goto ZL1;
@@ -791,7 +791,7 @@ ZL2_expr_C_Clist_Hof_Hpieces:;
 		}
 		/* BEGINNING OF ACTION: ast-add-concat */
 		{
-#line 1037 "src/libre/parser.act"
+#line 1045 "src/libre/parser.act"
 
 		if (!ast_add_expr_concat((ZIcat), (ZIa))) {
 			goto ZL1;
@@ -800,7 +800,7 @@ ZL2_expr_C_Clist_Hof_Hpieces:;
 #line 801 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: ast-add-concat */
-		/* BEGINNING OF INLINE: 223 */
+		/* BEGINNING OF INLINE: 225 */
 		{
 			switch (CURRENT_TERMINAL) {
 			case (TOK_ANY): case (TOK_START): case (TOK_END): case (TOK_OPENSUB):
@@ -816,7 +816,7 @@ ZL2_expr_C_Clist_Hof_Hpieces:;
 				break;
 			}
 		}
-		/* END OF INLINE: 223 */
+		/* END OF INLINE: 225 */
 	}
 	return;
 ZL1:;
@@ -1054,9 +1054,9 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 	switch (CURRENT_TERMINAL) {
 	case (TOK_CHAR):
 		{
-			t_char ZI259;
-			t_pos ZI260;
-			t_pos ZI261;
+			t_char ZI261;
+			t_pos ZI262;
+			t_pos ZI263;
 
 			/* BEGINNING OF EXTRACT: CHAR */
 			{
@@ -1065,19 +1065,19 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 		/* the first byte may be '\x00' */
 		assert(lex_state->buf.a[1] == '\0');
 
-		ZI260 = lex_state->lx.start;
-		ZI261   = lex_state->lx.end;
+		ZI262 = lex_state->lx.start;
+		ZI263   = lex_state->lx.end;
 
-		(void) ZI260;
-		(void) ZI261;
+		(void) ZI262;
+		(void) ZI263;
 
-		ZI259 = lex_state->buf.a[0];
+		ZI261 = lex_state->buf.a[0];
 	
 #line 1077 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF EXTRACT: CHAR */
 			ADVANCE_LEXER;
-			p_250 (flags, lex_state, act_state, err, &ZI259, &ZI260, &ZInode);
+			p_252 (flags, lex_state, act_state, err, &ZI261, &ZI262, &ZInode);
 			if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
 				RESTORE_LEXER;
 				goto ZL1;
@@ -1086,9 +1086,9 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 		break;
 	case (TOK_ESC):
 		{
-			t_char ZI247;
-			t_pos ZI248;
-			t_pos ZI249;
+			t_char ZI249;
+			t_pos ZI250;
+			t_pos ZI251;
 
 			/* BEGINNING OF EXTRACT: ESC */
 			{
@@ -1098,31 +1098,31 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 		assert(lex_state->buf.a[1] != '\0');
 		assert(lex_state->buf.a[2] == '\0');
 
-		ZI247 = lex_state->buf.a[1];
+		ZI249 = lex_state->buf.a[1];
 
-		switch (ZI247) {
-		case 'a': ZI247 = '\a'; break;
-		case 'b': ZI247 = '\b'; break;
-		case 'e': ZI247 = '\033'; break;
-		case 'f': ZI247 = '\f'; break;
-		case 'n': ZI247 = '\n'; break;
-		case 'r': ZI247 = '\r'; break;
-		case 't': ZI247 = '\t'; break;
-		case 'v': ZI247 = '\v'; break;
+		switch (ZI249) {
+		case 'a': ZI249 = '\a'; break;
+		case 'b': ZI249 = '\b'; break;
+		case 'e': ZI249 = '\033'; break;
+		case 'f': ZI249 = '\f'; break;
+		case 'n': ZI249 = '\n'; break;
+		case 'r': ZI249 = '\r'; break;
+		case 't': ZI249 = '\t'; break;
+		case 'v': ZI249 = '\v'; break;
 		default:             break;
 		}
 
-		ZI248 = lex_state->lx.start;
-		ZI249   = lex_state->lx.end;
+		ZI250 = lex_state->lx.start;
+		ZI251   = lex_state->lx.end;
 
-		(void) ZI248;
-		(void) ZI249;
+		(void) ZI250;
+		(void) ZI251;
 	
 #line 1122 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF EXTRACT: ESC */
 			ADVANCE_LEXER;
-			p_250 (flags, lex_state, act_state, err, &ZI247, &ZI248, &ZInode);
+			p_252 (flags, lex_state, act_state, err, &ZI249, &ZI250, &ZInode);
 			if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
 				RESTORE_LEXER;
 				goto ZL1;
@@ -1131,9 +1131,9 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 		break;
 	case (TOK_HEX):
 		{
-			t_char ZI255;
-			t_pos ZI256;
-			t_pos ZI257;
+			t_char ZI257;
+			t_pos ZI258;
+			t_pos ZI259;
 
 			/* BEGINNING OF EXTRACT: HEX */
 			{
@@ -1146,11 +1146,11 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 		assert(0 == strncmp(lex_state->buf.a, "\\x", 2));
 		assert(strlen(lex_state->buf.a) >= 2);  /* pcre allows \x without a suffix */
 
-		ZI256 = lex_state->lx.start;
-		ZI257   = lex_state->lx.end;
+		ZI258 = lex_state->lx.start;
+		ZI259   = lex_state->lx.end;
 
-		(void) ZI256;
-		(void) ZI257;
+		(void) ZI258;
+		(void) ZI259;
 
 		errno = 0;
 
@@ -1183,13 +1183,13 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 			goto ZL1;
 		}
 
-		ZI255 = (char) (unsigned char) u;
+		ZI257 = (char) (unsigned char) u;
 	
 #line 1189 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF EXTRACT: HEX */
 			ADVANCE_LEXER;
-			p_250 (flags, lex_state, act_state, err, &ZI255, &ZI256, &ZInode);
+			p_252 (flags, lex_state, act_state, err, &ZI257, &ZI258, &ZInode);
 			if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
 				RESTORE_LEXER;
 				goto ZL1;
@@ -1198,31 +1198,31 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 		break;
 	case (TOK_NAMED__CLASS):
 		{
-			t_ast__class__id ZI243;
-			t_pos ZI244;
-			t_pos ZI245;
+			t_ast__class__id ZI245;
+			t_pos ZI246;
+			t_pos ZI247;
 
 			/* BEGINNING OF EXTRACT: NAMED_CLASS */
 			{
 #line 644 "src/libre/parser.act"
 
-		ZI243 = DIALECT_CLASS(lex_state->buf.a);
-		if (ZI243 == NULL) {
+		ZI245 = DIALECT_CLASS(lex_state->buf.a);
+		if (ZI245 == NULL) {
 			/* syntax error -- unrecognized class */
 			goto ZL1;
 		}
 
-		ZI244 = lex_state->lx.start;
-		ZI245   = lex_state->lx.end;
+		ZI246 = lex_state->lx.start;
+		ZI247   = lex_state->lx.end;
 
-		(void) ZI244;
-		(void) ZI245;
+		(void) ZI246;
+		(void) ZI247;
 	
 #line 1222 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF EXTRACT: NAMED_CLASS */
 			ADVANCE_LEXER;
-			p_246 (flags, lex_state, act_state, err, &ZI243, &ZI244, &ZInode);
+			p_248 (flags, lex_state, act_state, err, &ZI245, &ZI246, &ZInode);
 			if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
 				RESTORE_LEXER;
 				goto ZL1;
@@ -1231,9 +1231,9 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 		break;
 	case (TOK_OCT):
 		{
-			t_char ZI251;
-			t_pos ZI252;
-			t_pos ZI253;
+			t_char ZI253;
+			t_pos ZI254;
+			t_pos ZI255;
 
 			/* BEGINNING OF EXTRACT: OCT */
 			{
@@ -1246,11 +1246,11 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 		assert(0 == strncmp(lex_state->buf.a, "\\", 1));
 		assert(strlen(lex_state->buf.a) >= 2);
 
-		ZI252 = lex_state->lx.start;
-		ZI253   = lex_state->lx.end;
+		ZI254 = lex_state->lx.start;
+		ZI255   = lex_state->lx.end;
 
-		(void) ZI252;
-		(void) ZI253;
+		(void) ZI254;
+		(void) ZI255;
 
 		errno = 0;
 
@@ -1278,13 +1278,13 @@ p_expr_C_Ccharacter_Hclass_C_Cclass_Hterm(flags flags, lex_state lex_state, act_
 			goto ZL1;
 		}
 
-		ZI251 = (char) (unsigned char) u;
+		ZI253 = (char) (unsigned char) u;
 	
 #line 1284 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF EXTRACT: OCT */
 			ADVANCE_LEXER;
-			p_250 (flags, lex_state, act_state, err, &ZI251, &ZI252, &ZInode);
+			p_252 (flags, lex_state, act_state, err, &ZI253, &ZI254, &ZInode);
 			if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
 				RESTORE_LEXER;
 				goto ZL1;
@@ -1467,7 +1467,7 @@ p_expr_C_Ccharacter_Hclass(flags flags, lex_state lex_state, act_state act_state
 					}
 					/* BEGINNING OF ACTION: ast-add-alt */
 					{
-#line 1043 "src/libre/parser.act"
+#line 1051 "src/libre/parser.act"
 
 		if (!ast_add_expr_alt((ZItmp), (ZInode1))) {
 			goto ZL1;
@@ -1516,7 +1516,7 @@ p_expr_C_Ccharacter_Hclass(flags flags, lex_state lex_state, act_state act_state
 					ZItmp = ZInode;
 					/* BEGINNING OF ACTION: ast-make-invert */
 					{
-#line 991 "src/libre/parser.act"
+#line 999 "src/libre/parser.act"
 
 		struct ast_expr *any;
 
@@ -1600,7 +1600,7 @@ p_expr_C_Ccharacter_Hclass(flags flags, lex_state lex_state, act_state act_state
 					ZItmp = ZInode;
 					/* BEGINNING OF ACTION: ast-make-invert */
 					{
-#line 991 "src/libre/parser.act"
+#line 999 "src/libre/parser.act"
 
 		struct ast_expr *any;
 
@@ -1657,7 +1657,7 @@ p_expr_C_Ccharacter_Hclass(flags flags, lex_state lex_state, act_state act_state
 					}
 					/* BEGINNING OF ACTION: ast-add-alt */
 					{
-#line 1043 "src/libre/parser.act"
+#line 1051 "src/libre/parser.act"
 
 		if (!ast_add_expr_alt((ZItmp), (ZInode1))) {
 			goto ZL1;
@@ -1752,7 +1752,7 @@ p_expr_C_Ccharacter_Hclass(flags flags, lex_state lex_state, act_state act_state
 					/* END OF ACTION: ast-make-literal */
 					/* BEGINNING OF ACTION: ast-add-alt */
 					{
-#line 1043 "src/libre/parser.act"
+#line 1051 "src/libre/parser.act"
 
 		if (!ast_add_expr_alt((ZItmp), (ZIrange))) {
 			goto ZL4;
@@ -1892,7 +1892,7 @@ p_180(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__exp
 						}
 						/* BEGINNING OF ACTION: ast-make-range */
 						{
-#line 1003 "src/libre/parser.act"
+#line 1011 "src/libre/parser.act"
 
 		unsigned char lower, upper;
 
@@ -1931,7 +1931,7 @@ p_180(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__exp
 			/* END OF INLINE: 182 */
 			/* BEGINNING OF ACTION: ast-add-alt */
 			{
-#line 1043 "src/libre/parser.act"
+#line 1051 "src/libre/parser.act"
 
 		if (!ast_add_expr_alt((*ZItmp), (ZInode1))) {
 			goto ZL1;
@@ -2036,17 +2036,31 @@ p_expr_C_Cpiece(flags flags, lex_state lex_state, act_state act_state, err err, 
 	}
 	{
 		t_ast__expr ZIe;
-		t_ast__count ZIc;
 
 		p_expr_C_Cpiece_C_Catom (flags, lex_state, act_state, err, &ZIe);
-		p_expr_C_Cpiece_C_Ccount (flags, lex_state, act_state, err, &ZIc);
-		if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
-			RESTORE_LEXER;
+		/* BEGINNING OF INLINE: 220 */
+		{
+			switch (CURRENT_TERMINAL) {
+			case (TOK_OPT): case (TOK_PLUS): case (TOK_STAR): case (TOK_OPENCOUNT):
+				{
+					t_ast__count ZIc;
+
+					p_expr_C_Cpiece_C_Ccount (flags, lex_state, act_state, err, &ZIc);
+					if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
+						RESTORE_LEXER;
+						goto ZL1;
+					}
+					/* BEGINNING OF ACTION: ast-make-piece */
+					{
+#line 897 "src/libre/parser.act"
+
+		/*
+		 * Applying a count to a start/end anchor is a syntax error.
+		 */
+		if ((ZIe)->type == AST_EXPR_ANCHOR) {
+			err->e = RE_EXEOF;
 			goto ZL1;
 		}
-		/* BEGINNING OF ACTION: ast-make-piece */
-		{
-#line 894 "src/libre/parser.act"
 
 		if ((ZIc).min == 0 && (ZIc).max == 0) {
 			(ZInode) = ast_make_expr_empty(act_state->poolp, *flags);
@@ -2060,9 +2074,22 @@ p_expr_C_Cpiece(flags flags, lex_state lex_state, act_state act_state, err err, 
 			goto ZL1;
 		}
 	
-#line 2064 "src/libre/dialect/native/parser.c"
+#line 2078 "src/libre/dialect/native/parser.c"
+					}
+					/* END OF ACTION: ast-make-piece */
+				}
+				break;
+			default:
+				{
+					ZInode = ZIe;
+				}
+				break;
+			case (ERROR_TERMINAL):
+				RESTORE_LEXER;
+				goto ZL1;
+			}
 		}
-		/* END OF ACTION: ast-make-piece */
+		/* END OF INLINE: 220 */
 	}
 	goto ZL0;
 ZL1:;
@@ -2091,7 +2118,7 @@ p_expr(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__ex
 			goto ZL1;
 		}
 	
-#line 2095 "src/libre/dialect/native/parser.c"
+#line 2122 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-alt */
 			p_expr_C_Clist_Hof_Halts (flags, lex_state, act_state, err, ZInode);
@@ -2112,7 +2139,7 @@ p_expr(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__ex
 			goto ZL1;
 		}
 	
-#line 2116 "src/libre/dialect/native/parser.c"
+#line 2143 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-empty */
 		}
@@ -2132,7 +2159,7 @@ ZL1:;
 		}
 		goto ZL2;
 	
-#line 2136 "src/libre/dialect/native/parser.c"
+#line 2163 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: err-expected-alts */
 		/* BEGINNING OF ACTION: ast-make-empty */
@@ -2144,7 +2171,7 @@ ZL1:;
 			goto ZL2;
 		}
 	
-#line 2148 "src/libre/dialect/native/parser.c"
+#line 2175 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: ast-make-empty */
 	}
@@ -2173,7 +2200,7 @@ p_195(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZIs
 			goto ZL1;
 		}
 	
-#line 2177 "src/libre/dialect/native/parser.c"
+#line 2204 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-literal */
 		}
@@ -2195,7 +2222,7 @@ p_195(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZIs
 		(ZIr).type = AST_ENDPOINT_LITERAL;
 		(ZIr).u.literal.c = (unsigned char) (*ZIcbrak);
 	
-#line 2199 "src/libre/dialect/native/parser.c"
+#line 2226 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-range-endpoint-literal */
 			/* BEGINNING OF EXTRACT: RANGE */
@@ -2210,7 +2237,7 @@ p_195(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZIs
 		(void) ZI197;
 		(void) ZI198;
 	
-#line 2214 "src/libre/dialect/native/parser.c"
+#line 2241 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF EXTRACT: RANGE */
 			ADVANCE_LEXER;
@@ -2226,12 +2253,12 @@ p_195(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZIs
 		(ZIlower).type = AST_ENDPOINT_LITERAL;
 		(ZIlower).u.literal.c = (unsigned char) (*ZIcbrak);
 	
-#line 2230 "src/libre/dialect/native/parser.c"
+#line 2257 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-range-endpoint-literal */
 			/* BEGINNING OF ACTION: ast-make-range */
 			{
-#line 1003 "src/libre/parser.act"
+#line 1011 "src/libre/parser.act"
 
 		unsigned char lower, upper;
 
@@ -2260,7 +2287,7 @@ p_195(flags flags, lex_state lex_state, act_state act_state, err err, t_pos *ZIs
 			goto ZL1;
 		}
 	
-#line 2264 "src/libre/dialect/native/parser.c"
+#line 2291 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-range */
 		}
@@ -2294,7 +2321,7 @@ p_re__native(flags flags, lex_state lex_state, act_state act_state, err err, t_a
 
 		(ZIid) = act_state->group_id++;
 	
-#line 2298 "src/libre/dialect/native/parser.c"
+#line 2325 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: make-group-id */
 		p_expr (flags, lex_state, act_state, err, &ZIe);
@@ -2304,17 +2331,17 @@ p_re__native(flags flags, lex_state lex_state, act_state act_state, err err, t_a
 		}
 		/* BEGINNING OF ACTION: ast-make-group */
 		{
-#line 908 "src/libre/parser.act"
+#line 916 "src/libre/parser.act"
 
 		(ZInode) = ast_make_expr_group(act_state->poolp, *flags, (ZIe), (ZIid));
 		if ((ZInode) == NULL) {
 			goto ZL1;
 		}
 	
-#line 2315 "src/libre/dialect/native/parser.c"
+#line 2342 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: ast-make-group */
-		/* BEGINNING OF INLINE: 231 */
+		/* BEGINNING OF INLINE: 233 */
 		{
 			{
 				switch (CURRENT_TERMINAL) {
@@ -2337,13 +2364,13 @@ p_re__native(flags flags, lex_state lex_state, act_state act_state, err err, t_a
 		}
 		goto ZL1;
 	
-#line 2341 "src/libre/dialect/native/parser.c"
+#line 2368 "src/libre/dialect/native/parser.c"
 				}
 				/* END OF ACTION: err-expected-eof */
 			}
 		ZL2:;
 		}
-		/* END OF INLINE: 231 */
+		/* END OF INLINE: 233 */
 	}
 	goto ZL0;
 ZL1:;
@@ -2418,16 +2445,16 @@ ZL2_expr_C_Clist_Hof_Halts:;
 		}
 		/* BEGINNING OF ACTION: ast-add-alt */
 		{
-#line 1043 "src/libre/parser.act"
+#line 1051 "src/libre/parser.act"
 
 		if (!ast_add_expr_alt((ZIalts), (ZIa))) {
 			goto ZL1;
 		}
 	
-#line 2428 "src/libre/dialect/native/parser.c"
+#line 2455 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: ast-add-alt */
-		/* BEGINNING OF INLINE: 229 */
+		/* BEGINNING OF INLINE: 231 */
 		{
 			switch (CURRENT_TERMINAL) {
 			case (TOK_ALT):
@@ -2442,7 +2469,7 @@ ZL2_expr_C_Clist_Hof_Halts:;
 				break;
 			}
 		}
-		/* END OF INLINE: 229 */
+		/* END OF INLINE: 231 */
 	}
 	return;
 ZL1:;
@@ -2456,7 +2483,7 @@ ZL1:;
 		}
 		goto ZL4;
 	
-#line 2460 "src/libre/dialect/native/parser.c"
+#line 2487 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: err-expected-alts */
 	}
@@ -2475,21 +2502,21 @@ p_expr_C_Cpiece_C_Ccount(flags flags, lex_state lex_state, act_state act_state, 
 	switch (CURRENT_TERMINAL) {
 	case (TOK_OPENCOUNT):
 		{
-			t_pos ZI263;
-			t_pos ZI264;
+			t_pos ZI265;
+			t_pos ZI266;
 			t_unsigned ZIm;
 
 			/* BEGINNING OF EXTRACT: OPENCOUNT */
 			{
 #line 367 "src/libre/parser.act"
 
-		ZI263 = lex_state->lx.start;
-		ZI264   = lex_state->lx.end;
+		ZI265 = lex_state->lx.start;
+		ZI266   = lex_state->lx.end;
 
-		(void) ZI263;
-		(void) ZI264;
+		(void) ZI265;
+		(void) ZI266;
 	
-#line 2493 "src/libre/dialect/native/parser.c"
+#line 2520 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF EXTRACT: OPENCOUNT */
 			ADVANCE_LEXER;
@@ -2517,7 +2544,7 @@ p_expr_C_Cpiece_C_Ccount(flags flags, lex_state lex_state, act_state act_state, 
 
 		ZIm = (unsigned int) u;
 	
-#line 2521 "src/libre/dialect/native/parser.c"
+#line 2548 "src/libre/dialect/native/parser.c"
 				}
 				/* END OF EXTRACT: COUNT */
 				break;
@@ -2525,7 +2552,7 @@ p_expr_C_Cpiece_C_Ccount(flags flags, lex_state lex_state, act_state act_state, 
 				goto ZL1;
 			}
 			ADVANCE_LEXER;
-			p_265 (flags, lex_state, act_state, err, &ZI263, &ZIm, &ZIc);
+			p_267 (flags, lex_state, act_state, err, &ZI265, &ZIm, &ZIc);
 			if ((CURRENT_TERMINAL) == (ERROR_TERMINAL)) {
 				RESTORE_LEXER;
 				goto ZL1;
@@ -2541,7 +2568,7 @@ p_expr_C_Cpiece_C_Ccount(flags flags, lex_state lex_state, act_state act_state, 
 
 		(ZIc) = ast_make_count(0, 1);
 	
-#line 2545 "src/libre/dialect/native/parser.c"
+#line 2572 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: count-zero-or-one */
 		}
@@ -2555,7 +2582,7 @@ p_expr_C_Cpiece_C_Ccount(flags flags, lex_state lex_state, act_state act_state, 
 
 		(ZIc) = ast_make_count(1, AST_COUNT_UNBOUNDED);
 	
-#line 2559 "src/libre/dialect/native/parser.c"
+#line 2586 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: count-one-or-more */
 		}
@@ -2569,26 +2596,15 @@ p_expr_C_Cpiece_C_Ccount(flags flags, lex_state lex_state, act_state act_state, 
 
 		(ZIc) = ast_make_count(0, AST_COUNT_UNBOUNDED);
 	
-#line 2573 "src/libre/dialect/native/parser.c"
+#line 2600 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: count-zero-or-more */
 		}
 		break;
-	default:
-		{
-			/* BEGINNING OF ACTION: count-one */
-			{
-#line 817 "src/libre/parser.act"
-
-		(ZIc) = ast_make_count(1, 1);
-	
-#line 2586 "src/libre/dialect/native/parser.c"
-			}
-			/* END OF ACTION: count-one */
-		}
-		break;
 	case (ERROR_TERMINAL):
 		return;
+	default:
+		goto ZL1;
 	}
 	goto ZL0;
 ZL1:;
@@ -2602,7 +2618,7 @@ ZL1:;
 		}
 		goto ZL2;
 	
-#line 2606 "src/libre/dialect/native/parser.c"
+#line 2622 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: err-expected-count */
 		/* BEGINNING OF ACTION: count-one */
@@ -2611,7 +2627,7 @@ ZL1:;
 
 		(ZIc) = ast_make_count(1, 1);
 	
-#line 2615 "src/libre/dialect/native/parser.c"
+#line 2631 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: count-one */
 	}
@@ -2641,19 +2657,19 @@ p_expr_C_Cpiece_C_Catom(flags flags, lex_state lex_state, act_state act_state, e
 		/* TODO: or the unicode equivalent */
 		(ZIa) = (*flags & RE_SINGLE) ? &class_any : &class_notnl;
 	
-#line 2645 "src/libre/dialect/native/parser.c"
+#line 2661 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: class-any */
 			/* BEGINNING OF ACTION: ast-make-named */
 			{
-#line 1030 "src/libre/parser.act"
+#line 1038 "src/libre/parser.act"
 
 		(ZIe) = ast_make_expr_named(act_state->poolp, *flags, (ZIa));
 		if ((ZIe) == NULL) {
 			goto ZL1;
 		}
 	
-#line 2657 "src/libre/dialect/native/parser.c"
+#line 2673 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-named */
 		}
@@ -2663,14 +2679,14 @@ p_expr_C_Cpiece_C_Catom(flags flags, lex_state lex_state, act_state act_state, e
 			ADVANCE_LEXER;
 			/* BEGINNING OF ACTION: ast-make-anchor-end */
 			{
-#line 939 "src/libre/parser.act"
+#line 947 "src/libre/parser.act"
 
 		(ZIe) = ast_make_expr_anchor(act_state->poolp, *flags, AST_ANCHOR_END);
 		if ((ZIe) == NULL) {
 			goto ZL1;
 		}
 	
-#line 2674 "src/libre/dialect/native/parser.c"
+#line 2690 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-anchor-end */
 		}
@@ -2687,7 +2703,7 @@ p_expr_C_Cpiece_C_Catom(flags flags, lex_state lex_state, act_state act_state, e
 
 		(ZIid) = act_state->group_id++;
 	
-#line 2691 "src/libre/dialect/native/parser.c"
+#line 2707 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: make-group-id */
 			p_expr (flags, lex_state, act_state, err, &ZIg);
@@ -2697,14 +2713,14 @@ p_expr_C_Cpiece_C_Catom(flags flags, lex_state lex_state, act_state act_state, e
 			}
 			/* BEGINNING OF ACTION: ast-make-group */
 			{
-#line 908 "src/libre/parser.act"
+#line 916 "src/libre/parser.act"
 
 		(ZIe) = ast_make_expr_group(act_state->poolp, *flags, (ZIg), (ZIid));
 		if ((ZIe) == NULL) {
 			goto ZL1;
 		}
 	
-#line 2708 "src/libre/dialect/native/parser.c"
+#line 2724 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-group */
 			switch (CURRENT_TERMINAL) {
@@ -2721,14 +2737,14 @@ p_expr_C_Cpiece_C_Catom(flags flags, lex_state lex_state, act_state act_state, e
 			ADVANCE_LEXER;
 			/* BEGINNING OF ACTION: ast-make-anchor-start */
 			{
-#line 932 "src/libre/parser.act"
+#line 940 "src/libre/parser.act"
 
 		(ZIe) = ast_make_expr_anchor(act_state->poolp, *flags, AST_ANCHOR_START);
 		if ((ZIe) == NULL) {
 			goto ZL1;
 		}
 	
-#line 2732 "src/libre/dialect/native/parser.c"
+#line 2748 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-anchor-start */
 		}
@@ -2768,7 +2784,7 @@ ZL1:;
 		}
 		goto ZL2;
 	
-#line 2772 "src/libre/dialect/native/parser.c"
+#line 2788 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: err-expected-atom */
 		/* BEGINNING OF ACTION: ast-make-empty */
@@ -2780,7 +2796,7 @@ ZL1:;
 			goto ZL2;
 		}
 	
-#line 2784 "src/libre/dialect/native/parser.c"
+#line 2800 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: ast-make-empty */
 	}
@@ -2793,7 +2809,7 @@ ZL0:;
 }
 
 static void
-p_246(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__class__id *ZI243, t_pos *ZI244, t_ast__expr *ZOnode)
+p_248(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__class__id *ZI245, t_pos *ZI246, t_ast__expr *ZOnode)
 {
 	t_ast__expr ZInode;
 
@@ -2802,14 +2818,14 @@ p_246(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__cla
 		{
 			/* BEGINNING OF ACTION: ast-make-named */
 			{
-#line 1030 "src/libre/parser.act"
+#line 1038 "src/libre/parser.act"
 
-		(ZInode) = ast_make_expr_named(act_state->poolp, *flags, (*ZI243));
+		(ZInode) = ast_make_expr_named(act_state->poolp, *flags, (*ZI245));
 		if ((ZInode) == NULL) {
 			goto ZL1;
 		}
 	
-#line 2813 "src/libre/dialect/native/parser.c"
+#line 2829 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-named */
 		}
@@ -2825,9 +2841,9 @@ p_246(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__cla
 #line 841 "src/libre/parser.act"
 
 		(ZIlower).type = AST_ENDPOINT_NAMED;
-		(ZIlower).u.named.class = (*ZI243);
+		(ZIlower).u.named.class = (*ZI245);
 	
-#line 2831 "src/libre/dialect/native/parser.c"
+#line 2847 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-range-endpoint-class */
 			p_154 (flags, lex_state, act_state, err);
@@ -2840,15 +2856,15 @@ p_246(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__cla
 			{
 #line 769 "src/libre/parser.act"
 
-		mark(&act_state->rangestart, &(*ZI244));
+		mark(&act_state->rangestart, &(*ZI246));
 		mark(&act_state->rangeend,   &(ZIend));
 	
-#line 2847 "src/libre/dialect/native/parser.c"
+#line 2863 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: mark-range */
 			/* BEGINNING OF ACTION: ast-make-range */
 			{
-#line 1003 "src/libre/parser.act"
+#line 1011 "src/libre/parser.act"
 
 		unsigned char lower, upper;
 
@@ -2877,7 +2893,7 @@ p_246(flags flags, lex_state lex_state, act_state act_state, err err, t_ast__cla
 			goto ZL1;
 		}
 	
-#line 2881 "src/libre/dialect/native/parser.c"
+#line 2897 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-range */
 		}
@@ -2911,7 +2927,7 @@ p_expr_C_Calt(flags flags, lex_state lex_state, act_state act_state, err err, t_
 			goto ZL1;
 		}
 	
-#line 2915 "src/libre/dialect/native/parser.c"
+#line 2931 "src/libre/dialect/native/parser.c"
 		}
 		/* END OF ACTION: ast-make-concat */
 		p_expr_C_Clist_Hof_Hpieces (flags, lex_state, act_state, err, ZInode);
@@ -2929,7 +2945,7 @@ ZL0:;
 }
 
 static void
-p_250(flags flags, lex_state lex_state, act_state act_state, err err, t_char *ZI247, t_pos *ZI248, t_ast__expr *ZOnode)
+p_252(flags flags, lex_state lex_state, act_state act_state, err err, t_char *ZI249, t_pos *ZI250, t_ast__expr *ZOnode)
 {
 	t_ast__expr ZInode;
 
@@ -2940,12 +2956,12 @@ p_250(flags flags, lex_state lex_state, act_state act_state, err err, t_char *ZI
 			{
 #line 871 "src/libre/parser.act"
 
-		(ZInode) = ast_make_expr_literal(act_state->poolp, *flags, (*ZI247));
+		(ZInode) = ast_make_expr_literal(act_state->poolp, *flags, (*ZI249));
 		if ((ZInode) == NULL) {
 			goto ZL1;
 		}
 	
-#line 2949 "src/libre/dialect/native/parser.c"
+#line 2965 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-literal */
 		}
@@ -2961,9 +2977,9 @@ p_250(flags flags, lex_state lex_state, act_state act_state, err err, t_char *ZI
 #line 836 "src/libre/parser.act"
 
 		(ZIlower).type = AST_ENDPOINT_LITERAL;
-		(ZIlower).u.literal.c = (unsigned char) (*ZI247);
+		(ZIlower).u.literal.c = (unsigned char) (*ZI249);
 	
-#line 2967 "src/libre/dialect/native/parser.c"
+#line 2983 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-range-endpoint-literal */
 			p_154 (flags, lex_state, act_state, err);
@@ -2976,15 +2992,15 @@ p_250(flags flags, lex_state lex_state, act_state act_state, err err, t_char *ZI
 			{
 #line 769 "src/libre/parser.act"
 
-		mark(&act_state->rangestart, &(*ZI248));
+		mark(&act_state->rangestart, &(*ZI250));
 		mark(&act_state->rangeend,   &(ZIend));
 	
-#line 2983 "src/libre/dialect/native/parser.c"
+#line 2999 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: mark-range */
 			/* BEGINNING OF ACTION: ast-make-range */
 			{
-#line 1003 "src/libre/parser.act"
+#line 1011 "src/libre/parser.act"
 
 		unsigned char lower, upper;
 
@@ -3013,7 +3029,7 @@ p_250(flags flags, lex_state lex_state, act_state act_state, err err, t_char *ZI
 			goto ZL1;
 		}
 	
-#line 3017 "src/libre/dialect/native/parser.c"
+#line 3033 "src/libre/dialect/native/parser.c"
 			}
 			/* END OF ACTION: ast-make-range */
 		}
@@ -3031,7 +3047,7 @@ ZL0:;
 
 /* BEGINNING OF TRAILER */
 
-#line 1203 "src/libre/parser.act"
+#line 1211 "src/libre/parser.act"
 
 
 	static int
@@ -3187,6 +3203,6 @@ ZL0:;
 		return NULL;
 	}
 
-#line 3191 "src/libre/dialect/native/parser.c"
+#line 3207 "src/libre/dialect/native/parser.c"
 
 /* END OF FILE */

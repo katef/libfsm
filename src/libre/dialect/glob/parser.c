@@ -300,7 +300,7 @@ ZL2_list_Hof_Hatoms:;
 		}
 		/* BEGINNING OF ACTION: ast-add-concat */
 		{
-#line 1037 "src/libre/parser.act"
+#line 1045 "src/libre/parser.act"
 
 		if (!ast_add_expr_concat((ZIcat), (ZIa))) {
 			goto ZL1;
@@ -354,7 +354,7 @@ p_list_Hof_Hatoms_C_Catom(flags flags, lex_state lex_state, act_state act_state,
 			/* END OF ACTION: class-any */
 			/* BEGINNING OF ACTION: ast-make-named */
 			{
-#line 1030 "src/libre/parser.act"
+#line 1038 "src/libre/parser.act"
 
 		(ZIe) = ast_make_expr_named(act_state->poolp, *flags, (ZIa));
 		if ((ZIe) == NULL) {
@@ -424,7 +424,7 @@ p_list_Hof_Hatoms_C_Catom(flags flags, lex_state lex_state, act_state act_state,
 			/* END OF ACTION: class-any */
 			/* BEGINNING OF ACTION: ast-make-named */
 			{
-#line 1030 "src/libre/parser.act"
+#line 1038 "src/libre/parser.act"
 
 		(ZIg) = ast_make_expr_named(act_state->poolp, *flags, (ZIa));
 		if ((ZIg) == NULL) {
@@ -445,7 +445,15 @@ p_list_Hof_Hatoms_C_Catom(flags flags, lex_state lex_state, act_state act_state,
 			/* END OF ACTION: count-zero-or-more */
 			/* BEGINNING OF ACTION: ast-make-piece */
 			{
-#line 894 "src/libre/parser.act"
+#line 897 "src/libre/parser.act"
+
+		/*
+		 * Applying a count to a start/end anchor is a syntax error.
+		 */
+		if ((ZIg)->type == AST_EXPR_ANCHOR) {
+			err->e = RE_EXEOF;
+			goto ZL1;
+		}
 
 		if ((ZIc).min == 0 && (ZIc).max == 0) {
 			(ZIe) = ast_make_expr_empty(act_state->poolp, *flags);
@@ -459,7 +467,7 @@ p_list_Hof_Hatoms_C_Catom(flags flags, lex_state lex_state, act_state act_state,
 			goto ZL1;
 		}
 	
-#line 463 "src/libre/dialect/glob/parser.c"
+#line 471 "src/libre/dialect/glob/parser.c"
 			}
 			/* END OF ACTION: ast-make-piece */
 		}
@@ -481,7 +489,7 @@ ZL1:;
 		}
 		goto ZL2;
 	
-#line 485 "src/libre/dialect/glob/parser.c"
+#line 493 "src/libre/dialect/glob/parser.c"
 		}
 		/* END OF ACTION: err-expected-atom */
 		/* BEGINNING OF ACTION: ast-make-empty */
@@ -493,7 +501,7 @@ ZL1:;
 			goto ZL2;
 		}
 	
-#line 497 "src/libre/dialect/glob/parser.c"
+#line 505 "src/libre/dialect/glob/parser.c"
 		}
 		/* END OF ACTION: ast-make-empty */
 	}
@@ -523,7 +531,7 @@ p_re__glob(flags flags, lex_state lex_state, act_state act_state, err err, t_ast
 
 		(ZIid) = act_state->group_id++;
 	
-#line 527 "src/libre/dialect/glob/parser.c"
+#line 535 "src/libre/dialect/glob/parser.c"
 		}
 		/* END OF ACTION: make-group-id */
 		/* BEGINNING OF INLINE: 119 */
@@ -540,7 +548,7 @@ p_re__glob(flags flags, lex_state lex_state, act_state act_state, err err, t_ast
 			goto ZL1;
 		}
 	
-#line 544 "src/libre/dialect/glob/parser.c"
+#line 552 "src/libre/dialect/glob/parser.c"
 					}
 					/* END OF ACTION: ast-make-concat */
 					p_list_Hof_Hatoms (flags, lex_state, act_state, err, ZIe);
@@ -561,7 +569,7 @@ p_re__glob(flags flags, lex_state lex_state, act_state act_state, err err, t_ast
 			goto ZL1;
 		}
 	
-#line 565 "src/libre/dialect/glob/parser.c"
+#line 573 "src/libre/dialect/glob/parser.c"
 					}
 					/* END OF ACTION: ast-make-empty */
 				}
@@ -571,14 +579,14 @@ p_re__glob(flags flags, lex_state lex_state, act_state act_state, err err, t_ast
 		/* END OF INLINE: 119 */
 		/* BEGINNING OF ACTION: ast-make-group */
 		{
-#line 908 "src/libre/parser.act"
+#line 916 "src/libre/parser.act"
 
 		(ZInode) = ast_make_expr_group(act_state->poolp, *flags, (ZIe), (ZIid));
 		if ((ZInode) == NULL) {
 			goto ZL1;
 		}
 	
-#line 582 "src/libre/dialect/glob/parser.c"
+#line 590 "src/libre/dialect/glob/parser.c"
 		}
 		/* END OF ACTION: ast-make-group */
 		/* BEGINNING OF INLINE: 120 */
@@ -604,7 +612,7 @@ p_re__glob(flags flags, lex_state lex_state, act_state act_state, err err, t_ast
 		}
 		goto ZL1;
 	
-#line 608 "src/libre/dialect/glob/parser.c"
+#line 616 "src/libre/dialect/glob/parser.c"
 				}
 				/* END OF ACTION: err-expected-eof */
 			}
@@ -622,7 +630,7 @@ ZL0:;
 
 /* BEGINNING OF TRAILER */
 
-#line 1203 "src/libre/parser.act"
+#line 1211 "src/libre/parser.act"
 
 
 	static int
@@ -778,6 +786,6 @@ ZL0:;
 		return NULL;
 	}
 
-#line 782 "src/libre/dialect/glob/parser.c"
+#line 790 "src/libre/dialect/glob/parser.c"
 
 /* END OF FILE */

@@ -4,8 +4,8 @@
 # See LICENCE for the full copyright terms.
 #
 
-'('  -> $open;
-')'  -> $close;
+'(' -> $open;
+')' -> $close;
 
 # partial support for named capture groups...  the syntax is recognized,
 # but because capture groups are not yet supported, we don't (yet) link
@@ -13,8 +13,8 @@
 '(?<' /[_A-Za-z][_A-Za-z0-9]*/ '>' -> $opencapture;
 
 # predicates
-'^'  -> $start;
-'$'  -> $end__nl; # equivalent to \Z in single-line mode
+'^' -> $start;
+'$' -> $end__nl; # equivalent to \Z in single-line mode
 
 # Similar predicates.  Without the concept of "multiline mode," these
 # should be the same as ^ and $.
@@ -36,6 +36,10 @@
 
 # unicode extended grapheme cluster
 '\X' -> $unsupported;
+
+# unicode properties
+'\p' -> $unsupported;
+'\P' -> $unsupported;
 
 # this could be implemented
 # > matches at the first matching position in the subject
@@ -81,6 +85,7 @@
 '\a' -> $esc;
 '\e' -> $esc;
 '\c' /./ -> $control;
+'\c' -> $invalid; # \c at EOT only is a PCRE syntax error
 
 # character type escapes
 # Note, this needs a double underscore because sid expects any '_'
@@ -134,7 +139,7 @@
 # I'm disallowing both of these here for now. I think it is possible that we
 # could lex and parse these eventually though (which I do not think we could
 # do for the same sequence inside a character class).
-'\'   /[1-9][0-9]*/    -> $unsupported;
+'\' /[1-9][0-9]*/ -> $unsupported;
 
 # the new and proper way for back references
 '\g' -> $unsupported;
@@ -183,16 +188,20 @@
 '\b' -> $unsupported;
 '\B' -> $unsupported;
 
-'\' /./ - ($esc | $control | $oct | $hex | '\Q' | '\A' | '\Z' | '\z' | '\E' | '\R' | $named__class | $unsupported) -> $noesc;
+'\' /[^0-9A-Za-z]/ - ($unsupported | $named__class
+	| $esc | $oct | $hex
+	| '\c' | '\Q'
+	| '\A' | '\Z' | '\z'
+	| '\E' | '\R') -> $noesc;
 '\' -> $invalid;
 
 # Comments are just ignored... no token emitted
 '(?#' .. ')' {
 	# emit a token if the comment has nested parens, which are
-        # explicitly not permitted according to the pcrepattern(3)
-        # documentation -- see COMMENTS. While the PCRE library does
-        # accept them (example: `echo x | pcregrep '(?#...(abc)x'`),
-        # this is a bug in PCRE.
+	# explicitly not permitted according to the pcrepattern(3)
+	# documentation -- see COMMENTS. While the PCRE library does
+	# accept them (example: `echo x | pcregrep '(?#...(abc)x'`),
+	# this is a bug in PCRE.
 	'(' -> $invalid__comment;
 	/[^()]+/;
 }
@@ -257,13 +266,22 @@
 	'\+' -> $esc;
 	'\{' -> $esc;
 
-	# "The sequences \B, \N, \R, and \X are not special inside a character class.
-	# Like any other unrecognized escape sequences, they are treated as the literal
-	# characters "B", "N", "R", and "X" by default"
-	'\B' -> $noesc;
-	'\N' -> $noesc;
-	'\R' -> $noesc;
-	'\X' -> $noesc;
+	# any other non-alphanumeric is literal, and so may be a range endpoint
+	'\' /[^0-9A-Za-z\x00]/ -> $esc;
+
+	# pcrepattern(3) (libpcre, not libpcre2):
+	# "The sequences \B, \N, \R, and \X are not special inside a
+	# character class. Like any other unrecognized escape sequences,
+	# they are treated as the literal characters "B", "N", "R",
+	# and "X" by default"
+	#
+	# PCRE2 however makes these and other other unrecognised alphanumeric
+	# escapes an error. with the exception of \g, which is a literal.
+	'\g' -> $noesc;
+
+	# unicode properties
+	'\p' -> $unsupported;
+	'\P' -> $unsupported;
 
 	'\d' -> $named__class;
 	'\D' -> $named__class;
@@ -296,7 +314,10 @@
 	# presence of capturing groups.
 	'\'   /[1-9][0-9]*/     -> $unsupported;
 
-	'\' /./ - ($esc | $control | $oct | $hex | '\Q' | '\E' | '\B' | '\N' | '\R' | '\X' | $named__class | '\' /[1-9][0-9]*/ ) -> $noesc;
+	'\' /[^0-9A-Za-z]/ - ($unsupported | $named__class
+		| $esc | $control | $oct | $hex
+		| '\Q' | '\E'
+		| '\' /[1-9][0-9]*/) -> $noesc;
 	'\' -> $invalid;
 
 	# FIXME: negated character classes, e.g. [:^alpha:]

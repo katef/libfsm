@@ -897,11 +897,6 @@ ast_make_expr_repeat(struct ast_expr_pool **poolp, enum re_flags re_flags, struc
 
 	assert(count.min <= count.max);
 
-	/* Applying a count to a start/end anchor is a syntax error. */
-	if (e->type == AST_EXPR_ANCHOR) {
-		return NULL;
-	}
-
 	res = ast_expr_pool_new(poolp);
 	if (res == NULL) {
 		return NULL;

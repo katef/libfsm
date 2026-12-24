@@ -300,7 +300,7 @@ ZL2_list_Hof_Hatoms:;
 		}
 		/* BEGINNING OF ACTION: ast-add-concat */
 		{
-#line 1037 "src/libre/parser.act"
+#line 1045 "src/libre/parser.act"
 
 		if (!ast_add_expr_concat((ZIcat), (ZIa))) {
 			goto ZL1;
@@ -397,7 +397,7 @@ p_re__literal(flags flags, lex_state lex_state, act_state act_state, err err, t_
 		/* END OF INLINE: 117 */
 		/* BEGINNING OF ACTION: ast-make-group */
 		{
-#line 908 "src/libre/parser.act"
+#line 916 "src/libre/parser.act"
 
 		(ZInode) = ast_make_expr_group(act_state->poolp, *flags, (ZIe), (ZIid));
 		if ((ZInode) == NULL) {
@@ -535,7 +535,7 @@ ZL0:;
 
 /* BEGINNING OF TRAILER */
 
-#line 1203 "src/libre/parser.act"
+#line 1211 "src/libre/parser.act"
 
 
 	static int

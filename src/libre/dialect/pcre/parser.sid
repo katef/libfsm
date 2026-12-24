@@ -180,9 +180,6 @@
 					(c, !, !) = CHAR;
 				||
 					(c, !, !) = CONTROL;
-					/* TODO: just construct the AST here;
-					 * complain about unsupported things at a later stage */
-					<err-unsupported>;
 				||
 					(c, !, !) = UNSUPPORTED;
 					<err-unsupported>;
@@ -201,6 +198,8 @@
 					{
 						(c, start, end) = ESC;
 					||
+						(c, start, end) = NOESC;
+					||
 						(c, start, end) = OCT;
 					||
 						(c, start, end) = HEX;
@@ -208,7 +207,6 @@
 						(c, start, end) = CHAR;
 					||
 						(c, start, end) = CONTROL;
-						<err-unsupported>;
 					||
 						(c, start, end) = UNSUPPORTED;
 						<err-unsupported>;
@@ -579,9 +577,7 @@
 			{
 				node = list-of-counts(e);
 			||
-				/* TODO: can this move into the count production? */
-				c = <count-one>;
-				node = <ast-make-piece>(e, c);
+				node = e;
 			};
 		};
 
