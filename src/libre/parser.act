@@ -895,6 +895,14 @@
 	@};
 
 	<ast-make-piece>: (e :ast_expr, c :ast_count) -> (node :ast_expr) = @{
+		/*
+		 * Applying a count to a start/end anchor is a syntax error.
+		 */
+		if (@e->type == AST_EXPR_ANCHOR) {
+			err->e = RE_EXEOF;
+			@!;
+		}
+
 		if (@c.min == 0 && @c.max == 0) {
 			@node = ast_make_expr_empty(act_state->poolp, *flags);
 		} else if (@c.min == 1 && @c.max == 1) {
