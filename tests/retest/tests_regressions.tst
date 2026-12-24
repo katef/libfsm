@@ -117,6 +117,27 @@ R pcre
 -\x92
 -\x80\x81\x82ab
 
+# Required repeats of a consuming anchored group cannot match.
+R pcre
+~(^ab$){2,}
+-ab
+-
+
+R pcre
+~(ab$){2,}
+-ab
+-abab
+
+R pcre
+~(^ab$){1,}
++ab
+-
+
+R pcre
+~(^$){2,}
++
+-ab
+
 # branch out of range for int16_t v1 encoding
 R pcre
 ~^(?:a|b[cegikmoqsuwACEGIKMOQSUW]{500}y)*$
