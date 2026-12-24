@@ -18,9 +18,11 @@
 
 struct fsm;
 
-/* When combining two FSMs, it can sometimes be useful to know the
+/*
+ * When combining two FSMs, it can sometimes be useful to know the
  * offsets to their original start states and captures.
- * If passed in, this struct will be updated with those details. */
+ * If passed in, this struct will be updated with those details.
+ */
 struct fsm_combine_info {
 	fsm_state_t base_a;
 	fsm_state_t base_b;
@@ -40,19 +42,22 @@ struct fsm *
 fsm_union(struct fsm *a, struct fsm *b,
 	struct fsm_combine_info *combine_info);
 
-/* Union an array of FSMs, keeping track of the offsets to their
+/*
+ * Union an array of FSMs, keeping track of the offsets to their
  * starting states and (if used) capture bases.
  *
  * bases[] is expected to have the same count as fsms[], and
  * will be initialized by the function. May be NULL.
  *
  * On success, returns the unioned fsm and updates bases[].
- * On failure, returns NULL; all fsms are freed. */
+ * On failure, returns NULL; all fsms are freed.
+ */
 struct fsm *
 fsm_union_array(size_t fsm_count,
-    struct fsm **fsms, struct fsm_combined_base_pair *bases);
+	struct fsm **fsms, struct fsm_combined_base_pair *bases);
 
-/* Combine an array of NFAs into a single NFA that attempts to match them
+/*
+ * Combine an array of NFAs into a single NFA that attempts to match them
  * all in one pass, with an extra loop so that more than one pattern with
  * eager outputs can match. Ownership of the NFAs is transferred, they will
  * be combined (or freed, if they don't have a start state).
@@ -68,10 +73,11 @@ fsm_union_array(size_t fsm_count,
  * of the original NFAs on the combined result, where nfas[i] will
  * get ID of (id_base + i).
  *
- * Returns NULL on error. */
+ * Returns NULL on error.
+ */
 struct fsm *
 fsm_union_repeated_pattern_group(size_t nfa_count,
-    struct fsm **nfas, struct fsm_combined_base_pair *bases, size_t id_base);
+	struct fsm **nfas, struct fsm_combined_base_pair *bases, size_t id_base);
 
 struct fsm *
 fsm_intersect(struct fsm *a, struct fsm *b);

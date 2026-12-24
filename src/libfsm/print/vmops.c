@@ -40,7 +40,7 @@ cmp_operator(int cmp)
 	case VM_CMP_NE: return "opNE";
 	case VM_CMP_ALWAYS: return "opALWAYS";
 	default:
-		assert("unreached");
+		assert(!"unreached");
 		return NULL;
 	}
 }

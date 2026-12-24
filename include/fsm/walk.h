@@ -77,7 +77,8 @@ fsm_walk_edges(const struct fsm *fsm, void *opaque,
 	int (*callback_literal)(const struct fsm *, fsm_state_t, fsm_state_t, char c, void *),
 	int (*callback_epsilon)(const struct fsm *, fsm_state_t, fsm_state_t, void *));
 
-/* Walk a DFA and generate inputs that reach an end state.
+/*
+ * Walk a DFA and generate inputs that reach an end state.
  * An internal buffer will be resized on demand. This generates
  * matches depth-first, bounded by max_length.
  *
@@ -115,27 +116,32 @@ enum fsm_generate_matches_cb_res {
 };
 typedef enum fsm_generate_matches_cb_res
 fsm_generate_matches_cb(const struct fsm *fsm,
-    size_t depth, size_t match_count, size_t steps,
-    const char *input, size_t input_length,
-    fsm_state_t end_state, void *opaque);
+	size_t depth, size_t match_count, size_t steps,
+	const char *input, size_t input_length,
+	fsm_state_t end_state, void *opaque);
 int
 fsm_generate_matches(struct fsm *fsm, size_t max_length, int randomized,
-    fsm_generate_matches_cb *cb, void *opaque);
+	fsm_generate_matches_cb *cb, void *opaque);
 
-/* Callback provided for the most basic use case for
+/*
+ * Callback provided for the most basic use case for
  * fsm_generate_matches: exhaustively generate input up to
- * max_length and print each to stdout. */
+ * max_length and print each to stdout.
+ */
 fsm_generate_matches_cb fsm_generate_cb_printf;
 
-/* Same as fsm_generate_cb_printf, but call c_escputc_str
+/*
+ * Same as fsm_generate_cb_printf, but call c_escputc_str
  * internally to escape characters.
  *
  * Note: This MUST be called with opaque set to a `const struct
  * fsm_options *`, because c_escputc_str will use that to decide whether
- * to escape all characters or just nonprintable ones. */
+ * to escape all characters or just nonprintable ones.
+ */
 fsm_generate_matches_cb fsm_generate_cb_printf_escaped;
 
-/* Walk a DFA and detect which characters MUST appear in the input for a
+/*
+ * Walk a DFA and detect which characters MUST appear in the input for a
  * match to be possible. For example, if input for the DFA corresponding
  * to /^(abc|dbe)$/ does not contain 'b' at all, there's no way it can
  * ever match, so executing the regex is unnecessary. This does not detect
@@ -153,7 +159,8 @@ fsm_generate_matches_cb fsm_generate_cb_printf_escaped;
  * There is an optional step_limit -- if this is reached, then it will
  * return FSM_DETECT_REQUIRED_CHARACTERS_STEP_LIMIT_REACHED and a
  * cleared bitmap, because any partial information could still have been
- * contradicted later. If the step_limit is 0 it will be ignored. */
+ * contradicted later. If the step_limit is 0 it will be ignored.
+ */
 enum fsm_detect_required_characters_res {
 	FSM_DETECT_REQUIRED_CHARACTERS_WRITTEN,
 	FSM_DETECT_REQUIRED_CHARACTERS_STEP_LIMIT_REACHED,
@@ -162,7 +169,7 @@ enum fsm_detect_required_characters_res {
 };
 enum fsm_detect_required_characters_res
 fsm_detect_required_characters(const struct fsm *dfa, size_t step_limit,
-    uint64_t charmap[4], size_t *count);
+	uint64_t charmap[4], size_t *count);
 
 #endif
 
