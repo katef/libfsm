@@ -12,14 +12,13 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include <time.h>
 
 #include <fsm/fsm.h>
-#include <fsm/bool.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/print.h>
 #include <fsm/options.h>
 
-#include <re/re.h>
 #include <re/strings.h>
 
 // XXX
@@ -35,7 +34,8 @@ struct word_list {
 	size_t cap;
 };
 
-void wordlist_init(struct word_list *words, size_t cap)
+static void
+wordlist_init(struct word_list *words, size_t cap)
 {
 	static const struct word_list zero;
 
@@ -49,7 +49,9 @@ void wordlist_init(struct word_list *words, size_t cap)
 	}
 }
 
-void wordlist_add(struct word_list *words, const char *w0) {
+static void
+wordlist_add(struct word_list *words, const char *w0)
+{
 	size_t wlen;
 	char *w;
 
@@ -87,7 +89,8 @@ void wordlist_add(struct word_list *words, const char *w0) {
 	words->list[words->len++] = w;
 }
 
-void wordlist_finalize(struct word_list *words)
+static void
+wordlist_finalize(struct word_list *words)
 {
 	static const struct word_list zero;
 	size_t i;

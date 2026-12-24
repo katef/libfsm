@@ -9,8 +9,6 @@
 
 #include <fsm/fsm.h>
 
-#include <adt/set.h>
-
 #include "internal.h"
 
 void

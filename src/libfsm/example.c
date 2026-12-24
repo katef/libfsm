@@ -7,13 +7,14 @@
 #include <assert.h>
 #include <ctype.h>
 #include <limits.h>
-#include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
 #include <fsm/cost.h>
 #include <fsm/pred.h>
+#include <fsm/query.h>
 #include <fsm/walk.h>
 
 #include <adt/path.h>

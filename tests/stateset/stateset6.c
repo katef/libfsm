@@ -11,7 +11,9 @@
 
 #include <adt/stateset.h>
 
-static void test(fsm_state_t n) {
+static void
+test(fsm_state_t n)
+{
 	struct state_set *s = NULL;
 	struct state_iter iter;
 	fsm_state_t i;

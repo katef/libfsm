@@ -6,16 +6,16 @@
 
 #include <assert.h>
 #include <limits.h>
-#include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
 #include <print/esc.h>
 
-#include <adt/set.h>
 #include <adt/bitmap.h>
 #include <adt/edgeset.h>
 

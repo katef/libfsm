@@ -5,12 +5,11 @@
  */
 
 #include <assert.h>
-#include <limits.h>
 #include <stddef.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
-#include <fsm/walk.h>
+#include <fsm/transform.h>
 #include <fsm/bool.h>
 
 #include "internal.h"

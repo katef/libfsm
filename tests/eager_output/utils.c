@@ -1,3 +1,20 @@
+#include <assert.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+#include <re/re.h>
+
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+#include <fsm/bool.h>
+#include <fsm/exec.h>
+#include <fsm/options.h>
+#include <fsm/print.h>
+#include <fsm/transform.h>
+
 #include "utils.h"
 
 void

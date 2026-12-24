@@ -6,16 +6,13 @@
 
 #include <assert.h>
 #include <stddef.h>
-#include <limits.h>
+#include <stdint.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
+#include <fsm/query.h>
 #include <fsm/walk.h>
-
-#include <adt/set.h>
-
-#include "internal.h"
 
 int
 fsm_empty(const struct fsm *fsm)

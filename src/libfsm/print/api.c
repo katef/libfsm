@@ -5,26 +5,28 @@
  */
 
 #include <assert.h>
+#include <stdint.h>
 #include <limits.h>
-#include <stdlib.h>
 #include <errno.h>
 #include <stdio.h>
 
-#include "libfsm/internal.h" /* XXX: up here for bitmap.h */
-
 #include <print/esc.h>
 
-#include <adt/alloc.h>
-#include <adt/set.h>
-#include <adt/bitmap.h>
-#include <adt/stateset.h>
-#include <adt/edgeset.h>
-
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 #include <fsm/print.h>
 #include <fsm/options.h>
+
+#include <adt/alloc.h>
+#include <adt/bitmap.h>
+#include <adt/stateset.h>
+#include <adt/edgeset.h>
+
+#include "libfsm/internal.h"
+#include "libfsm/print.h"
 
 int
 fsm_print_api(FILE *f,
@@ -70,15 +72,16 @@ fsm_print_api(FILE *f,
 	fprintf(f, "\n");
 
 	if (!opt->fragment) {
-		fprintf(f, "#include LF_HEADER\n");
-		fprintf(f, "\n");
-
 		fprintf(f, "#include <assert.h>\n");
 		fprintf(f, "#include <stddef.h>\n");
 		fprintf(f, "\n");
 
 		fprintf(f, "#include <fsm/fsm.h>\n");
+		fprintf(f, "#include <fsm/endid.h>\n");
 		fprintf(f, "#include <fsm/pred.h>\n");
+		fprintf(f, "\n");
+
+		fprintf(f, "#include LF_HEADER\n");
 		fprintf(f, "\n");
 
 		fprintf(f, "int\n");

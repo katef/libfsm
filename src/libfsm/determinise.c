@@ -5,11 +5,39 @@
  */
 
 #include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <errno.h>
+#include <ctype.h>
+
+#include <fsm/fsm.h>
+#include <fsm/capture.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
+#include <fsm/pred.h>
+#include <fsm/query.h>
+#include <fsm/transform.h>
+#include <fsm/walk.h>
+
+#include <adt/common.h>
+#include <adt/alloc.h>
+#include <adt/set.h>
+#include <adt/edgeset.h>
+#include <adt/hash.h>
+#include <adt/stateset.h>
+#include <adt/internedstateset.h>
+#include <adt/u64bitset.h>
+
+#include "internal.h"
+#include "capture.h"
+#include "endids.h"
+#include "eager_output.h"
 
 #include "determinise_internal.h"
-
-#include <fsm/print.h>
-#include <fsm/options.h>
 
 static void
 dump_labels(FILE *f, const uint64_t labels[4])
@@ -2101,6 +2129,9 @@ combine_pair(struct analyze_closures_env *env, fsm_state_t pa, fsm_state_t pb,
 	assert((pa & RESULT_BIT) && (pb & RESULT_BIT));
 	pa &=~ RESULT_BIT;
 	pb &=~ RESULT_BIT;
+
+	(void) pair_cache_hit;
+	(void) pair_cache_miss;
 
 	if (!combine_result_pair_and_commit(env, pa, pb, result_id)) {
 		return 0;

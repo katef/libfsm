@@ -5,18 +5,15 @@
  */
 
 #include <assert.h>
+#include <stdint.h>
 #include <stdlib.h>
-#include <stddef.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
 #include <fsm/subgraph.h>
 
-#include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
-#include <adt/xalloc.h>
 
 #include "internal.h"
 

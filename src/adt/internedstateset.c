@@ -5,8 +5,6 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
 #include <stdio.h>
@@ -14,12 +12,10 @@
 
 #include <fsm/fsm.h>
 
+#include <adt/common.h>
 #include <adt/alloc.h>
 #include <adt/hash.h>
 #include <adt/stateset.h>
-
-#include "adt/common.h"
-
 #include <adt/internedstateset.h>
 
 #define LOG_ISS 0

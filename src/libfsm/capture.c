@@ -4,7 +4,22 @@
  * See LICENCE for the full copyright terms.
  */
 
+#include <assert.h>
 #include <stdio.h>
+#include <stdint.h>
+#include <limits.h>
+#include <string.h>
+
+#include <fsm/fsm.h>
+#include <fsm/capture.h>
+
+#include <adt/alloc.h>
+#include <adt/common.h>
+#include <adt/edgeset.h>
+#include <adt/hash.h>
+
+#include "internal.h"
+#include "capture.h"
 
 #include "capture_internal.h"
 

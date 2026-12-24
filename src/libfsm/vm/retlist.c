@@ -6,15 +6,14 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <stdint.h>
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
-
-#include "libfsm/internal.h"
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 
 #include "libfsm/print/ir.h"
 #include "libfsm/vm/retlist.h"

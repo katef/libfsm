@@ -1,11 +1,6 @@
 #ifndef TESTUTIL_H
 #define TESTUTIL_H
 
-#include <stdlib.h>
-#include <stdbool.h>
-#include <assert.h>
-#include <stdio.h>
-
 #define DEF_STEP_LIMIT 100000
 
 struct testcase {

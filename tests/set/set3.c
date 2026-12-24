@@ -7,8 +7,6 @@
 #include <assert.h>
 #include <stdlib.h>
 
-#include <adt/set.h>
-
 typedef int item_t;
 
 #include "set.inc"
@@ -24,7 +22,9 @@ cmp_int(const void *a, const void *b)
 	else                return  0;
 }
 
-int *next_int(void) {
+static int *
+next_int(void)
+{
 	static int n = 0;
 	int *p = malloc(sizeof *p);
 	if (p == NULL) abort();

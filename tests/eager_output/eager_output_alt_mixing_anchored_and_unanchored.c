@@ -1,3 +1,10 @@
+#include <stdbool.h>
+#include <stdio.h>
+
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+
 #include "utils.h"
 
 /* Test for false positive matches when combining patterns

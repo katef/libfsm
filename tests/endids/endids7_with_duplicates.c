@@ -1,21 +1,17 @@
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#include <errno.h>
-
 #include <assert.h>
-
-#include <re/re.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
-#include <fsm/print.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
-#include "endids_utils.h"
+#include <re/re.h>
 
 struct state_info {
 	fsm_state_t state;
@@ -171,10 +167,10 @@ int main(void)
 		}
 	}
 
-        fsm_free(fsm);
-        free(info);
+	fsm_free(fsm);
+	free(info);
 
-        printf("ok\n");
+	printf("ok\n");
 
 	return EXIT_SUCCESS;
 }

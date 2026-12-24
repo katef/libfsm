@@ -5,17 +5,18 @@
  */
 
 #include <assert.h>
-#include <stdlib.h>
+#include <stdbool.h>
+#include <stdint.h>
 #include <string.h>
-#include <limits.h>
 #include <stdio.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
-#include <fsm/bool.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/capture.h>
 
-#include <adt/set.h>
+#include <adt/alloc.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>
 

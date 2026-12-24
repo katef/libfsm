@@ -10,12 +10,6 @@
 #include <sys/resource.h>
 #endif
 
-#include <sys/mman.h>
-#include <sys/stat.h>
-
-#include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <unistd.h>
 
 #include <assert.h>
@@ -30,10 +24,15 @@
 #include <adt/xalloc.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/bool.h>
+#include <fsm/exec.h>
 #include <fsm/options.h>
 #include <fsm/pred.h>
+#include <fsm/query.h>
 #include <fsm/print.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
 #include <re/re.h>
@@ -246,7 +245,7 @@ intersect_charset(bool show_stats, const char *charset, struct fsm *fsm)
 	return q;
 }
 
-const char *
+static const char *
 category_reason(enum category r)
 {
 	switch (r) {

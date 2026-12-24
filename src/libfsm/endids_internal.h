@@ -1,24 +1,6 @@
 #ifndef ENDIDS_INTERNAL_H
 #define ENDIDS_INTERNAL_H
 
-#include <stdlib.h>
-#include <stdint.h>
-
-#include <fsm/alloc.h>
-#include <fsm/capture.h>
-#include <fsm/fsm.h>
-#include <fsm/pred.h>
-
-#include <adt/hash.h>
-#include <adt/stateset.h>
-
-#include <string.h>
-#include <assert.h>
-#include <errno.h>
-
-#include "internal.h"
-#include "endids.h"
-
 #define BUCKET_NO_STATE ((fsm_state_t)-1)
 #define DEF_BUCKET_COUNT 4
 #define DEF_BUCKET_ID_COUNT 16

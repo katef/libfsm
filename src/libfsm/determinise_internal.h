@@ -1,32 +1,6 @@
 #ifndef DETERMINISE_INTERNAL_H
 #define DETERMINISE_INTERNAL_H
 
-#include <assert.h>
-#include <stddef.h>
-#include <stdbool.h>
-#include <string.h>
-#include <errno.h>
-
-#include <fsm/fsm.h>
-#include <fsm/capture.h>
-#include <fsm/pred.h>
-#include <fsm/walk.h>
-
-#include <adt/alloc.h>
-#include <adt/set.h>
-#include <adt/edgeset.h>
-#include <adt/hash.h>
-#include <adt/stateset.h>
-#include <adt/internedstateset.h>
-#include <adt/u64bitset.h>
-
-#include "internal.h"
-#include "capture.h"
-#include "endids.h"
-#include "eager_output.h"
-
-#include <ctype.h>
-
 #define DUMP_MAPPING 0
 #define LOG_INPUT 0
 #define LOG_DETERMINISE_CLOSURES 0

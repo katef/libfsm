@@ -5,13 +5,17 @@
  */
 
 #include <assert.h>
+#include <stdbool.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
 #include <fsm/print.h>
-#include <fsm/options.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
 #include "gtest.h"
@@ -103,7 +107,7 @@ all_found(void)
 	return true;
 }
 
-enum fsm_generate_matches_cb_res
+static enum fsm_generate_matches_cb_res
 matches_cb(const struct fsm *fsm,
     size_t depth, size_t match_count, size_t steps,
     const char *input, size_t input_length,

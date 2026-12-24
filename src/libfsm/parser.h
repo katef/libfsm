@@ -9,7 +9,7 @@
 
 /* BEGINNING OF HEADER */
 
-#line 163 "src/libfsm/parser.act"
+#line 164 "src/libfsm/parser.act"
 
 
 	typedef struct lex_state * lex_state;
@@ -27,7 +27,7 @@
 extern void p_fsm(fsm, lex_state, act_state);
 /* BEGINNING OF TRAILER */
 
-#line 495 "src/libfsm/parser.act"
+#line 496 "src/libfsm/parser.act"
 
 #line 33 "src/libfsm/parser.h"
 

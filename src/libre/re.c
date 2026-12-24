@@ -5,7 +5,6 @@
  */
 
 #include <assert.h>
-#include <stdlib.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <errno.h>
@@ -13,11 +12,6 @@
 #include <re/re.h>
 #include <re/literal.h>
 
-#include <fsm/fsm.h>
-
-#include "ac.h"
-#include "class.h"
-#include "ast.h"
 #include "ast_analysis.h"
 #include "ast_compile.h"
 

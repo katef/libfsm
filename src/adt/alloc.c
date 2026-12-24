@@ -6,7 +6,6 @@
 
 #include <assert.h>
 #include <stdlib.h>
-#include <errno.h>
 
 #include <adt/alloc.h>
 #include <fsm/alloc.h>

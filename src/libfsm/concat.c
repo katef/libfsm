@@ -6,11 +6,11 @@
 
 #include <assert.h>
 #include <stddef.h>
-#include <limits.h>
+#include <stdint.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
-#include <fsm/bool.h>
+#include <fsm/ops.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 
@@ -20,11 +20,11 @@ struct fsm *
 fsm_concat(struct fsm *a, struct fsm *b,
 	struct fsm_combine_info *combine_info)
 {
+	struct fsm_combine_info combine_info_internal;
 	struct fsm *q;
 	fsm_state_t ea, sb;
 	fsm_state_t sq;
 	fsm_state_t i;
-	struct fsm_combine_info combine_info_internal;
 
 	if (combine_info == NULL) {
 		combine_info = &combine_info_internal;

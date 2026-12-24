@@ -4,17 +4,8 @@
  * See LICENCE for the full copyright terms.
  */
 
-#ifndef FSM_HASH_H
-#define FSM_HASH_H
-
-#include <stdint.h>
-
-#include "adt/common.h"
-#include "fsm/fsm.h"
-
-#if EXPENSIVE_CHECKS
-#include <assert.h>
-#endif
+#ifndef ADT_HASH_H
+#define ADT_HASH_H
 
 #define HASH_LOG_PROBES 0
 /* #define HASH_PROBE_LIMIT 100 */

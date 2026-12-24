@@ -48,6 +48,22 @@ ASAN  ?= 1
 UBSAN ?= 1
 .endif
 
+.if ${CC:T:Mgcc*} || ${CC:T:Mclang*}
+CFLAGS += -Wmissing-prototypes
+CFLAGS += -Wmissing-declarations
+CFLAGS += -Wstrict-prototypes -Wold-style-definition
+CFLAGS += -Wvla
+CFLAGS += -Wredundant-decls
+CFLAGS += -Wpointer-arith
+# TODO: -Wconversion -Wimplicit-fallthrough -Wwrite-strings -Wformat=2 -Wextra -Wshadow -Wundef
+.endif
+.if ${CC:T:Mclang*}
+#CFLAGS += -Wcomma -Wunreachable-code -Wconditional-uninitialized
+.endif
+.if ${CC:T:Mgcc*}
+#CFLAGS += -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wjump-misses-init
+.endif
+
 # ${unix} is an arbitrary variable set by sys.mk
 .if defined(unix)
 .BEGIN::

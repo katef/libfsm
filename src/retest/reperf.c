@@ -12,27 +12,22 @@
 
 #include <assert.h>
 #include <errno.h>
-#include <string.h>
+#include <stdbool.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include <ctype.h>
 #include <time.h>
 
 #include <fsm/fsm.h>
-#include <fsm/bool.h>
-#include <fsm/pred.h>
-#include <fsm/print.h>
+#include <fsm/exec.h>
 #include <fsm/options.h>
-#include <fsm/vm.h>
+#include <fsm/transform.h>
 
 #include <re/re.h>
 
 #include <adt/xalloc.h>
-
-#include "libfsm/internal.h" /* XXX */
-#include "libre/class.h" /* XXX */
-#include "libre/ast.h" /* XXX */
 
 #include "runner.h"
 

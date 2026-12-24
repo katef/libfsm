@@ -1,9 +1,6 @@
 #ifndef FSM_VM_H
 #define FSM_VM_H
 
-#include <stdio.h>
-#include <stddef.h>
-
 struct fsm;
 struct fsm_options;
 struct fsm_dfavm;

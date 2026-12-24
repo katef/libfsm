@@ -4,27 +4,26 @@
  * See LICENCE for the full copyright terms.
  */
 
-#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
+#include <stdlib.h>
 #include <stdio.h>
+#include <limits.h>
 
 #include <fsm/fsm.h>
-#include <fsm/capture.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
-#include <fsm/walk.h>
 
-#include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/edgeset.h>
-#include <adt/stateset.h>
 #include <adt/u64bitset.h>
 
 #include <assert.h>
 
 #include "internal.h"
 #include "capture.h"
+#include "minimise_test_oracle.h"
 
 #define LOG_NAIVE_MIN 0
 

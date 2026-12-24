@@ -1,15 +1,20 @@
-#include "testutil.h"
-
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
-#include <re/re.h>
-#include <fsm/fsm.h>
-#include <fsm/options.h>
-#include <fsm/walk.h>
-#include <fsm/print.h>
-#include <fsm/pred.h>
-
 #include <adt/u64bitset.h>
+
+#include <fsm/fsm.h>
+#include <fsm/exec.h>
+#include <fsm/walk.h>
+#include <fsm/pred.h>
+#include <fsm/transform.h>
+
+#include <re/re.h>
+
+#include "testutil.h"
 
 bool
 run_test(const struct testcase *tc)

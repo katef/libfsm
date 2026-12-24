@@ -39,6 +39,7 @@
 #include <unistd.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
 #include <fsm/bool.h>
 #include <fsm/options.h>
 #include <fsm/pred.h>

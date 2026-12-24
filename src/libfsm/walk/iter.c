@@ -6,11 +6,11 @@
 
 #include <assert.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #include <fsm/fsm.h>
 #include <fsm/walk.h>
 
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 

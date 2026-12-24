@@ -1,13 +1,14 @@
-#include "testutil.h"
-
-#include <stdbool.h>
 #include <assert.h>
+#include <stdbool.h>
+#include <stdlib.h>
 
-#include "fsm/fsm.h"
-#include "fsm/options.h"
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 
-#include "re/re.h"
-#include "re/strings.h"
+#include <re/strings.h>
+
+#include "testutil.h"
 
 #define MAX_INPUTS 100
 static fsm_end_id_t ids[MAX_INPUTS];

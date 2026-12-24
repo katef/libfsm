@@ -17,7 +17,6 @@
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <string.h>
 
 /* Added to suppress UBSan warning for (expected) unsigned integer overflow. */
 #include "adt/common.h"

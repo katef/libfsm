@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 #include <fsm/fsm.h>
+#include <fsm/exec.h>
 
 /*
  * regression for when a is the last state, and the newly-created

@@ -12,11 +12,15 @@
 #include <errno.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/bool.h>
 #include <fsm/cost.h>
 #include <fsm/print.h>
 #include <fsm/options.h>
 #include <fsm/pred.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
 #include <re/re.h>
@@ -385,7 +389,7 @@ struct feo_env {
 	struct eager_output_cb_info outputs_combined;
 };
 
-void
+static void
 append_eager_output_cb(fsm_output_id_t id, void *opaque)
 {
 	struct eager_output_cb_info *info = (struct eager_output_cb_info *)opaque;
@@ -878,6 +882,10 @@ get_run_mode(void)
 }
 
 static FILE *dev_null = NULL;
+
+// XXX: missing header
+int
+harness_fuzzer_target(const uint8_t *data, size_t size);
 
 int
 harness_fuzzer_target(const uint8_t *data, size_t size)

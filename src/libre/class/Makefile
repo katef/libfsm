@@ -170,6 +170,9 @@ src/libre/class.h: src/libre/class/Makefile ${UCD}/Scripts.txt ${UCD}/UnicodeDat
 		printf "extern const struct class %s;\n" class_$${class}; \
 	done >> ${.TARGET}
 	printf "\n" >> ${.TARGET}
+	printf "const char *\n" >> ${.TARGET}
+	printf "class_name(const struct class *class);\n" >> ${.TARGET}
+	printf "\n" >> ${.TARGET}
 	printf "#endif\n" >> ${.TARGET}
 .endif
 

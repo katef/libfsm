@@ -1,3 +1,10 @@
+#include <stdbool.h>
+#include <stdio.h>
+
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+
 #include "utils.h"
 
 /* Fuzzer regresison */

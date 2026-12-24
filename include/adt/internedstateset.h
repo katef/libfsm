@@ -4,13 +4,8 @@
  * See LICENCE for the full copyright terms.
  */
 
-#ifndef INTERNEDSTATESET_H
-#define INTERNEDSTATESET_H
-
-#include <stdio.h>
-#include <stdint.h>
-#include <stdbool.h>
-#include <fsm/fsm.h>
+#ifndef ADT_INTERNEDSTATESET_H
+#define ADT_INTERNEDSTATESET_H
 
 struct fsm_alloc;
 struct state_set;

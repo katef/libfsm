@@ -5,23 +5,18 @@
  */
 
 #include <assert.h>
-#include <string.h>
+#include <stdbool.h>
 #include <stdint.h>
-#include <errno.h>
+#include <stdlib.h>
 #include <stdio.h>
-
-#include <print/esc.h>
-
-#include <adt/set.h>
+#include <errno.h>
 
 #include <fsm/fsm.h>
-#include <fsm/pred.h>
-#include <fsm/walk.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/print.h>
 #include <fsm/options.h>
-#include <fsm/vm.h>
 
-#include "libfsm/internal.h"
 #include "libfsm/print.h"
 
 #include "libfsm/vm/retlist.h"
@@ -113,7 +108,7 @@ print_asm_amd64(FILE *f,
 
 	const struct dfavm_op_ir *op;
 
-	char *comment;
+	const char *comment;
 	const char *sigil;
 
 #if defined(__MACH__)

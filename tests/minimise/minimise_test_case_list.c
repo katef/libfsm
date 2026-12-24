@@ -1,15 +1,16 @@
+#include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
 
 #include <fsm/fsm.h>
-#include <fsm/options.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/print.h>
+#include <fsm/transform.h>
 
 #include <re/re.h>
-
-#include <assert.h>
 
 #include "../../src/libfsm/minimise_test_oracle.h"
 

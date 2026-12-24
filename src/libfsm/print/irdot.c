@@ -5,23 +5,15 @@
  */
 
 #include <assert.h>
-#include <stdlib.h>
-#include <limits.h>
-#include <errno.h>
 #include <stdio.h>
-#include <ctype.h>
 
 #include <print/esc.h>
 
-#include <adt/set.h>
-
 #include <fsm/fsm.h>
-#include <fsm/pred.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/print.h>
-#include <fsm/walk.h>
-#include <fsm/options.h>
 
-#include "libfsm/internal.h"
 #include "libfsm/print.h"
 
 #include "ir.h"

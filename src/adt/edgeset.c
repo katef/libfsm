@@ -5,10 +5,13 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
 #include <string.h>
 #include <stdio.h>
 #include <inttypes.h>
+#include <limits.h>
+#include <stdlib.h>
+
+#include <fsm/fsm.h>
 
 #define LOG_BITSET 0
 #define LOG_BSEARCH 0
@@ -19,7 +22,6 @@
 
 #include <adt/alloc.h>
 #include <adt/bitmap.h>
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 

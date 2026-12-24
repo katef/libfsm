@@ -5,14 +5,15 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
+#include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-#include <limits.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
-#include <fsm/capture.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
 #include <fsm/options.h>
@@ -20,6 +21,7 @@
 
 #include "internal.h"
 
+#include <adt/alloc.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>
 

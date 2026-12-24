@@ -1,21 +1,13 @@
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#include <errno.h>
-
 #include <assert.h>
-
-#include <re/re.h>
+#include <stdlib.h>
+#include <stdio.h>
 
 #include <fsm/fsm.h>
-#include <fsm/bool.h>
-#include <fsm/pred.h>
-#include <fsm/print.h>
-#include <fsm/walk.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
+#include <fsm/transform.h>
 
-#include "endids_utils.h"
+#include <re/re.h>
 
 /* Test that providing an overly large endid buffer doesn't clobber the result with stale data. */
 int main(void)
@@ -29,11 +21,11 @@ int main(void)
 	ret = fsm_setendid(fsm, (fsm_end_id_t) 12345);
 	assert(ret == 1);
 
-        ret = fsm_determinise(fsm);
-        assert(ret == 1);
+	ret = fsm_determinise(fsm);
+	assert(ret == 1);
 
-        ret = fsm_minimise(fsm);
-        assert(ret == 1);
+	ret = fsm_minimise(fsm);
+	assert(ret == 1);
 
 	fsm_state_t end;
 	ret = fsm_exec(fsm, fsm_sgetc, &input, &end, NULL);

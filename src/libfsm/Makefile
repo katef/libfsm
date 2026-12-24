@@ -72,6 +72,11 @@ LX_CFLAGS.src/libfsm/lexer.lx += -b dyn -g fgetc
 CFLAGS.src/libfsm/parser.c += -Wno-unused-parameter
 .endif
 
+# SID generates prototypes in the .c file that match the header
+.if ${CC:T:Mgcc*} || ${CC:T:Mclang*}
+CFLAGS.src/libfsm/parser.c += -Wno-redundant-decls
+.endif
+
 .for src in ${SRC:Msrc/libfsm/parser.c}
 ${src}: src/libfsm/lexer.h
 .endfor

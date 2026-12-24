@@ -7,10 +7,7 @@
 #ifndef ADT_EDGESET_H
 #define ADT_EDGESET_H
 
-#include <stdint.h>
-
 struct bm;
-struct set;
 struct fsm_alloc;
 struct fsm_edge;
 struct edge_set;

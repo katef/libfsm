@@ -5,14 +5,15 @@
  */
 
 #include <assert.h>
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <stdbool.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
 
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 

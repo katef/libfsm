@@ -1,21 +1,19 @@
-#include <stddef.h>
-#include <stdio.h>
+#include <assert.h>
 #include <stdlib.h>
+#include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
-#include <errno.h>
-
-#include <assert.h>
-
-#include <re/re.h>
-
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
-#include <fsm/print.h>
+#include <fsm/query.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
-#include "endids_utils.h"
+#include <re/re.h>
 
 /* test that intersections of duplicate endids will have states with no duplicates */
 int main(void)
@@ -91,9 +89,9 @@ int main(void)
 	 * right endids
 	 */
 
-        fsm_free(comb);
+	fsm_free(comb);
 
-        printf("ok\n");
+	printf("ok\n");
 
 	return EXIT_SUCCESS;
 }

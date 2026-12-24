@@ -6,10 +6,12 @@
 
 #include <assert.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #include <fsm/fsm.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
 #include "walk2.h"

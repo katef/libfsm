@@ -8,6 +8,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+#include <fsm/fsm.h>
+
 #include <adt/idmap.h>
 
 #define DEF_LIMIT 10

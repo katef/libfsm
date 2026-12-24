@@ -1,11 +1,9 @@
 #include <stdlib.h>
-#include <string.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <assert.h>
 
 #include <fsm/fsm.h>
-#include <fsm/options.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 
@@ -13,6 +11,7 @@
 
 #include "ast.h"
 #include "ast_analysis.h"
+#include "ast_new_from_fsm.h"
 
 struct restates_opaque {
 	struct ast_expr_pool **poolp;

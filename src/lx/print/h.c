@@ -8,7 +8,7 @@
 #include <stdio.h>
 
 #include <fsm/fsm.h>
-#include <fsm/print.h>
+#include <fsm/endid.h>
 #include <fsm/options.h>
 
 #include <print/esc.h>

@@ -263,4 +263,7 @@ extern const struct class class_notvspace_pcre;
 extern const struct class class_notword;
 extern const struct class class_notnl;
 
+const char *
+class_name(const struct class *class);
+
 #endif

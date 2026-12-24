@@ -6,7 +6,7 @@
 
 #include <assert.h>
 #include <limits.h>
-#include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 
 #include <fsm/fsm.h>
@@ -14,9 +14,7 @@
 
 #include <print/esc.h>
 
-#include <adt/set.h>
 #include <adt/bitmap.h>
-#include <adt/stateset.h>
 #include <adt/edgeset.h>
 
 #include "../internal.h"

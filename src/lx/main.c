@@ -16,23 +16,22 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
-#include <time.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
 #include <fsm/print.h>
-#include <fsm/cost.h>
+#include <fsm/query.h>
 #include <fsm/options.h>
-
-#include <re/re.h>
+#include <fsm/transform.h>
 
 #include "parser.h"
 
 #include "libfsm/internal.h" /* XXX */
 
 #include "print.h"
-#include "ast.h"
 #include "tokens.h"
 
 enum api_tokbuf  api_tokbuf;
@@ -335,7 +334,7 @@ zone_equal(const struct ast_zone *a, const struct ast_zone *b)
 	return 1;
 }
 
-void *
+static void *
 zone_minimise(void *arg)
 {
 	(void) arg;
@@ -444,7 +443,7 @@ zone_minimise(void *arg)
 	}
 }
 
-void *
+static void *
 zone_determinise(void *arg)
 {
 	(void) arg;
@@ -479,7 +478,7 @@ zone_determinise(void *arg)
 	}
 }
 
-int
+static int
 run_threads(int concurrency, void *(*fn)(void *))
 {
 	pthread_t *tds;
@@ -998,4 +997,5 @@ main(int argc, char *argv[])
 /* XXX: we're not interested in leaks in lx for the moment; ASAN is applied
  * for the libraries only. cleanup for lx's own structures should be addressed
  * at some point; excluding this is sloppy, but it's less important right now. */
+const char * __asan_default_options(void);
 const char * __asan_default_options(void) { return "detect_leaks=0"; }

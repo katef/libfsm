@@ -4,15 +4,10 @@
  * See LICENCE for the full copyright terms.
  */
 
-#ifndef PV_H
-#define PV_H
+#ifndef ADT_PV_H
+#define ADT_PV_H
 
 /* Permutation vector construction. */
-
-/* For offsetof. */
-#include <stddef.h>
-
-#include <adt/alloc.h>
 
 #define PV_H_LOG 0
 

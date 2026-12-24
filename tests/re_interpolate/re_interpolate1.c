@@ -6,7 +6,6 @@
 
 #include <assert.h>
 #include <stdbool.h>
-#include <string.h>
 #include <stdio.h>
 
 #include <re/re.h>

@@ -1,20 +1,19 @@
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdint.h>
-
-#include <errno.h>
-
 #include <assert.h>
-
-#include <re/re.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
-#include <fsm/print.h>
+#include <fsm/query.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
+
+#include <re/re.h>
 
 #include "endids_utils.h"
 
@@ -51,7 +50,8 @@ struct example_list {
 
 enum { DEFAULT_EXAMPLE_CAP = 16 };
 
-void init_examples(struct example_list *l)
+static void
+init_examples(struct example_list *l)
 {
 	l->examples = calloc(DEFAULT_EXAMPLE_CAP, sizeof l->examples[0]);
 	assert(l->examples != NULL);
@@ -60,14 +60,16 @@ void init_examples(struct example_list *l)
 	l->cap = DEFAULT_EXAMPLE_CAP;
 }
 
-void finalize_examples(struct example_list *l)
+static void
+finalize_examples(struct example_list *l)
 {
     free(l->examples);
     l->examples = NULL;
     l->len = l->cap = 0;
 }
 
-struct example *add_example(struct example_list *l)
+static struct example *
+add_example(struct example_list *l)
 {
 	if (l->len == l->cap) {
 		struct example *new_list;
@@ -86,7 +88,8 @@ struct example *add_example(struct example_list *l)
 	return &l->examples[l->len++];
 }
 
-size_t generate_examples(struct example_list *l, const struct fsm *fsm, size_t pattern)
+static size_t
+generate_examples(struct example_list *l, const struct fsm *fsm, size_t pattern)
 {
 	unsigned i, n;
 
@@ -254,8 +257,8 @@ int main(void)
 		}
 	}
 
-        fsm_free(fsm);
-        finalize_examples(&example_list);
+	fsm_free(fsm);
+	finalize_examples(&example_list);
 
 	printf("ok\n");
 

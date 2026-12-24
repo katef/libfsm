@@ -5,17 +5,19 @@
  */
 
 #include <assert.h>
-#include <string.h>
+#include <stdbool.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <errno.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/capture.h>
 #include <fsm/pred.h>
 #include <fsm/walk.h>
 
-#include <adt/set.h>
-#include <adt/stateset.h>
 #include <adt/edgeset.h>
 
 #include "internal.h"

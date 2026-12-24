@@ -1,3 +1,10 @@
+#include <stdbool.h>
+#include <stdio.h>
+
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+
 #include "utils.h"
 
 /* test that eager endids are correctly propagated through fsm_determinise() and fsm_minimise() */

@@ -1,9 +1,8 @@
 #ifndef LIBFSM_CAPTURE_H
 #define LIBFSM_CAPTURE_H
 
-#include <stdlib.h>
-#include <fsm/fsm.h>
-#include <fsm/capture.h>
+struct fsm;
+struct fsm_capture;
 
 #define NEXT_STATE_END ((fsm_state_t)-1)
 

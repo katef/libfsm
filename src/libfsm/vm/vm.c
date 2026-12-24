@@ -6,18 +6,13 @@
 
 #include <assert.h>
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdlib.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <errno.h>
 #include <ctype.h>
 #include <inttypes.h>
 
-#include <fsm/fsm.h>
 #include <fsm/vm.h>
-
-#include "libfsm/internal.h"
 
 #include "vm.h"
 

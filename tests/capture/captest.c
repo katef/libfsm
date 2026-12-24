@@ -1,12 +1,18 @@
-#include "captest.h"
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
 
-#include <fsm/alloc.h>
+#include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/capture.h>
-#include <fsm/pred.h>
 
 #if CAPTEST_RUN_SINGLE_LOG
 #include <fsm/print.h>
 #endif
+
+#include "captest.h"
 
 #define FAIL(MSG)					\
 	fprintf(stderr, "FAIL: %s:%d -- %s\n",	\

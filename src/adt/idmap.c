@@ -4,15 +4,17 @@
  * See LICENCE for the full copyright terms.
  */
 
-#include "adt/idmap.h"
-
-#include "adt/alloc.h"
-#include "adt/hash.h"
-#include "adt/u64bitset.h"
-
 #include <stdint.h>
 #include <assert.h>
 #include <stdio.h>
+
+#include <fsm/fsm.h>
+
+#include <adt/common.h>
+#include <adt/idmap.h>
+#include <adt/alloc.h>
+#include <adt/hash.h>
+#include <adt/u64bitset.h>
 
 #define NO_STATE ((fsm_state_t)-1)
 

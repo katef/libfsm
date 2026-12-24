@@ -7,12 +7,6 @@
 #ifndef ADT_BITMAP_H
 #define ADT_BITMAP_H
 
-#include <stdint.h>
-#include <limits.h>
-
-#include <stdio.h>
-#include "print/esc.h"
-
 struct fsm_state;
 struct fsm_options;
 

@@ -6,7 +6,6 @@
 
 #include <stddef.h>
 
-#include "../../class.h"
 #include "../../class_lookup.h"
 
 const struct class *

@@ -5,15 +5,16 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
+#include <stdbool.h>
 #include <stdlib.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <errno.h>
 #include <ctype.h>
 #include <inttypes.h>
+#include <limits.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/vm.h>
 
 #include "libfsm/internal.h"
@@ -852,17 +853,6 @@ fixup_dests(struct dfavm_assembler_ir *a)
 	}
 }
 
-struct dfavm_op_ir **find_opchain_end(struct dfavm_op_ir **opp)
-{
-	assert(opp != NULL);
-
-	while (*opp != NULL) {
-		opp = &(*opp)->next;
-	}
-
-	return opp;
-}
-
 static void
 dump_states(FILE *f, struct dfavm_assembler_ir *a);
 
@@ -965,6 +955,18 @@ eliminate_unnecessary_branches(struct dfavm_assembler_ir *a)
 		}
 
 	} while (count > 0);
+}
+
+static struct dfavm_op_ir **
+find_opchain_end(struct dfavm_op_ir **opp)
+{
+	assert(opp != NULL);
+
+	while (*opp != NULL) {
+		opp = &(*opp)->next;
+	}
+
+	return opp;
 }
 
 static void

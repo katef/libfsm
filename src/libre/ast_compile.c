@@ -5,24 +5,24 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
 #include <string.h>
 #include <stdint.h>
-#include <stdlib.h>
 #include <stdio.h>
-#include <errno.h>
 #include <ctype.h>
 
 #include <fsm/fsm.h>
 #include <fsm/bool.h>
+#include <fsm/ops.h>
 #include <fsm/pred.h>
+#include <fsm/query.h>
+#include <fsm/transform.h>
 #include <fsm/subgraph.h>
 
 #include <re/re.h>
 
+#include <adt/alloc.h>
 #include <adt/stateset.h>
 
-#include "class.h"
 #include "ast.h"
 #include "ast_compile.h"
 

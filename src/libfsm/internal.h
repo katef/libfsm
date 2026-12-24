@@ -7,13 +7,6 @@
 #ifndef FSM_INTERNAL_H
 #define FSM_INTERNAL_H
 
-#include <limits.h>
-#include <stdlib.h>
-
-#include <fsm/fsm.h>
-
-#include <adt/common.h>
-
 struct bm;
 struct edge_set;
 struct state_set;
@@ -130,36 +123,6 @@ epsilon_closure(const struct fsm *fsm);
 
 void
 closure_free(const struct fsm *fsm, struct state_set **closures, size_t n);
-
-/*
- * Internal free function that invokes free(3) by default, or a user-provided
- * free function to free memory and perform any custom memory tracking or handling
- */
-void
-f_free(const struct fsm_alloc *a, void *p);
-
-/*
- * Internal malloc function that invokes malloc(3) by default, or a user-provided
- * malloc function to allocate memory and perform any custom memory tracking or handling
- */
-void *
-f_malloc(const struct fsm_alloc *a, size_t sz);
-
-/*
- * Internal calloc function that invokes calloc(3) by default, or a user-provided
- * calloc function to allocate memory and perform any custom memory tracking or handling,
- * including initializing the memory to zero.
- */
-void *
-f_calloc(const struct fsm_alloc *a, size_t n, size_t sz);
-
-/*
- * Internal realloc function that invokes realloc(3) by default, or a user-provided
- * realloc function to re-allocate memory to the specified size and perform
- * any custom memory tracking or handling
- */
-void *
-f_realloc(const struct fsm_alloc *a, void *p, size_t sz);
 
 /* Take a source fsm and a state mapping, produce a new
  * fsm where states may be consolidated. */

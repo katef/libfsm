@@ -27,6 +27,15 @@ CFLAGS.${src} += -Wno-unused-function
 .endfor
 .endif
 
+# we're using the siphash source verbatim, it doesn't include a header
+.if ${CC:T:Mgcc*} || ${CC:T:Mclang*}
+.for src in ${SRC:Msrc/adt/siphash.c}
+CFLAGS.${src} += -Wno-missing-prototypes
+CFLAGS.${src} += -Wno-missing-declarations
+CFLAGS.${src} += -Wno-implicit-fallthrough
+.endfor
+.endif
+
 # I want to assert on things which are currently true for this platform,
 # but not true in general.
 .if ${CC:T:Mgcc*} || ${CC:T:Mclang*}

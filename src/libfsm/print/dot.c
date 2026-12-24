@@ -5,25 +5,26 @@
  */
 
 #include <assert.h>
-#include <stdlib.h>
 #include <stdio.h>
-#include <stdlib.h>
+#include <stdint.h>
 #include <limits.h>
+
+#include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
+#include <fsm/pred.h>
+#include <fsm/print.h>
+#include <fsm/options.h>
 
 #include "libfsm/internal.h" /* XXX: up here for bitmap.h */
 #include "libfsm/print.h"
 
 #include <print/esc.h>
 
-#include <adt/set.h>
+#include <adt/alloc.h>
 #include <adt/bitmap.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
-
-#include <fsm/fsm.h>
-#include <fsm/pred.h>
-#include <fsm/print.h>
-#include <fsm/options.h>
 
 static int
 default_accept(FILE *f, const struct fsm_options *opt,

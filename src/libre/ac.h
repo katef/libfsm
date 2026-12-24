@@ -7,8 +7,6 @@
 #ifndef AC_H
 #define AC_H
 
-#include "fsm/fsm.h"
-
 struct fsm;
 struct fsm_state;
 
@@ -20,7 +18,7 @@ trie_create(void);
 void
 trie_free(struct trie_graph *g);
 
-bool
+int
 trie_has_endids(const struct trie_graph *g);
 
 struct trie_graph *

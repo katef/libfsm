@@ -11,25 +11,32 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <stdlib.h>
 #include <errno.h>
 #include <time.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
 #include <fsm/bool.h>
-#include <fsm/pred.h>
-#include <fsm/walk.h>
+#include <fsm/exec.h>
+#include <fsm/ops.h>
 #include <fsm/print.h>
+#include <fsm/pred.h>
+#include <fsm/query.h>
 #include <fsm/options.h>
 #include <fsm/parser.h>
+#include <fsm/transform.h>
+#include <fsm/walk.h>
+
+#include <print/esc.h>
 
 #include <adt/stateset.h> /* XXX */
 #include <adt/u64bitset.h>
 
 #include "libfsm/internal.h" /* XXX */
-
-#include "wordgen.h"
 
 #if defined(__APPLE__) && defined(__MACH__) && defined(MACOS_HAS_NO_CLOCK_GETITME)
 #include <mach/clock.h>
@@ -57,9 +64,6 @@ static int clock_gettime(int clk_id, struct timespec *ts)
 	return 0;
 }
 #endif /* defined(__APPLE__) && defined(__MACH__) && !defined(MACOS_HAS_CLOCK_GETITME) */
-
-extern int optind;
-extern char *optarg;
 
 #define OP_ARITY 0x1
 

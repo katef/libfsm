@@ -7,10 +7,6 @@
 #ifndef EAGER_OUTPUT_H
 #define EAGER_OUTPUT_H
 
-#include <stddef.h>
-#include <stdbool.h>
-#include <inttypes.h>
-
 struct eager_output_info;
 
 int

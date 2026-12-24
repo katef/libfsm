@@ -4,13 +4,11 @@
  * See LICENCE for the full copyright terms.
  */
 
-#ifndef U64BITSET_H
-#define U64BITSET_H
+#ifndef ADT_U64BITSET_H
+#define ADT_U64BITSET_H
 
 /* Various inline functions for using a bare uint64_t array
  * as a bitset. The size should be managed by the caller. */
-
-#include <stdint.h>
 
 static __inline__ uint64_t
 u64bitset_get(const uint64_t *s, size_t id)

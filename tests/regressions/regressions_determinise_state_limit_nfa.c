@@ -2,8 +2,11 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-#include <fsm/fsm.h>
 #include <re/re.h>
+
+#include <fsm/fsm.h>
+#include <fsm/exec.h>
+#include <fsm/transform.h>
 
 /*
  * This is an NFA that has more states than the DFA produced by fsm_determinise.

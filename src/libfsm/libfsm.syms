@@ -5,6 +5,7 @@ fsm_union_array
 fsm_union_repeated_pattern_group
 fsm_intersect
 fsm_intersect_charset
+fsm_subtract
 
 # <fsm/cost.h>
 fsm_cost_legible
@@ -60,6 +61,25 @@ fsm_print_vmops_c
 fsm_print_vmops_h
 fsm_print_vmops_main
 
+# <fsm/ops.h>
+fsm_concat
+fsm_reverse
+
+# <fsm/transform.h>
+fsm_complete
+fsm_determinise
+fsm_determinise_with_limit
+fsm_remove_epsilons
+fsm_minimise
+fsm_trim
+
+# <fsm/query.h>
+fsm_empty
+fsm_equal
+fsm_equivalent
+fsm_example
+fsm_shortest
+
 # <fsm/fsm.h>
 fsm_clone
 fsm_free
@@ -92,52 +112,8 @@ fsm_setstart
 fsm_getstart
 fsm_setend
 
-fsm_endid_count
-fsm_endid_get
-fsm_endid_set
-fsm_endid_copy
-fsm_setendid
-fsm_mapendids
-fsm_increndids
-
-fsm_endid_dump
-
-fsm_eager_output_set
-fsm_eager_output_set_on_ends
-fsm_eager_output_count
-fsm_eager_output_get_cb
-fsm_eager_output_set_cb
-fsm_eager_output_dump
-fsm_eager_output_get
-
 fsm_countedges
 fsm_countstates
-
-fsm_trim
-fsm_reverse
-fsm_determinise
-fsm_determinise_with_limit
-fsm_remove_epsilons
-fsm_complete
-fsm_minimise
-fsm_concat
-fsm_subtract
-
-fsm_empty
-fsm_equal
-fsm_equivalent
-fsm_shortest
-fsm_example
-
-fsm_exec
-
-# exec
-fsm_fgetc
-fsm_sgetc
-
-fsm_print_cfrag # XXX: workaround for lx
-make_ir # XXX: workaround for lx
-free_ir # XXX: workaround for lx
 
 epsilon_closure # XXX: workaround for fsm
 closure_free # XXX: workaround for fsm
@@ -149,6 +125,30 @@ fsm_vm_compile_with_options
 fsm_vm_free
 fsm_vm_match_buffer
 fsm_vm_match_file
+
+# <fsm/eager.h>
+fsm_eager_output_set
+fsm_eager_output_set_on_ends
+fsm_eager_output_count
+fsm_eager_output_get_cb
+fsm_eager_output_set_cb
+fsm_eager_output_dump
+fsm_eager_output_get
+
+# <fsm/endid.h>
+fsm_endid_count
+fsm_endid_get
+fsm_endid_set
+fsm_endid_copy
+fsm_setendid
+fsm_mapendids
+fsm_increndids
+fsm_endid_dump
+
+# <fsm/exec.h>
+fsm_exec
+fsm_fgetc
+fsm_sgetc
 
 # <fsm/capture.h>
 fsm_countcaptures

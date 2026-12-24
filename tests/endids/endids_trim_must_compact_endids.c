@@ -1,10 +1,11 @@
 #include <stdlib.h>
-#include <stdio.h>
 
 #include <assert.h>
 
 #include <fsm/fsm.h>
-#include <fsm/print.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
+#include <fsm/transform.h>
 
 /* Regression: When fsm_trim called fsm_compact_states it previously
  * didn't remap endids, so the endid collection could refer to stale

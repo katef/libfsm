@@ -6,18 +6,18 @@
 
 #include <assert.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <errno.h>
 #include <limits.h>
 
 #include <fsm/fsm.h>
 #include <fsm/cost.h>
 #include <fsm/pred.h>
+#include <fsm/query.h>
 #include <fsm/walk.h>
 
-#include <adt/set.h>
 #include <adt/priq.h>
 #include <adt/path.h>
-#include <adt/stateset.h>
 #include <adt/edgeset.h>
 #include <adt/u64bitset.h>
 

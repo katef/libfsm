@@ -5,17 +5,15 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-#include <limits.h>
 #include <stdio.h>
-#include <ctype.h>
 
 #include <print/esc.h>
 #include <fsm/options.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
 #include <adt/stateset.h>
 
 #include "ac.h"
@@ -187,7 +185,7 @@ trie_create(void)
 	return g;
 }
 
-bool
+int
 trie_has_endids(const struct trie_graph *g)
 {
 	assert(g != NULL);

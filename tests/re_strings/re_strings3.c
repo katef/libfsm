@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "testutil.h"
 
 const char *strings[] = {

@@ -6,20 +6,17 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <stdint.h>
-#include <string.h>
 #include <stdlib.h>
 #include <inttypes.h>
+#include <limits.h>
 #include <ctype.h>
+
+#include <print/esc.h>
 
 #include <adt/bitmap.h>
 
 #include <re/re.h>
 
-#include <print/esc.h>
-
-#include "../class.h"
-#include "../class_lookup.h"
 #include "../ast.h"
 #include "../print.h"
 

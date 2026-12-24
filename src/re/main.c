@@ -12,16 +12,21 @@
 #include <errno.h>
 #include <string.h>
 #include <stdlib.h>
-#include <stdint.h> /* XXX: for ast.h */
+#include <stdint.h>
 #include <stdio.h>
-#include <ctype.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
+#include <fsm/exec.h>
 #include <fsm/bool.h>
+#include <fsm/ops.h>
 #include <fsm/pred.h>
 #include <fsm/print.h>
+#include <fsm/query.h>
 #include <fsm/options.h>
 #include <fsm/parser.h>
+#include <fsm/transform.h>
 #include <fsm/vm.h>
 #include <fsm/walk.h>
 
@@ -33,7 +38,6 @@
 #include <adt/xalloc.h>
 
 #include "libfsm/internal.h" /* XXX */
-#include "libre/class.h" /* XXX */
 #include "libre/ast.h" /* XXX */
 #include "libre/ast_new_from_fsm.h" /* XXX */
 #include "libre/print.h" /* XXX */

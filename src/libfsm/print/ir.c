@@ -6,27 +6,27 @@
 
 #include <assert.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <limits.h>
 #include <errno.h>
 #include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
-#include <fsm/print.h>
+#include <fsm/query.h>
 #include <fsm/walk.h>
 #include <fsm/options.h>
 
 #include <print/esc.h>
 
 #include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/bitmap.h>
-#include <adt/stateset.h>
 #include <adt/edgeset.h>
 
 #include "libfsm/internal.h"
-#include "libfsm/eager_output.h"
 
 #include "ir.h"
 

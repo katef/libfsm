@@ -5,17 +5,16 @@
  */
 
 #include <assert.h>
+#include <stdbool.h>
 #include <string.h>
-#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <errno.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/options.h>
 #include <fsm/vm.h>
-
-#include "internal.h"
 
 #include "vm/vm.h"
 #include "vm/retlist.h"
@@ -35,6 +34,10 @@
 //     PC - program counter - 32-bit unsigned offset into program buffer
 //
 // Note: currently the address buffer and string buffer are currently not used
+
+// TODO: these are to be made public sometime
+enum dfavm_io_result fsm_dfavm_save(FILE *f, const struct fsm_dfavm *vm);
+enum dfavm_io_result fsm_dfavm_load(FILE *f, struct fsm_dfavm *vm);
 
 enum dfavm_io_result
 fsm_dfavm_save(FILE *f, const struct fsm_dfavm *vm)

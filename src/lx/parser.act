@@ -32,20 +32,21 @@
 	#include <stdarg.h>
 	#include <stdio.h>
 	#include <errno.h>
+	#include <limits.h>
 
 	#include <adt/xalloc.h>
 
 	#include <fsm/fsm.h>
 	#include <fsm/bool.h>
+	#include <fsm/endid.h>
+	#include <fsm/ops.h>
 	#include <fsm/pred.h>
+	#include <fsm/transform.h>
 
 	#include <re/re.h>
 
-	#include "libfsm/internal.h"
-
 	#include "lexer.h"
 	#include "parser.h"
-	#include "ast.h"
 	#include "print.h"
 	#include "var.h"
 

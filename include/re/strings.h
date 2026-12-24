@@ -7,8 +7,6 @@
 #ifndef RE_STRINGS_H
 #define RE_STRINGS_H
 
-#include <fsm/fsm.h>
-
 struct fsm_alloc;
 
 struct re_strings;

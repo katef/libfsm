@@ -5,16 +5,17 @@
  */
 
 #include <assert.h>
-#include <stdlib.h>
+#include <stdbool.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <errno.h>
 
 #include <fsm/alloc.h>
 #include <fsm/fsm.h>
-#include <fsm/pred.h>
+#include <fsm/endid.h>
+#include <fsm/eager.h>
 
 #include <adt/alloc.h>
-#include <adt/set.h>
 #include <adt/stateset.h>
 #include <adt/edgeset.h>
 
@@ -26,7 +27,7 @@
 /* guess for default state allocation */
 #define FSM_DEFAULT_STATEALLOC 128
 
-void
+static void
 free_contents(struct fsm *fsm)
 {
 	size_t i;

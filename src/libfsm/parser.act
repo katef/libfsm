@@ -32,12 +32,13 @@
 	#include <stdarg.h>
 	#include <stdio.h>
 	#include <errno.h>
+	#include <limits.h>
 
 	#include <fsm/fsm.h>
+	#include <fsm/endid.h>
 
+	#include <adt/common.h>
 	#include <adt/xalloc.h>
-
-	#include "internal.h"
 
 	#include "lexer.h"
 	#include "parser.h"

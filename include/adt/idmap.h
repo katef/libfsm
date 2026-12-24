@@ -1,5 +1,5 @@
-#ifndef IDMAP_H
-#define IDMAP_H
+#ifndef ADT_IDMAP_H
+#define ADT_IDMAP_H
 
 /* Mapping between one fsm_state_t and a set of
  * unsigned IDs. The implementation assumes that both
@@ -7,10 +7,7 @@
  * mapping -- it will handle 10 -> [1, 3, 47] well, but
  * not 1000000 -> [14, 524288, 1073741823]. */
 
-#include <stdlib.h>
-
-#include "fsm/fsm.h"
-#include "fsm/alloc.h"
+struct fsm_alloc;
 
 struct idmap;			/* Opaque handle. */
 

@@ -7,15 +7,13 @@
 #include <ctype.h>
 #include <assert.h>
 #include <limits.h>
-#include <stdlib.h>
 #include <stdio.h>
 
-#include <fsm/fsm.h>
 #include <fsm/options.h>
 
 #include <print/esc.h>
 
-int
+static int
 awk_escputc_char(FILE *f, const struct fsm_options *opt, char c)
 {
 	assert(f != NULL);

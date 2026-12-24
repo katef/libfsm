@@ -5,23 +5,18 @@
  */
 
 #include <assert.h>
-#include <string.h>
 #include <stdlib.h>
-#include <limits.h>
 #include <errno.h>
 #include <stdio.h>
 
 #include <print/esc.h>
 
-#include <adt/set.h>
-
 #include <fsm/fsm.h>
-#include <fsm/pred.h>
-#include <fsm/walk.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/print.h>
 #include <fsm/options.h>
 
-#include "libfsm/internal.h"
 #include "libfsm/print.h"
 
 #include "ir.h"
@@ -435,7 +430,7 @@ print_endstates(FILE *f,
 	return 0;
 }
 
-int
+static int
 fsm_print_cfrag(FILE *f, const struct ir *ir,
 	const struct fsm_options *opt,
 	const struct fsm_hooks *hooks,

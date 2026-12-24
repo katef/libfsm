@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 #include <fsm/fsm.h>
+#include <fsm/exec.h>
 
 /*
  * regression for when the last state is the start state

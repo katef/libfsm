@@ -6,13 +6,14 @@
 
 #include <assert.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <stdio.h>
-#include <errno.h>
 
 #include <fsm/fsm.h>
 #include <fsm/pred.h>
+#include <fsm/transform.h>
 
-#include <adt/set.h>
+#include <adt/alloc.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>
 #include <adt/queue.h>
@@ -426,7 +427,7 @@ marks_filter_cb(fsm_state_t id, void *opaque)
 	return fsm->states[id].visited;
 }
 
-long
+static long
 sweep_states(struct fsm *fsm)
 {
 	size_t swept;

@@ -5,18 +5,18 @@
  */
 
 #include <assert.h>
-#include <stddef.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <stdbool.h>
-#include <errno.h>
-#include <string.h>
 
 #include <fsm/fsm.h>
+#include <fsm/eager.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
-#include <fsm/print.h>
+#include <fsm/transform.h>
 
 #include <adt/alloc.h>
-#include <adt/set.h>
+#include <adt/common.h>
 #include <adt/edgeset.h>
 #include <adt/stateset.h>
 #include <adt/u64bitset.h>

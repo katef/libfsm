@@ -1,32 +1,23 @@
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#include <errno.h>
-
 #include <assert.h>
-
-#include <re/re.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
+#include <fsm/exec.h>
 #include <fsm/bool.h>
 #include <fsm/pred.h>
-#include <fsm/print.h>
+#include <fsm/transform.h>
 #include <fsm/walk.h>
 
-#include "endids_utils.h"
+#include <re/re.h>
 
 struct state_info {
 	fsm_state_t state;
 	unsigned count;
 	fsm_end_id_t ids[2];
 };
-
-/* use fsm_increndids to change the endids before a union/intersection */
-
-void
-fsm_increndids(struct fsm * fsm, int delta);
 
 /* test that we can increment endids */
 int main(void)
@@ -53,6 +44,7 @@ int main(void)
 		assert(fsm != NULL);
 	}
 
+	/* use fsm_increndids to change the endids before a union/intersection */
 	fsm_increndids(fsm, 10); // now endids are 11 and 12
 
 	ret = fsm_determinise(fsm);
@@ -99,10 +91,10 @@ int main(void)
 
 	assert( ninfo == nend );
 
-        fsm_free(fsm);
-        free(info);
+	fsm_free(fsm);
+	free(info);
 
-        printf("ok\n");
+	printf("ok\n");
 
 	return EXIT_SUCCESS;
 }

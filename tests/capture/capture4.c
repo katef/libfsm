@@ -6,14 +6,14 @@
 
 #include <assert.h>
 #include <stdlib.h>
-#include <string.h>
 #include <stdio.h>
 
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
 #include <fsm/bool.h>
+#include <fsm/exec.h>
 #include <fsm/capture.h>
-#include <fsm/pred.h>
-#include <fsm/print.h>
+#include <fsm/transform.h>
 
 #include "captest.h"
 

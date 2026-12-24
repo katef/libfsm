@@ -7,13 +7,9 @@
 #include <assert.h>
 #include <stdio.h>
 
-#include <adt/set.h>
-
 #include <fsm/fsm.h>
+#include <fsm/endid.h>
 #include <fsm/pred.h>
-#include <fsm/print.h>
-
-#include <print/esc.h>
 
 #include "libfsm/internal.h" /* XXX */
 

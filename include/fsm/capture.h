@@ -7,9 +7,6 @@
 #ifndef FSM_CAPTURE_H
 #define FSM_CAPTURE_H
 
-#include <stdlib.h>
-#include <fsm/fsm.h>
-
 /*
  * Offsets for a capturing match group. The first position is the
  * offset to the start of the match within the string, the second
