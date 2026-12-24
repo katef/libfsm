@@ -309,6 +309,9 @@ re_is_literal(enum re_dialect dialect, int (*getc)(void *opaque), void *opaque,
 	}
 
 	*category = RE_LITERAL_UNANCHORED;
+	if (flags & RE_ANCHORED) {
+		*category |= RE_LITERAL_ANCHOR_BOTH;
+	}
 	if (anchor_start) {
 		*category |= RE_LITERAL_ANCHOR_START;
 	}

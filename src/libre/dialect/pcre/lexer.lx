@@ -188,7 +188,7 @@
 '\b' -> $unsupported;
 '\B' -> $unsupported;
 
-'\' /./ - ($unsupported | $named__class
+'\' /[^0-9A-Za-z]/ - ($unsupported | $named__class
 	| $esc | $oct | $hex
 	| '\c' | '\Q'
 	| '\A' | '\Z' | '\z'
@@ -266,6 +266,9 @@
 	'\+' -> $esc;
 	'\{' -> $esc;
 
+	# any other non-alphanumeric is literal, and so may be a range endpoint
+	'\' /[^0-9A-Za-z\x00]/ -> $esc;
+
 	# pcrepattern(3) (libpcre, not libpcre2):
 	# "The sequences \B, \N, \R, and \X are not special inside a
 	# character class. Like any other unrecognized escape sequences,
@@ -275,6 +278,10 @@
 	# PCRE2 however makes these and other other unrecognised alphanumeric
 	# escapes an error. with the exception of \g, which is a literal.
 	'\g' -> $noesc;
+
+	# unicode properties
+	'\p' -> $unsupported;
+	'\P' -> $unsupported;
 
 	'\d' -> $named__class;
 	'\D' -> $named__class;
@@ -307,7 +314,7 @@
 	# presence of capturing groups.
 	'\'   /[1-9][0-9]*/     -> $unsupported;
 
-	'\' /./ - ($unsupported | $named__class
+	'\' /[^0-9A-Za-z]/ - ($unsupported | $named__class
 		| $esc | $control | $oct | $hex
 		| '\Q' | '\E'
 		| '\' /[1-9][0-9]*/) -> $noesc;
