@@ -198,6 +198,8 @@
 					{
 						(c, start, end) = ESC;
 					||
+						(c, start, end) = NOESC;
+					||
 						(c, start, end) = OCT;
 					||
 						(c, start, end) = HEX;
