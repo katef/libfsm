@@ -296,11 +296,11 @@ pp_iter(FILE *f, const struct fsm_options *opt, enum re_flags *re_flags,
 			const char *op;
 		} a[] = {
 #define _ AST_COUNT_UNBOUNDED
-			{ 0, 0, NULL },
-			{ 0, _, "*"  },
-			{ 0, 1, "?"  },
-			{ 1, _, "+"  },
-			{ 1, 1, NULL }
+			{ 0, 0, "{0}" },
+			{ 0, _, "*"   },
+			{ 0, 1, "?"   },
+			{ 1, _, "+"   },
+			{ 1, 1, ""    }
 #undef _
 		};
 
@@ -308,9 +308,14 @@ pp_iter(FILE *f, const struct fsm_options *opt, enum re_flags *re_flags,
 
 		assert(n->u.repeat.max == AST_COUNT_UNBOUNDED || n->u.repeat.max >= n->u.repeat.min);
 
+		/*
+		 * n{1,1} is possible here e.g. for (?:^)+ because the n{1,} is only
+		 * rewritten into n{1,1} during the ast analysis pass, and ast_rewrite
+		 * runs before that. so ast_rewrite never sees the n{1,1}.
+		 */
+
 		for (i = 0; i < sizeof a / sizeof *a; i++) {
 			if (a[i].m == n->u.repeat.min && a[i].n == n->u.repeat.max) {
-				assert(a[i].op != NULL);
 				fprintf(f, "%s", a[i].op);
 				break;
 			}
