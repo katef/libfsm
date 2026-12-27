@@ -225,3 +225,130 @@ R pcre
 -ab
 - 
 
+# and again, but this time with literal newlines.
+# the idea here is that these fold into the subsequent instances
+# when repeating a subexpression. so e.g. for (?:\n$){2} this *can*
+# match two newlines, one for the literal and one for the anchor.
+
+R pcre
+~(^\n){2}
+-
+-\n
+-\n\n
+-\n\n\n
+-\n\n\n\n
+-a
+-a\n
+-\na
+-a\n\n
+-\n\na
+-a\n\na
+-\na\n
+
+# XXX: unsupported
+#R pcre
+#~(\n$){2}
+#+\n\n
+#+\n\n\n
+#+\n\n\n\n
+#+a\n\n
+#-
+#-\n
+#-a
+#-a\n
+#-\na
+#-\n\na
+#-a\n\na
+#-\na\n
+
+R pcre
+~(\n\z){2}
+-
+-\n
+-\n\n
+-\n\n\n
+-\n\n\n\n
+-a
+-a\n
+-\na
+-a\n\n
+-\n\na
+-a\n\na
+-\na\n
+
+R pcre
+~^(?:^\n){2,3}
+-
+-\n
+-\n\n
+-\n\n\n
+-\n\n\n\n
+-a
+-a\n
+-\na
+-a\n\n
+-\n\na
+-a\n\na
+-\na\n
+
+R pcre
+~(^\n?){2}
++
++\n
++\n\n
++\n\n\n
++\n\n\n\n
++a
++a\n
++\na
++a\n\n
++\n\na
++a\n\na
++\na\n
+
+R pcre
+~(^\n$){2,}
+-
+-\n
+-\n\n
+-\n\n\n
+-\n\n\n\n
+-a
+-a\n
+-\na
+-a\n\n
+-\n\na
+-a\n\na
+-\na\n
+
+# XXX: unsupported
+#R pcre
+#~(\n$){2,}
+#+\n\n
+#+\n\n\n
+#+\n\n\n\n
+#+a\n\n
+#-
+#-\n
+#-a
+#-a\n
+#-\na
+#-\n\na
+#-a\n\na
+#-\na\n
+
+R pcre
+~(^\n$){1,}
++\n
++\n\n
+-
+-\n\n\n
+-\n\n\n\n
+-a
+-a\n
+-\na
+-a\n\n
+-\n\na
+-a\n\na
+-\na\n
+

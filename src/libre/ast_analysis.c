@@ -1132,38 +1132,41 @@ analysis_iter_anchoring(struct anchoring_env *env, struct ast_expr *n)
 			set_flags(n, AST_FLAG_MATCHES_1NEWLINE);
 		}
 
-		/* A consuming anchored match can only occur once in a repeat */
-		if (n->u.repeat.min > 1
-		    && (n->u.repeat.e->flags & ANCHOR_FLAG_MASK)
-		    && always_consumes_input(n->u.repeat.e)) {
-			set_flags(n, (n->u.repeat.e->flags & ANCHOR_FLAG_MASK) | AST_FLAG_UNSATISFIABLE);
-			return AST_ANALYSIS_UNSATISFIABLE;
-		}
+		/*
+		 * Bound the iterations of an anchored subexpression.
+		 *
+		 * Nothing can be consumed before ^ or after \z, and $ allows
+		 * one more "\n". So the limit is one, or two where a $ can be
+		 * followed by an iteration which consumes just that newline.
+		 */
+		const unsigned e_flags = n->u.repeat.e->flags;
+		if ((e_flags & (AST_FLAG_ANCHORED_START | AST_FLAG_ANCHORED_END))
+		    && n->u.repeat.min > 0) {
+			unsigned limit = 1;
 
-		/* (^...){2} is equivalent to (^...){1} for non-consuming subexpressions */
-		if (n->u.repeat.e->flags & AST_FLAG_ANCHORED_START && n->u.repeat.min > 0) {
-			LOG(3 - LOG_ANCHORING,
-			    "%s: REPEAT: repeating ANCHORED_START subtree >0 times -> ANCHORED_START\n", __func__);
-			set_flags(n, AST_FLAG_ANCHORED_START);
-			n->u.repeat.max = 1;
-			if (n->u.repeat.min > 1) {
-				n->u.repeat.min = 1;
+			if (!(e_flags & AST_FLAG_ANCHORED_START)
+			    && (e_flags & AST_FLAG_END_NL)
+			    && can_consume_single_newline(n->u.repeat.e)) {
+				limit = 2;
 			}
-		}
 
-		if (can_consume_single_newline(n->u.repeat.e)) {
-			set_flags(n, AST_FLAG_MATCHES_1NEWLINE);
-		}
-
-		/* (...$){2} is equivalent to (...$){1} for non-consuming subexpressions */
-		if (n->u.repeat.e->flags & AST_FLAG_ANCHORED_END && n->u.repeat.min > 0) {
-			LOG(3 - LOG_ANCHORING,
-			    "%s: REPEAT: repeating ANCHORED_END subtree >0 times -> ANCHORED_END\n", __func__);
-			set_flags(n, n->u.repeat.e->flags & END_ANCHOR_FLAG_MASK);
-			n->u.repeat.max = 1;
-			if (n->u.repeat.min > 1) {
-				n->u.repeat.min = 1;
+			if (n->u.repeat.min > limit) {
+				if (always_consumes_input(n->u.repeat.e)) {
+					set_flags(n, AST_FLAG_UNSATISFIABLE);
+					return AST_ANALYSIS_UNSATISFIABLE;
+				}
+				n->u.repeat.min = limit;
 			}
+
+			/* consuming after $ isn't supported, as for \n$\n */
+			if (n->u.repeat.min > 1 && always_consumes_input(n->u.repeat.e)) {
+				return AST_ANALYSIS_ERROR_UNSUPPORTED;
+			}
+			if (n->u.repeat.max > limit) {
+				n->u.repeat.max = limit;
+			}
+
+			set_flags(n, e_flags & ANCHOR_FLAG_MASK);
 		}
 
 		/* If there's a {0,_} repeat group after an end anchor that always consumes
