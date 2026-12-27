@@ -93,3 +93,24 @@ R pcre
 +a
 -a\n
 
+# Required repeats of a consuming anchored group cannot match.
+R pcre
+~(^ab$){2,}
+-ab
+-
+
+R pcre
+~(ab$){2,}
+-ab
+-abab
+
+R pcre
+~(^ab$){1,}
++ab
+-
+
+R pcre
+~(^$){2,}
++
+-ab
+
