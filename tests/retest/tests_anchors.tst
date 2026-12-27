@@ -93,24 +93,135 @@ R pcre
 +a
 -a\n
 
-# Required repeats of a consuming anchored group cannot match.
+# a repeated subexpression which always consumes input and is
+# anchored can't match multiple instances of the subexpression.
+# subsequent ^ anchors follow consumed input, or the subsequent iterations
+# consume input after an end anchor.
+R pcre
+~(^a){2}
+-
+-\n
+-a
+-a\n
+-\na
+-a\n\n
+-aa
+-aa\n
+-a\na
+-ba
+-ab
+
+R pcre
+~(a$){2}
+-
+-\n
+-a
+-a\n
+-\na
+-a\n\n
+-aa
+-aa\n
+-a\na
+-ba
+-ab
+
+R pcre
+~(a\z){2}
+-
+-\n
+-a
+-a\n
+-\na
+-a\n\n
+-aa
+-aa\n
+-a\na
+-ba
+-ab
+
+R pcre
+~^(?:^a){2,3}
+-
+-\n
+-a
+-a\n
+-\na
+-a\n\n
+-aa
+-aa\n
+-a\na
+-ba
+-ab
+-aaa
+-a\na\n
+
+# the anchor is optional here, so this is satisfiable
+R pcre
+~(^a?){2}
++
++\n
++a
++a\n
++\na
++a\n\n
++aa
++aa\n
++a\na
++ba
++ab
++b
++\n\n
+
 R pcre
 ~(^ab$){2,}
--ab
 -
+-\n
+-ab
+-ab\n
+-\nab
+-ab\n\n
+-ab\nab
+-ab\nab\n
+-abab
+-xab
+-abx
 
 R pcre
 ~(ab$){2,}
+-
+-\n
 -ab
+-ab\n
+-\nab
+-ab\n\n
+-ab\nab
+-ab\nab\n
 -abab
+-xab
+-abx
 
 R pcre
 ~(^ab$){1,}
 +ab
++ab\n
 -
+-\n
+-\nab
+-ab\n\n
+-ab\nab
+-ab\nab\n
+-abab
+-xab
+-abx
 
 R pcre
 ~(^$){2,}
 +
++\n
+-\n\n
+-a
+-a\n
+-\na
 -ab
+- 
 
