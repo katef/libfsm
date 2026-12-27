@@ -1190,7 +1190,7 @@ analysis_iter_anchoring(struct anchoring_env *env, struct ast_expr *n)
 				set_flags(N, AST_FLAG_ANCHORED_START);	\
 			}						\
 			if (child->flags & AST_FLAG_ANCHORED_END) {	\
-				set_flags(N, AST_FLAG_ANCHORED_END);	\
+				set_flags(N, child->flags & END_ANCHOR_FLAG_MASK);\
 			}						\
 			if (res == AST_ANALYSIS_UNSATISFIABLE) {	\
 				LOG(3 - LOG_ANCHORING,			\
