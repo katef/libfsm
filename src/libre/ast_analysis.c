@@ -997,6 +997,7 @@ analysis_iter_anchoring(struct anchoring_env *env, struct ast_expr *n)
 
 		int all_start_anchored = 1;
 		int all_end_anchored = 1;
+		unsigned end_nl = 0;
 
 		assert(n->u.alt.count > 0);
 
@@ -1048,6 +1049,8 @@ analysis_iter_anchoring(struct anchoring_env *env, struct ast_expr *n)
 				if (!(child->flags & AST_FLAG_ANCHORED_START)) {
 					all_start_anchored = 0;
 				}
+				end_nl |= child->flags & AST_FLAG_END_NL;
+
 				if (!(child->flags & AST_FLAG_ANCHORED_END)) {
 					all_end_anchored = 0;
 				}
@@ -1083,7 +1086,7 @@ analysis_iter_anchoring(struct anchoring_env *env, struct ast_expr *n)
 			    "%s: ALT: all_end_anchored -> ANCHORED_END\n", __func__);
 			/* FIXME: AST_FLAG_END_NL: need to determine how this interacts
 			 * with alt nodes. `^(?:(a)\z|(a)$)` */
-			set_flags(n, AST_FLAG_ANCHORED_END);
+			set_flags(n, AST_FLAG_ANCHORED_END | end_nl);
 		}
 
 		break;
@@ -1323,6 +1326,9 @@ analysis_iter_reverse_anchoring(struct anchoring_env *env, struct ast_expr *n)
 			 * rejected this subtree as unsatisfiable (but evaluating
 			 * moving in reverse hasn't). */
 			set_flags(n, AST_FLAG_ANCHORED_END);
+			if (n->u.anchor.is_end_nl && !(env->re_flags & RE_ANCHORED)) {
+				set_flags(n, AST_FLAG_END_NL);
+			}
 
 			if (env->followed_by_consuming) {
 				if (env->followed_by_consuming_newline) {
