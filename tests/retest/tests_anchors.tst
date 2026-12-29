@@ -258,7 +258,7 @@ R pcre
 #-a\n
 #-\na
 #-\n\na
-#-a\n\na
+3-a\n\na
 #-\na\n
 
 R pcre
@@ -351,4 +351,19 @@ R pcre
 -\n\na
 -a\n\na
 -\na\n
+
+# overlaps between the substrings matching for literal subexpressions
+# and an immediately following $ anchor
+
+R pcre
+~(x\n$){2}
+-
+-\n
+-x\n
+-x\nx\n
+
+R pcre
+~(\n\n$){2}
+-\n\n
+-\n\n\n
 

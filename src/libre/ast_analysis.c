@@ -970,9 +970,20 @@ analysis_iter_anchoring(struct anchoring_env *env, struct ast_expr *n)
 			}
 		}
 
-		for (i = 0; i < n->u.concat.count; i++) {
-			struct ast_expr *child = n->u.concat.n[i];
-			if (can_consume_single_newline(child)) {
+		/* one child consumes the newline, and the others can consume nothing */
+		{
+			size_t consumers = 0;
+			int any_1newline = 0, consumer_1newline = 0;
+			for (i = 0; i < n->u.concat.count; i++) {
+				struct ast_expr *child = n->u.concat.n[i];
+				const int nl = can_consume_single_newline(child);
+				any_1newline |= nl;
+				if (always_consumes_input(child)) {
+					consumers++;
+					consumer_1newline = nl;
+				}
+			}
+			if (consumers == 0 ? any_1newline : consumers == 1 && consumer_1newline) {
 				set_flags(n, AST_FLAG_MATCHES_1NEWLINE);
 			}
 		}
@@ -1128,7 +1139,9 @@ analysis_iter_anchoring(struct anchoring_env *env, struct ast_expr *n)
 			}
 		}
 
-		if (can_consume_single_newline(n->u.repeat.e)) {
+		if (can_consume_single_newline(n->u.repeat.e)
+			&& (n->u.repeat.min <= 1 || !always_consumes_input(n->u.repeat.e)))
+		{
 			set_flags(n, AST_FLAG_MATCHES_1NEWLINE);
 		}
 
@@ -1248,7 +1261,7 @@ analysis_iter_anchoring(struct anchoring_env *env, struct ast_expr *n)
 			}
 			return res;
 		}
-		if (can_consume_single_newline(n->u.repeat.e)) {
+		if (can_consume_single_newline(n)) {
 			set_flags(n, AST_FLAG_MATCHES_1NEWLINE);
 		}
 
